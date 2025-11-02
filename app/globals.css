@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
+    line-height: 1.6;
+    background-color: #000;
+    color: #ffd700;
+  }
+}
+
+/* Exact color matching */
+:root {
+  --primary-yellow: #ffd700;
+  --primary-black: #000000;
+  --result-red: #ff0000;
+  --status-green: #00ff00;
+  --white: #ffffff;
+  --light-gray: #f9f9f9;
+}
+
+/* Table styling to match exact design */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #000;
+  text-align: center;
+  vertical-align: middle;
+}
+
+th {
+  background-color: var(--primary-yellow);
+  color: var(--primary-black);
+  font-weight: bold;
+}
+
+/* Result number styling */
+.result-number {
+  color: var(--result-red);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* Status badges */
+.status-active {
+  background-color: var(--status-green);
+  color: var(--primary-black);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-closed {
+  background-color: var(--result-red);
+  color: var(--white);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  table {
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding: 8px 4px;
+  }
+
+  .result-number {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  table {
+    font-size: 10px;
+  }
+
+  th,
+  td {
+    padding: 6px 2px;
+  }
+
+  .result-number {
+    font-size: 14px;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background-color: white;
+    color: black;
+  }
+
+  .no-print {
+    display: none;
+  }
+}
+
+/* Focus styles for accessibility */
+button:focus,
+a:focus,
+input:focus,
+select:focus {
+  outline: 2px solid var(--primary-yellow);
+  outline-offset: 2px;
+}
+
+/* Loading animation */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading {
+  animation: pulse 2s infinite;
+}
+.blink-fade {
+  animation:
+    blinkTitle 1.9s steps(1, end) infinite,
+    
+}
+
+@keyframes blinkTitle {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+@keyframes fadeTitle {
+  0%   { filter: brightness(1) blur(0px); }
+  50%  { filter: brightness(1.2) blur(1px); }
+  100% { filter: brightness(0.5) blur(3px); }
+}
+
+.marquee {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee 18s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Hide scrollbar for overflow-x-auto */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar { 
+  display: none;  /* Safari and Chrome */
+}

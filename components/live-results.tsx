@@ -1,0 +1,105 @@
+"use client";
+
+import { useState, useEffect } from "react";
+
+interface LiveResultsProps {
+  data?: {
+    todaysResults: any[]
+    yesterdaysResults: any[]
+    latestResults: any[]
+    settings: any
+  } | null
+}
+
+export default function SattaStyleResults({ data }: LiveResultsProps) {
+  const [currentDate, setCurrentDateTime] = useState("");
+  const [highlightedResults, setHighlightedResults] = useState<any[]>([]);
+
+  useEffect(() => {
+    const updateDateTime = () => {
+      const now = new Date();
+      const formatted = now
+        .toLocaleString("en-US", {
+          month: "long",  
+          day: "numeric", 
+          year: "numeric", 
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true, 
+        })
+        .replace(",", ""); 
+      setCurrentDateTime(formatted);
+    };
+    updateDateTime();
+    const timer = setInterval(updateDateTime, 1000); 
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    fetchHighlights();
+  }, []);
+
+  const fetchHighlights = async () => {
+    try {
+      const response = await fetch('/api/highlights');
+      const result = await response.json();
+      if (result.success && result.data.results && result.data.results.length > 0) {
+        setHighlightedResults(result.data.results);
+      }
+    } catch (error) {
+      console.error('Error fetching highlights:', error);
+      // Fallback to default behavior
+    }
+  };
+
+  // Use highlighted results if available, otherwise fallback to first 2 from todaysResults
+  const displayResults = highlightedResults.length > 0 
+    ? highlightedResults.slice(0, 2)
+    : (data?.todaysResults?.slice(0, 2) || []);
+
+  return (
+    <section className="font-sans bg-black text-white">
+      <div className="text-center pt-6">
+        <div className="text-yellow-400 text-xl font-bold mb-2">{currentDate}</div>
+        <div className="text-2xl font-bold mb-3">
+          हा भाई यहीं आती है सबसे पहले खबर रूको और देखो
+        </div>
+        <div className="my-6 mb-14">
+          {/* Show highlighted games waiting for results */}
+          {displayResults.map((result, index) => (
+            <div key={result._id || result.id || index}>
+              <div className="text-3xl font-bold mb-2 tracking-wider">{result.game}</div>
+              <div className="bg-red-600 text-white font-bold w-[70px] mx-auto rounded-xl text-lg mb-5 py-1.5">
+                WAIT
+              </div>
+            </div>
+          ))}
+          {displayResults.length === 0 && (
+            <div className="text-gray-400">No results to display</div>
+          )}
+        </div>
+
+        {/* Bottom Result Banner - Show latest result */}
+        {data?.latestResults?.[0] && (
+          <div className="bg-yellow-400 text-black py-2.5 min-w-[300px]">
+            <div className="font-bold text-[22px] mb-1.5 tracking-wide">
+              {data.latestResults[0].game}
+            </div>
+            <div className="text-sm my-1.5 mb-2.5">{data.latestResults[0].time}</div>
+            <div className="text-[28px] mb-2.5">
+              <span className="text-green-600 font-bold mr-1.5">{data.latestResults[0].yesterdayResult}</span>
+              <span className="text-blue-600 mx-1.5">➡️</span>
+              <span className="text-sky-500 font-bold ml-1.5">{data.latestResults[0].todayResult}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Footer */}
+        <div className="bg-yellow-400 text-blue-600 font-bold text-[12px] text-center py-2 mt-1.5 rounded-b-md">
+          DELHI BAZAR SATTA CHART 2025 IS AVAILABLE FREE ON {data?.settings?.siteName || 'A7-SATTAKING'}.COM
+        </div>
+      </div>
+    </section>
+  );
+}
