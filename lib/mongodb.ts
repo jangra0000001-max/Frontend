@@ -49,4 +49,5 @@ export const COLLECTIONS = {
   YEAR_CHARTS: 'year_charts',
   HIGHLIGHTS: 'highlights',
   RESULT_SECTIONS: 'result_sections',
+  GAMES: 'games',
 } as const

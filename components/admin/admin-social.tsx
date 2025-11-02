@@ -206,6 +206,7 @@ export default function AdminSocial() {
 
       {/* Add New Social Link Form */}
       <div
+        className="admin-form-container"
         style={{
           backgroundColor: "#fff",
           padding: "24px",
@@ -215,10 +216,45 @@ export default function AdminSocial() {
           marginBottom: "32px",
         }}
       >
+        <style dangerouslySetInnerHTML={{
+          __html: `
+            @media (max-width: 768px) {
+              .admin-social-form-grid {
+                grid-template-columns: 1fr !important;
+              }
+            }
+            @media (max-width: 480px) {
+              .admin-social-form-grid {
+                grid-template-columns: 1fr !important;
+                gap: 12px !important;
+              }
+              .admin-form-container {
+                padding: 16px !important;
+              }
+            }
+            @media (max-width: 768px) {
+              .admin-social-table {
+                display: none !important;
+              }
+              .admin-social-mobile-view {
+                display: block !important;
+              }
+            }
+            @media (min-width: 769px) {
+              .admin-social-table {
+                display: block !important;
+              }
+              .admin-social-mobile-view {
+                display: none !important;
+              }
+            }
+          `
+        }} />
         <h2 style={{ fontSize: "20px", fontWeight: "bold", color: "#000", marginBottom: "16px" }}>➕ Add New Social Link</h2>
 
         <form onSubmit={handleSubmit}>
           <div
+            className="admin-social-form-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
@@ -413,8 +449,141 @@ export default function AdminSocial() {
             📭 No social links found. Add your first social link above!
           </div>
         ) : (
-        <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+        <>
+        {/* Mobile Card View */}
+        <div className="admin-social-mobile-view" style={{ display: "none" }}>
+          <div style={{ display: "grid", gap: "16px" }}>
+            {socialLinks.map((social, index) => {
+              const socialId = social._id || social.id
+              return (
+                <div
+                  key={socialId}
+                  style={{
+                    backgroundColor: "#f8fafc",
+                    border: "2px solid #FFD700",
+                    borderRadius: "12px",
+                    padding: "16px",
+                    boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", marginBottom: "12px" }}>
+                    <div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
+                        <span style={{ fontSize: "20px" }}>
+                          {social.platform === "WhatsApp" ? "📱" : 
+                           social.platform === "Telegram" ? "✈️" : 
+                           social.platform === "Instagram" ? "📷" : 
+                           social.platform === "Facebook" ? "👥" : 
+                           social.platform === "Twitter" ? "🐦" : 
+                           social.platform === "YouTube" ? "📺" : "🔗"}
+                        </span>
+                        <h3 style={{ fontSize: "18px", fontWeight: "bold", color: "#000", margin: 0 }}>
+                          {social.platform} - {social.name}
+                        </h3>
+                      </div>
+                      <div style={{ fontSize: "12px", color: "#666", marginTop: "4px" }}>
+                        {social.description}
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => handleToggleStatus(socialId)}
+                      disabled={saving}
+                      style={{
+                        backgroundColor: social.isActive ? "#00FF00" : "#FF0000",
+                        color: "#000",
+                        padding: "4px 12px",
+                        borderRadius: "12px",
+                        fontSize: "11px",
+                        fontWeight: "bold",
+                        border: "none",
+                        cursor: saving ? "not-allowed" : "pointer",
+                        opacity: saving ? 0.6 : 1,
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {social.isActive ? "✅ Active" : "❌ Inactive"}
+                    </button>
+                  </div>
+
+                  <div style={{ 
+                    padding: "12px",
+                    backgroundColor: "#fff",
+                    borderRadius: "8px",
+                    marginBottom: "12px",
+                    border: "1px solid #e5e7eb",
+                  }}>
+                    <div style={{ fontSize: "12px", color: "#666", marginBottom: "4px" }}>Link:</div>
+                    <a
+                      href={social.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        color: "#007BFF",
+                        textDecoration: "none",
+                        fontSize: "14px",
+                        wordBreak: "break-all",
+                        display: "block",
+                      }}
+                    >
+                      {social.link}
+                    </a>
+                  </div>
+
+                  <div style={{ display: "flex", gap: "8px", justifyContent: "stretch" }}>
+                    <button
+                      onClick={() => handleEdit(socialId)}
+                      disabled={saving}
+                      style={{
+                        flex: 1,
+                        backgroundColor: "#007BFF",
+                        color: "#FFF",
+                        border: "none",
+                        padding: "12px",
+                        borderRadius: "8px",
+                        fontSize: "14px",
+                        fontWeight: "bold",
+                        cursor: saving ? "not-allowed" : "pointer",
+                        opacity: saving ? 0.6 : 1,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: "6px",
+                      }}
+                    >
+                      ✏️ Edit
+                    </button>
+                    <button
+                      onClick={() => handleDelete(socialId)}
+                      disabled={saving}
+                      style={{
+                        flex: 1,
+                        backgroundColor: "#FF0000",
+                        color: "#FFF",
+                        border: "none",
+                        padding: "12px",
+                        borderRadius: "8px",
+                        fontSize: "14px",
+                        fontWeight: "bold",
+                        cursor: saving ? "not-allowed" : "pointer",
+                        opacity: saving ? 0.6 : 1,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: "6px",
+                      }}
+                    >
+                      🗑️ Delete
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="admin-social-table" style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "800px" }}>
             <thead>
               <tr style={{ backgroundColor: "#FFD700" }}>
                 <th
@@ -594,6 +763,7 @@ export default function AdminSocial() {
             </tbody>
           </table>
         </div>
+        </>
         )}
       </div>
 

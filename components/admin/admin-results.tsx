@@ -24,11 +24,66 @@ export default function AdminResults() {
 
   const [results, setResults] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  const [gameOptions, setGameOptions] = useState<string[]>([])
+  const [newGameName, setNewGameName] = useState("")
+  const [showAddGame, setShowAddGame] = useState(false)
+  const [addingGame, setAddingGame] = useState(false)
 
-  // Fetch results from API on mount
+  // Fetch results and games from API on mount
   useEffect(() => {
     fetchResults()
+    fetchGames()
   }, [])
+
+  const fetchGames = async () => {
+    try {
+      const response = await fetch('/api/games')
+      const result = await response.json()
+      if (result.success) {
+        setGameOptions(result.data)
+      }
+    } catch (error) {
+      console.error('Error fetching games:', error)
+      // Fallback to default games
+      setGameOptions([
+        "SADAR BAZAR", "GWALIOR", "DELHI MATKA", "SHRI GANESH", "AGRA", 
+        "FARIDABAD", "ALWAR", "GAZIABAD", "DWARKA", "GALI", "DISAWAR", 
+        "GHAZIABAD", "DELHI BAZAAR", "TAJ", "NEW DELHI"
+      ])
+    }
+  }
+
+  const handleAddNewGame = async () => {
+    if (!newGameName.trim()) {
+      alert("❌ Please enter a game name!")
+      return
+    }
+
+    try {
+      setAddingGame(true)
+      const response = await fetch('/api/games', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: newGameName.trim() })
+      })
+
+      const result = await response.json()
+      if (result.success) {
+        setNewResult({ ...newResult, game: result.data })
+        setNewGameName("")
+        setShowAddGame(false)
+        alert("✅ Game added successfully!")
+        await fetchGames()
+      } else {
+        alert(`❌ Error: ${result.error}`)
+      }
+    } catch (error) {
+      console.error('Error adding game:', error)
+      alert('❌ Failed to add game')
+    } finally {
+      setAddingGame(false)
+    }
+  }
 
   const fetchResults = async () => {
     try {
@@ -157,11 +212,6 @@ export default function AdminResults() {
     }
   }
 
-  const gameOptions = [
-    "SADAR BAZAR", "GWALIOR", "DELHI MATKA", "SHRI GANESH", "AGRA", 
-    "FARIDABAD", "ALWAR", "GAZIABAD", "DWARKA", "GALI", "DISAWAR", 
-    "GHAZIABAD", "DELHI BAZAAR", "TAJ", "NEW DELHI"
-  ]
 
   // Helper functions for date and time conversion
   const formatTimeForInput = (timeStr: string) => {
@@ -204,6 +254,7 @@ export default function AdminResults() {
 
       {/* Add New Result Form */}
       <div
+        className="admin-form-container"
         style={{
           backgroundColor: "#fff",
           padding: "24px",
@@ -213,16 +264,65 @@ export default function AdminResults() {
           marginBottom: "32px",
         }}
       >
+        <style dangerouslySetInnerHTML={{
+          __html: `
+            @media (max-width: 768px) {
+              .admin-form-grid {
+                grid-template-columns: 1fr !important;
+              }
+              .desktop-results-view {
+                display: none !important;
+              }
+              .mobile-results-view {
+                display: block !important;
+              }
+            }
+            @media (min-width: 769px) {
+              .desktop-results-view {
+                display: block !important;
+              }
+              .mobile-results-view {
+                display: none !important;
+              }
+            }
+            @media (max-width: 640px) {
+              .admin-results-table td,
+              .admin-results-table th {
+                padding: 8px 6px !important;
+                font-size: 12px !important;
+              }
+              .admin-results-table {
+                min-width: 700px !important;
+              }
+            }
+            @media (max-width: 480px) {
+              .admin-form-grid {
+                grid-template-columns: 1fr !important;
+                gap: 12px !important;
+              }
+              .admin-form-container {
+                padding: 16px !important;
+              }
+            }
+            @media (max-width: 768px) {
+              .edit-modal-content {
+                padding: 20px !important;
+                margin: 16px !important;
+              }
+            }
+          `
+        }} />
         <h2 style={{ fontSize: "20px", fontWeight: "bold", color: "#000", marginBottom: "16px" }}>➕ Add New Result</h2>
 
         <form onSubmit={handleSubmit}>
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
               gap: "16px",
               marginBottom: "16px",
             }}
+            className="admin-form-grid"
           >
             <div>
               <label
@@ -234,26 +334,128 @@ export default function AdminResults() {
                   marginBottom: "4px",
                 }}
               >
-                Game Name
+                Game Name / Location
               </label>
-              <select
-                value={newResult.game}
-                onChange={(e) => setNewResult({ ...newResult, game: e.target.value })}
-                style={{
-                  width: "100%",
-                  padding: "8px 12px",
-                  border: "2px solid #FFD700",
-                  borderRadius: "6px",
-                  fontSize: "14px",
-                  fontWeight: "bold",
-                }}
-              >
-                {gameOptions.map((game) => (
-                  <option key={game} value={game}>
-                    {game}
-                  </option>
-                ))}
-              </select>
+              
+              {showAddGame ? (
+                <div style={{ display: "flex", gap: "8px", marginBottom: "8px", flexWrap: "wrap" }}>
+                  <input
+                    type="text"
+                    value={newGameName}
+                    onChange={(e) => setNewGameName(e.target.value.toUpperCase())}
+                    placeholder="Enter new game/location name"
+                    style={{
+                      flex: "1 1 200px",
+                      minWidth: "150px",
+                      padding: "8px 12px",
+                      border: "2px solid #007BFF",
+                      borderRadius: "6px",
+                      fontSize: "14px",
+                      fontWeight: "bold",
+                      height: "38px",
+                      boxSizing: "border-box",
+                    }}
+                    onKeyPress={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault()
+                        handleAddNewGame()
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddNewGame}
+                    disabled={addingGame}
+                    style={{
+                      backgroundColor: addingGame ? "#666" : "#007BFF",
+                      color: "#fff",
+                      border: "none",
+                      borderRadius: "6px",
+                      padding: "8px 16px",
+                      fontSize: "14px",
+                      fontWeight: "bold",
+                      cursor: addingGame ? "not-allowed" : "pointer",
+                      opacity: addingGame ? 0.6 : 1,
+                      whiteSpace: "nowrap",
+                      height: "38px",
+                      boxSizing: "border-box",
+                    }}
+                  >
+                    {addingGame ? "⏳" : "✅"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowAddGame(false)}
+                    style={{
+                      backgroundColor: "#666",
+                      color: "#fff",
+                      border: "none",
+                      borderRadius: "6px",
+                      padding: "8px 12px",
+                      fontSize: "14px",
+                      fontWeight: "bold",
+                      cursor: "pointer",
+                      whiteSpace: "nowrap",
+                      height: "38px",
+                      boxSizing: "border-box",
+                    }}
+                  >
+                    ✖️ Cancel
+                  </button>
+                </div>
+              ) : null}
+              
+              <div style={{ display: "flex", gap: "8px", alignItems: "stretch", flexWrap: "wrap" }}>
+                <select
+                  value={newResult.game}
+                  onChange={(e) => setNewResult({ ...newResult, game: e.target.value })}
+                  style={{
+                    flex: "1 1 150px",
+                    minWidth: "120px",
+                    padding: "8px 12px",
+                    border: "2px solid #FFD700",
+                    borderRadius: "6px",
+                    fontSize: "14px",
+                    fontWeight: "bold",
+                    height: "38px",
+                    boxSizing: "border-box",
+                    lineHeight: "1.5",
+                  }}
+                >
+                  {gameOptions.length > 0 ? (
+                    gameOptions.map((game) => (
+                      <option key={game} value={game}>
+                        {game}
+                      </option>
+                    ))
+                  ) : (
+                    <option value="GALI">Loading...</option>
+                  )}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setShowAddGame(!showAddGame)}
+                  style={{
+                    backgroundColor: showAddGame ? "#FFD700" : "#000",
+                    color: "#fff",
+                    border: "2px solid #FFD700",
+                    borderRadius: "6px",
+                    padding: "8px 12px",
+                    fontSize: "12px",
+                    fontWeight: "bold",
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                    height: "38px",
+                    boxSizing: "border-box",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flex: "0 0 auto",
+                  }}
+                >
+                  ➕ Add New
+                </button>
+              </div>
             </div>
 
 
@@ -281,6 +483,9 @@ export default function AdminResults() {
                   borderRadius: "6px",
                   fontSize: "14px",
                   fontWeight: "bold",
+                  height: "38px",
+                  boxSizing: "border-box",
+                  lineHeight: "1.5",
                 }}
                 required
               />
@@ -298,7 +503,7 @@ export default function AdminResults() {
               >
                 Time
               </label>
-              <div style={{ display: "flex", gap: "8px" }}>
+              <div style={{ display: "flex", gap: "8px", alignItems: "stretch", flexWrap: "wrap" }}>
                 <input
                   type="time"
                   value={timeInputValue}
@@ -315,12 +520,16 @@ export default function AdminResults() {
                     }
                   }}
                   style={{
-                    flex: 1,
+                    flex: "1 1 120px",
+                    minWidth: "100px",
                     padding: "8px 12px",
                     border: "2px solid #FFD700",
                     borderRadius: "6px",
                     fontSize: "14px",
                     fontWeight: "bold",
+                    height: "38px",
+                    boxSizing: "border-box",
+                    lineHeight: "1.5",
                   }}
                   required
                 />
@@ -343,12 +552,17 @@ export default function AdminResults() {
                     }
                   }}
                   style={{
+                    flex: "1 1 120px",
+                    minWidth: "100px",
                     padding: "8px 12px",
                     border: "2px solid #FFD700",
                     borderRadius: "6px",
                     fontSize: "14px",
                     fontWeight: "bold",
                     backgroundColor: "#fff",
+                    height: "38px",
+                    boxSizing: "border-box",
+                    lineHeight: "1.5",
                   }}
                 >
                   <option value="">Quick Select</option>
@@ -378,7 +592,7 @@ export default function AdminResults() {
               >
                 Date
               </label>
-              <div style={{ display: "flex", gap: "8px" }}>
+              <div style={{ display: "flex", gap: "8px", alignItems: "stretch", flexWrap: "wrap" }}>
                 <input
                   type="date"
                   value={dateInputValue}
@@ -395,12 +609,16 @@ export default function AdminResults() {
                     }
                   }}
                   style={{
-                    flex: 1,
+                    flex: "1 1 150px",
+                    minWidth: "120px",
                     padding: "8px 12px",
                     border: "2px solid #FFD700",
                     borderRadius: "6px",
                     fontSize: "14px",
                     fontWeight: "bold",
+                    height: "38px",
+                    boxSizing: "border-box",
+                    lineHeight: "1.5",
                   }}
                   required
                 />
@@ -426,6 +644,12 @@ export default function AdminResults() {
                     fontWeight: "bold",
                     cursor: "pointer",
                     whiteSpace: "nowrap",
+                    height: "38px",
+                    boxSizing: "border-box",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flex: "0 0 auto",
                   }}
                 >
                   📅 Today
@@ -433,19 +657,36 @@ export default function AdminResults() {
               </div>
             </div>
 
-            <div style={{ display: "flex", alignItems: "end" }}>
+            <div>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "14px",
+                  fontWeight: "bold",
+                  color: "#374151",
+                  marginBottom: "4px",
+                  visibility: "hidden",
+                }}
+              >
+                Actions
+              </label>
               <button
                 type="submit"
                 style={{
                   width: "100%",
                   backgroundColor: "#000",
                   color: "#FFD700",
-                  padding: "10px 16px",
+                  padding: "8px 16px",
                   border: "2px solid #FFD700",
                   borderRadius: "6px",
                   fontSize: "14px",
                   fontWeight: "bold",
                   cursor: "pointer",
+                  height: "38px",
+                  boxSizing: "border-box",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                 }}
               >
                 ✅ Add Result
@@ -457,6 +698,7 @@ export default function AdminResults() {
 
       {/* Results Table */}
       <div
+        className="admin-form-container"
         style={{
           backgroundColor: "#fff",
           padding: "24px",
@@ -469,83 +711,217 @@ export default function AdminResults() {
           📊 All Published Results
         </h2>
 
-        <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+        {/* Mobile Card View */}
+        <div className="mobile-results-view" style={{ display: "none" }}>
+          {loading ? (
+            <div style={{ textAlign: "center", padding: "40px", fontSize: "16px", fontWeight: "bold" }}>
+              ⏳ Loading results...
+            </div>
+          ) : results.length === 0 ? (
+            <div style={{ textAlign: "center", padding: "40px", fontSize: "16px", fontWeight: "bold", color: "#666" }}>
+              📭 No results found. Add your first result above!
+            </div>
+          ) : (
+            <div style={{ display: "grid", gap: "16px" }}>
+              {results.map((result, index) => {
+                const resultId = result._id || result.id
+                return (
+                  <div
+                    key={resultId}
+                    style={{
+                      backgroundColor: "#f8fafc",
+                      border: "2px solid #FFD700",
+                      borderRadius: "12px",
+                      padding: "16px",
+                      boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
+                    }}
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", marginBottom: "12px" }}>
+                      <div>
+                        <h3 style={{ fontSize: "18px", fontWeight: "bold", color: "#000", marginBottom: "4px" }}>
+                          {result.game}
+                        </h3>
+                        <div style={{ fontSize: "12px", color: "#666" }}>
+                          {result.date} • {result.time}
+                        </div>
+                      </div>
+                      <span
+                        style={{
+                          backgroundColor: "#00FF00",
+                          color: "#000",
+                          padding: "4px 12px",
+                          borderRadius: "12px",
+                          fontSize: "11px",
+                          fontWeight: "bold",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {result.status}
+                      </span>
+                    </div>
+
+                    <div style={{ 
+                      display: "grid", 
+                      gridTemplateColumns: "1fr 1fr", 
+                      gap: "12px", 
+                      marginBottom: "16px",
+                      padding: "12px",
+                      backgroundColor: "#fff",
+                      borderRadius: "8px",
+                      border: "1px solid #e5e7eb",
+                    }}>
+                      <div style={{ textAlign: "center" }}>
+                        <div style={{ fontSize: "12px", color: "#666", marginBottom: "4px" }}>Yesterday</div>
+                        <div style={{ fontSize: "24px", fontWeight: "bold", color: "#FF0000" }}>
+                          {result.yesterdayResult || "N/A"}
+                        </div>
+                      </div>
+                      <div style={{ textAlign: "center" }}>
+                        <div style={{ fontSize: "12px", color: "#666", marginBottom: "4px" }}>Today</div>
+                        <div style={{ 
+                          fontSize: "24px", 
+                          fontWeight: "bold", 
+                          color: result.todayResult === "WAITING..." ? "#FFA500" : "#FF0000" 
+                        }}>
+                          {result.todayResult}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style={{ display: "flex", gap: "8px", justifyContent: "stretch" }}>
+                      <button
+                        onClick={() => handleEdit(resultId)}
+                        style={{
+                          flex: 1,
+                          backgroundColor: "#007BFF",
+                          color: "#FFF",
+                          border: "none",
+                          padding: "12px",
+                          borderRadius: "8px",
+                          fontSize: "14px",
+                          fontWeight: "bold",
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "6px",
+                        }}
+                      >
+                        ✏️ Edit
+                      </button>
+                      <button
+                        onClick={() => handleDelete(resultId)}
+                        style={{
+                          flex: 1,
+                          backgroundColor: "#FF0000",
+                          color: "#FFF",
+                          border: "none",
+                          padding: "12px",
+                          borderRadius: "8px",
+                          fontSize: "14px",
+                          fontWeight: "bold",
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "6px",
+                        }}
+                      >
+                        🗑️ Delete
+                      </button>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="desktop-results-view" style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
+          <table className="admin-results-table" style={{ width: "100%", borderCollapse: "collapse", minWidth: "800px" }}>
             <thead>
               <tr style={{ backgroundColor: "#FFD700" }}>
                 <th
                   style={{
-                    padding: "12px",
+                    padding: "12px 8px",
                     textAlign: "left",
                     border: "2px solid #000",
                     fontWeight: "bold",
-                    fontSize: "16px",
+                    fontSize: "14px",
+                    whiteSpace: "nowrap",
                   }}
                 >
                   Game
                 </th>
                 <th
                   style={{
-                    padding: "12px",
+                    padding: "12px 8px",
                     textAlign: "center",
                     border: "2px solid #000",
                     fontWeight: "bold",
-                    fontSize: "16px",
+                    fontSize: "14px",
+                    whiteSpace: "nowrap",
                   }}
                 >
-                  Yesterday's Result (कल आया था)
+                  Yesterday's Result
                 </th>
                 <th
                   style={{
-                    padding: "12px",
+                    padding: "12px 8px",
                     textAlign: "center",
                     border: "2px solid #000",
                     fontWeight: "bold",
-                    fontSize: "16px",
+                    fontSize: "14px",
+                    whiteSpace: "nowrap",
                   }}
                 >
-                  Today's Result (आज का रिजल्ट)
+                  Today's Result
                 </th>
                 <th
                   style={{
-                    padding: "12px",
+                    padding: "12px 8px",
                     textAlign: "center",
                     border: "2px solid #000",
                     fontWeight: "bold",
-                    fontSize: "16px",
+                    fontSize: "14px",
+                    whiteSpace: "nowrap",
                   }}
                 >
                   Time
                 </th>
                 <th
                   style={{
-                    padding: "12px",
+                    padding: "12px 8px",
                     textAlign: "center",
                     border: "2px solid #000",
                     fontWeight: "bold",
-                    fontSize: "16px",
+                    fontSize: "14px",
+                    whiteSpace: "nowrap",
                   }}
                 >
                   Date
                 </th>
                 <th
                   style={{
-                    padding: "12px",
+                    padding: "12px 8px",
                     textAlign: "center",
                     border: "2px solid #000",
                     fontWeight: "bold",
-                    fontSize: "16px",
+                    fontSize: "14px",
+                    whiteSpace: "nowrap",
                   }}
                 >
                   Status
                 </th>
                 <th
                   style={{
-                    padding: "12px",
+                    padding: "12px 8px",
                     textAlign: "center",
                     border: "2px solid #000",
                     fontWeight: "bold",
-                    fontSize: "16px",
+                    fontSize: "14px",
+                    whiteSpace: "nowrap",
                   }}
                 >
                   Actions
@@ -572,20 +948,20 @@ export default function AdminResults() {
                 <tr key={resultId} style={{ backgroundColor: index % 2 === 0 ? "#FFF" : "#F9F9F9" }}>
                   <td
                     style={{
-                      padding: "12px",
+                      padding: "12px 8px",
                       border: "1px solid #000",
                       fontWeight: "bold",
-                      fontSize: "16px",
+                      fontSize: "14px",
                     }}
                   >
                     {result.game}
                   </td>
                   <td
                     style={{
-                      padding: "12px",
+                      padding: "12px 8px",
                       border: "1px solid #000",
                       textAlign: "center",
-                      fontSize: "20px",
+                      fontSize: "18px",
                       fontWeight: "bold",
                       color: "#FF0000",
                     }}
@@ -594,10 +970,10 @@ export default function AdminResults() {
                   </td>
                   <td
                     style={{
-                      padding: "12px",
+                      padding: "12px 8px",
                       border: "1px solid #000",
                       textAlign: "center",
-                      fontSize: "20px",
+                      fontSize: "18px",
                       fontWeight: "bold",
                       color: result.todayResult === "WAITING..." ? "#FFA500" : "#FF0000",
                     }}
@@ -606,25 +982,27 @@ export default function AdminResults() {
                   </td>
                   <td
                     style={{
-                      padding: "12px",
+                      padding: "12px 8px",
                       border: "1px solid #000",
                       textAlign: "center",
                       fontWeight: "bold",
+                      fontSize: "14px",
                     }}
                   >
                     {result.time}
                   </td>
                   <td
                     style={{
-                      padding: "12px",
+                      padding: "12px 8px",
                       border: "1px solid #000",
                       textAlign: "center",
                       fontWeight: "bold",
+                      fontSize: "14px",
                     }}
                   >
                     {result.date}
                   </td>
-                  <td style={{ padding: "12px", border: "1px solid #000", textAlign: "center" }}>
+                  <td style={{ padding: "12px 8px", border: "1px solid #000", textAlign: "center" }}>
                     <span
                       style={{
                         backgroundColor: "#00FF00",
@@ -638,19 +1016,20 @@ export default function AdminResults() {
                       {result.status}
                     </span>
                   </td>
-                  <td style={{ padding: "12px", border: "1px solid #000", textAlign: "center" }}>
-                    <div style={{ display: "flex", gap: "8px", justifyContent: "center" }}>
+                  <td style={{ padding: "12px 8px", border: "1px solid #000", textAlign: "center" }}>
+                    <div style={{ display: "flex", gap: "6px", justifyContent: "center", flexWrap: "wrap" }}>
                       <button
                         onClick={() => handleEdit(resultId)}
                         style={{
                           backgroundColor: "#007BFF",
                           color: "#FFF",
                           border: "none",
-                          padding: "6px 12px",
+                          padding: "6px 10px",
                           borderRadius: "4px",
-                          fontSize: "12px",
+                          fontSize: "11px",
                           fontWeight: "bold",
                           cursor: "pointer",
+                          whiteSpace: "nowrap",
                         }}
                       >
                         ✏️ Edit
@@ -661,11 +1040,12 @@ export default function AdminResults() {
                           backgroundColor: "#FF0000",
                           color: "#FFF",
                           border: "none",
-                          padding: "6px 12px",
+                          padding: "6px 10px",
                           borderRadius: "4px",
-                          fontSize: "12px",
+                          fontSize: "11px",
                           fontWeight: "bold",
                           cursor: "pointer",
+                          whiteSpace: "nowrap",
                         }}
                       >
                         🗑️ Delete
@@ -695,17 +1075,19 @@ export default function AdminResults() {
             alignItems: "center",
             justifyContent: "center",
             zIndex: 1000,
+            padding: "16px",
           }}
         >
           <div
+            className="edit-modal-content"
             style={{
               backgroundColor: "#fff",
-              padding: "32px",
+              padding: "24px",
               borderRadius: "12px",
               border: "3px solid #FFD700",
               boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
               maxWidth: "600px",
-              width: "90%",
+              width: "100%",
               maxHeight: "90vh",
               overflowY: "auto",
             }}
@@ -716,6 +1098,7 @@ export default function AdminResults() {
 
             <form onSubmit={handleUpdate}>
               <div
+                className="admin-form-grid"
                 style={{
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
@@ -745,13 +1128,20 @@ export default function AdminResults() {
                       borderRadius: "6px",
                       fontSize: "14px",
                       fontWeight: "bold",
+                      height: "38px",
+                      boxSizing: "border-box",
+                      lineHeight: "1.5",
                     }}
                   >
-                    {gameOptions.map((game) => (
-                      <option key={game} value={game}>
-                        {game}
-                      </option>
-                    ))}
+                    {gameOptions.length > 0 ? (
+                      gameOptions.map((game) => (
+                        <option key={game} value={game}>
+                          {game}
+                        </option>
+                      ))
+                    ) : (
+                      <option value="">Loading...</option>
+                    )}
                   </select>
                 </div>
 
@@ -782,6 +1172,9 @@ export default function AdminResults() {
                       backgroundColor: "#F5F5F5",
                       color: "#666666",
                       cursor: "not-allowed",
+                      height: "38px",
+                      boxSizing: "border-box",
+                      lineHeight: "1.5",
                     }}
                     readOnly
                     disabled
@@ -812,6 +1205,9 @@ export default function AdminResults() {
                       borderRadius: "6px",
                       fontSize: "14px",
                       fontWeight: "bold",
+                      height: "38px",
+                      boxSizing: "border-box",
+                      lineHeight: "1.5",
                     }}
                     required
                   />
@@ -829,7 +1225,7 @@ export default function AdminResults() {
                   >
                     Time
                   </label>
-                  <div style={{ display: "flex", gap: "8px" }}>
+                  <div style={{ display: "flex", gap: "8px", alignItems: "stretch", flexWrap: "wrap" }}>
                     <input
                       type="time"
                       value={timeInputValue}
@@ -846,12 +1242,16 @@ export default function AdminResults() {
                         }
                       }}
                       style={{
-                        flex: 1,
+                        flex: "1 1 120px",
+                        minWidth: "100px",
                         padding: "8px 12px",
                         border: "2px solid #FFD700",
                         borderRadius: "6px",
                         fontSize: "14px",
                         fontWeight: "bold",
+                        height: "38px",
+                        boxSizing: "border-box",
+                        lineHeight: "1.5",
                       }}
                       required
                     />
@@ -874,12 +1274,17 @@ export default function AdminResults() {
                         }
                       }}
                       style={{
+                        flex: "1 1 120px",
+                        minWidth: "100px",
                         padding: "8px 12px",
                         border: "2px solid #FFD700",
                         borderRadius: "6px",
                         fontSize: "14px",
                         fontWeight: "bold",
                         backgroundColor: "#fff",
+                        height: "38px",
+                        boxSizing: "border-box",
+                        lineHeight: "1.5",
                       }}
                     >
                       <option value="">Quick Select</option>
@@ -909,7 +1314,7 @@ export default function AdminResults() {
                   >
                     Date
                   </label>
-                  <div style={{ display: "flex", gap: "8px" }}>
+                  <div style={{ display: "flex", gap: "8px", alignItems: "stretch", flexWrap: "wrap" }}>
                     <input
                       type="date"
                       value={dateInputValue}
@@ -926,12 +1331,16 @@ export default function AdminResults() {
                         }
                       }}
                       style={{
-                        flex: 1,
+                        flex: "1 1 150px",
+                        minWidth: "120px",
                         padding: "8px 12px",
                         border: "2px solid #FFD700",
                         borderRadius: "6px",
                         fontSize: "14px",
                         fontWeight: "bold",
+                        height: "38px",
+                        boxSizing: "border-box",
+                        lineHeight: "1.5",
                       }}
                       required
                     />
@@ -957,6 +1366,12 @@ export default function AdminResults() {
                         fontWeight: "bold",
                         cursor: "pointer",
                         whiteSpace: "nowrap",
+                        height: "38px",
+                        boxSizing: "border-box",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flex: "0 0 auto",
                       }}
                     >
                       📅 Today
@@ -965,7 +1380,7 @@ export default function AdminResults() {
                 </div>
               </div>
 
-              <div style={{ display: "flex", gap: "16px", justifyContent: "flex-end" }}>
+              <div style={{ display: "flex", gap: "12px", justifyContent: "flex-end", flexWrap: "wrap" }}>
                 <button
                   type="button"
                   onClick={handleCancelEdit}
@@ -978,6 +1393,8 @@ export default function AdminResults() {
                     fontSize: "14px",
                     fontWeight: "bold",
                     cursor: "pointer",
+                    flex: "1 1 120px",
+                    minWidth: "100px",
                   }}
                 >
                   ❌ Cancel
@@ -989,6 +1406,8 @@ export default function AdminResults() {
                     color: "#FFD700",
                     padding: "10px 20px",
                     border: "2px solid #FFD700",
+                    flex: "1 1 120px",
+                    minWidth: "100px",
                     borderRadius: "6px",
                     fontSize: "14px",
                     fontWeight: "bold",
