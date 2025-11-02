@@ -37,10 +37,25 @@ export default function Home() {
     schedules: true,
     yearCharts: true
   })
+  const [refreshing, setRefreshing] = useState(false)
 
   useEffect(() => {
     fetchDataInPriority()
   }, [])
+
+  const handleRefresh = async () => {
+    setRefreshing(true)
+    // Reset all loading states
+    setLoadingStates({
+      latestResults: true,
+      socialLinks: true,
+      settings: true,
+      schedules: true,
+      yearCharts: true
+    })
+    await fetchDataInPriority()
+    setRefreshing(false)
+  }
 
   const fetchDataInPriority = async () => {
     // 1. Fetch latestResults first (highest priority)
@@ -200,6 +215,74 @@ export default function Home() {
 
       <ImportantNotices settings={data?.settings} />
       <Footer settings={data?.settings} />
+
+      {/* Refresh Button - Fixed Bottom Right */}
+      <button
+        onClick={handleRefresh}
+        disabled={refreshing || Object.values(loadingStates).some(loading => loading)}
+        style={{
+          position: "fixed",
+          bottom: "24px",
+          right: "24px",
+          backgroundColor: "#000",
+          color: "#fff",
+          border: "none",
+          borderRadius: "8px",
+          padding: "12px 20px",
+          fontSize: "16px",
+          fontWeight: "bold",
+          cursor: refreshing || Object.values(loadingStates).some(loading => loading) ? "not-allowed" : "pointer",
+          display: "flex",
+          alignItems: "center",
+          gap: "10px",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+          zIndex: 1000,
+          transition: "all 0.3s ease",
+          opacity: refreshing || Object.values(loadingStates).some(loading => loading) ? 0.6 : 1,
+        }}
+        onMouseEnter={(e) => {
+          if (!refreshing && !Object.values(loadingStates).some(loading => loading)) {
+            e.currentTarget.style.transform = "scale(1.05)"
+            e.currentTarget.style.boxShadow = "0 6px 16px rgba(0,0,0,0.4)"
+          }
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.transform = "scale(1)"
+          e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.3)"
+        }}
+        title="Refresh Page Data"
+      >
+        <span>Refresh</span>
+        <div
+          className={refreshing ? "refresh-icon-spin" : ""}
+          style={{
+            width: "32px",
+            height: "32px",
+            backgroundColor: "#007BFF",
+            borderRadius: "50%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: "18px",
+            color: "#fff",
+          }}
+        >
+          🔄
+        </div>
+      </button>
+
+      {/* Add CSS for spin animation */}
+      <style dangerouslySetInnerHTML={{
+        __html: `
+          @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+          .refresh-icon-spin {
+            animation: spin 1s linear infinite;
+          }
+        `
+      }} />
     </div>
   )
 }

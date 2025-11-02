@@ -597,6 +597,46 @@ export default function AdminSocial() {
         )}
       </div>
 
+      {/* Refresh Button - Fixed Bottom Right */}
+      <button
+        onClick={fetchSocialLinks}
+        disabled={loading || saving}
+        style={{
+          position: "fixed",
+          bottom: "24px",
+          right: "24px",
+          backgroundColor: loading || saving ? "#666" : "#FFD700",
+          color: "#000",
+          border: "3px solid #000",
+          borderRadius: "50%",
+          width: "64px",
+          height: "64px",
+          fontSize: "28px",
+          fontWeight: "bold",
+          cursor: loading || saving ? "not-allowed" : "pointer",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          zIndex: 999,
+          transition: "all 0.3s ease",
+          opacity: loading || saving ? 0.6 : 1,
+        }}
+        onMouseEnter={(e) => {
+          if (!loading && !saving) {
+            e.currentTarget.style.transform = "scale(1.1)"
+            e.currentTarget.style.boxShadow = "0 6px 16px rgba(0,0,0,0.4)"
+          }
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.transform = "scale(1)"
+          e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.3)"
+        }}
+        title="Refresh Social Links"
+      >
+        {loading ? "⏳" : "🔄"}
+      </button>
+
       {/* Edit Form Modal */}
       {editingId && (
         <div
