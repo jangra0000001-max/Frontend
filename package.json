@@ -4,11 +4,14 @@
   "private": true,
   "scripts": {
     "build": "next build",
+    "type": "module",
     "dev": "next dev",
     "lint": "next lint",
     "start": "next start",
-    "seed": "tsx scripts/seed.ts"
+    "seed": "ts-node --transpile-only scripts/seed-nov-2025-results.ts",
+    "seed:gwalior": "tsx scripts/seed-gwalior-data.ts"
   },
+ 
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
     "@radix-ui/react-accordion": "1.2.2",

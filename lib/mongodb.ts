@@ -50,4 +50,5 @@ export const COLLECTIONS = {
   HIGHLIGHTS: 'highlights',
   RESULT_SECTIONS: 'result_sections',
   GAMES: 'games',
+  PAGES: 'pages',
 } as const

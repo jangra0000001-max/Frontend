@@ -2,16 +2,46 @@
 import type React from "react"
 import { useState, useEffect } from "react"
 
+const INDIA_TIMEZONE = "Asia/Kolkata"
+
+const displayDateFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: INDIA_TIMEZONE,
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+})
+
+const inputDateFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: INDIA_TIMEZONE,
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+})
+
+const getISTDisplayDate = (date: Date = new Date()) => displayDateFormatter.format(date)
+const getISTInputDate = (date: Date = new Date()) => inputDateFormatter.format(date)
+
+const parseInputDateToISTDisplay = (value: string) => {
+  if (!value) return ""
+  const [year, month, day] = value.split("-").map(Number)
+  if ([year, month, day].some(Number.isNaN)) return ""
+  const utcDate = new Date(Date.UTC(year, month - 1, day))
+  return getISTDisplayDate(utcDate)
+}
+
 export default function AdminResults() {
+  const initialDateInput = getISTInputDate()
+  const initialDisplayDate = parseInputDateToISTDisplay(initialDateInput) || getISTDisplayDate()
+
   const [newResult, setNewResult] = useState({
     game: "GALI",
     yesterdayResult: "",
     todayResult: "",
     time: "",
-    date: "",
+    date: initialDisplayDate,
   })
   const [timeInputValue, setTimeInputValue] = useState("")
-  const [dateInputValue, setDateInputValue] = useState("")
+  const [dateInputValue, setDateInputValue] = useState(initialDateInput)
 
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editForm, setEditForm] = useState({
@@ -23,6 +53,8 @@ export default function AdminResults() {
   })
 
   const [results, setResults] = useState<any[]>([])
+  const [filteredResults, setFilteredResults] = useState<any[]>([])
+  const [filterDateInput, setFilterDateInput] = useState("")
   const [loading, setLoading] = useState(true)
   const [gameOptions, setGameOptions] = useState<string[]>([])
   const [newGameName, setNewGameName] = useState("")
@@ -34,6 +66,20 @@ export default function AdminResults() {
     fetchResults()
     fetchGames()
   }, [])
+
+useEffect(() => {
+  if (!filterDateInput) {
+    setFilteredResults(results)
+    return
+  }
+
+  const formattedDate = parseInputDateToISTDisplay(filterDateInput)
+  if (formattedDate) {
+    setFilteredResults(results.filter((result) => result.date === formattedDate))
+  } else {
+    setFilteredResults(results)
+  }
+}, [filterDateInput, results])
 
   const fetchGames = async () => {
     try {
@@ -92,6 +138,7 @@ export default function AdminResults() {
       const result = await response.json()
       if (result.success) {
         setResults(result.data)
+        setFilteredResults(result.data)
       }
     } catch (error) {
       console.error('Error fetching results:', error)
@@ -117,9 +164,11 @@ export default function AdminResults() {
         })
         const result = await response.json()
         if (result.success) {
-          setNewResult({ game: "GALI", yesterdayResult: "", todayResult: "", time: "", date: "" })
+          const todaysIso = getISTInputDate()
+          const todaysDisplay = parseInputDateToISTDisplay(todaysIso) || getISTDisplayDate()
+          setNewResult({ game: "GALI", yesterdayResult: "", todayResult: "", time: "", date: todaysDisplay })
           setTimeInputValue("")
-          setDateInputValue("")
+          setDateInputValue(todaysIso)
           alert("✅ Result added successfully and will be displayed on the website!")
           fetchResults() // Refresh list
         } else {
@@ -167,10 +216,13 @@ export default function AdminResults() {
         })
         const result = await response.json()
         if (result.success) {
+          const todaysIso = getISTInputDate()
+          const todaysDisplay = parseInputDateToISTDisplay(todaysIso) || getISTDisplayDate()
           setEditingId(null)
           setEditForm({ game: "", yesterdayResult: "", todayResult: "", time: "", date: "" })
           setTimeInputValue("")
-          setDateInputValue("")
+          setDateInputValue(todaysIso)
+          setNewResult((prev) => ({ ...prev, date: todaysDisplay }))
           alert("✅ Result updated successfully!")
           fetchResults() // Refresh list
         } else {
@@ -186,10 +238,13 @@ export default function AdminResults() {
   }
 
   const handleCancelEdit = () => {
+    const todaysIso = getISTInputDate()
+    const todaysDisplay = parseInputDateToISTDisplay(todaysIso) || getISTDisplayDate()
     setEditingId(null)
     setEditForm({ game: "", yesterdayResult: "", todayResult: "", time: "", date: "" })
     setTimeInputValue("")
-    setDateInputValue("")
+    setDateInputValue(todaysIso)
+    setNewResult((prev) => ({ ...prev, date: todaysDisplay }))
   }
 
   const handleDelete = async (id: string) => {
@@ -240,6 +295,8 @@ export default function AdminResults() {
     
     return `${year}-${month}-${day}`;
   }
+
+  const isFilteringByDate = Boolean(filterDateInput)
 
   return (
     <div>
@@ -596,16 +653,13 @@ export default function AdminResults() {
                 <input
                   type="date"
                   value={dateInputValue}
+                  max={getISTInputDate()}
                   onChange={(e) => {
-                    const dateValue = e.target.value;
-                    setDateInputValue(dateValue);
-                    if (dateValue) {
-                      const date = new Date(dateValue);
-                      const day = date.getDate().toString().padStart(2, '0');
-                      const month = (date.getMonth() + 1).toString().padStart(2, '0');
-                      const year = date.getFullYear();
-                      const formattedDate = `${day}/${month}/${year}`;
-                      setNewResult({ ...newResult, date: formattedDate });
+                    const dateValue = e.target.value
+                    setDateInputValue(dateValue)
+                    const formattedDate = parseInputDateToISTDisplay(dateValue)
+                    if (formattedDate) {
+                      setNewResult((prev) => ({ ...prev, date: formattedDate }))
                     }
                   }}
                   style={{
@@ -625,14 +679,10 @@ export default function AdminResults() {
                 <button
                   type="button"
                   onClick={() => {
-                    const today = new Date();
-                    const day = today.getDate().toString().padStart(2, '0');
-                    const month = (today.getMonth() + 1).toString().padStart(2, '0');
-                    const year = today.getFullYear();
-                    const formattedDate = `${day}/${month}/${year}`;
-                    const dateInput = `${year}-${month}-${day}`;
-                    setDateInputValue(dateInput);
-                    setNewResult({ ...newResult, date: formattedDate });
+                    const todayIso = getISTInputDate()
+                    const formattedDate = parseInputDateToISTDisplay(todayIso) || getISTDisplayDate()
+                    setDateInputValue(todayIso)
+                    setNewResult((prev) => ({ ...prev, date: formattedDate }))
                   }}
                   style={{
                     padding: "8px 12px",
@@ -711,6 +761,77 @@ export default function AdminResults() {
           📊 All Published Results
         </h2>
 
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "12px",
+            alignItems: "center",
+            marginBottom: "20px",
+          }}
+        >
+          <div style={{ fontSize: "14px", fontWeight: "bold", color: "#111827" }}>
+            Filter by Date (IST)
+          </div>
+          <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+            <input
+              type="date"
+              value={filterDateInput}
+              max={getISTInputDate()}
+              onChange={(e) => setFilterDateInput(e.target.value)}
+              style={{
+                padding: "8px 12px",
+                border: "2px solid #FFD700",
+                borderRadius: "6px",
+                fontSize: "14px",
+                fontWeight: "bold",
+                height: "38px",
+                boxSizing: "border-box",
+                lineHeight: "1.5",
+                minWidth: "160px",
+              }}
+            />
+            {isFilteringByDate && (
+              <button
+                type="button"
+                onClick={() => setFilterDateInput("")}
+                style={{
+                  padding: "8px 12px",
+                  backgroundColor: "#6B7280",
+                  color: "#FFF",
+                  border: "2px solid #6B7280",
+                  borderRadius: "6px",
+                  fontSize: "12px",
+                  fontWeight: "bold",
+                  cursor: "pointer",
+                  height: "38px",
+                  boxSizing: "border-box",
+                }}
+              >
+                ✖️ Clear
+              </button>
+            )}
+          </div>
+          <div
+            style={{
+              marginLeft: "auto",
+              fontSize: "14px",
+              color: "#374151",
+              fontWeight: 500,
+              display: "flex",
+              alignItems: "center",
+              gap: "6px",
+            }}
+          >
+            Showing {filteredResults.length} / {results.length} results
+            {isFilteringByDate && filteredResults.length > 0 && (
+              <span style={{ color: "#2563EB", fontWeight: 600 }}>
+                {parseInputDateToISTDisplay(filterDateInput)}
+              </span>
+            )}
+          </div>
+        </div>
+
         {/* Mobile Card View */}
         <div className="mobile-results-view" style={{ display: "none" }}>
           {loading ? (
@@ -721,9 +842,13 @@ export default function AdminResults() {
             <div style={{ textAlign: "center", padding: "40px", fontSize: "16px", fontWeight: "bold", color: "#666" }}>
               📭 No results found. Add your first result above!
             </div>
+          ) : filteredResults.length === 0 ? (
+            <div style={{ textAlign: "center", padding: "40px", fontSize: "16px", fontWeight: "bold", color: "#666" }}>
+              📅 No results for the selected date.
+            </div>
           ) : (
             <div style={{ display: "grid", gap: "16px" }}>
-              {results.map((result, index) => {
+              {filteredResults.map((result, index) => {
                 const resultId = result._id || result.id
                 return (
                   <div
@@ -941,8 +1066,14 @@ export default function AdminResults() {
                     <div style={{ fontSize: "16px", fontWeight: "bold" }}>No results found</div>
                   </td>
                 </tr>
+              ) : filteredResults.length === 0 ? (
+                <tr>
+                  <td colSpan={7} style={{ padding: "24px", textAlign: "center" }}>
+                    <div style={{ fontSize: "16px", fontWeight: "bold" }}>No results for the selected date</div>
+                  </td>
+                </tr>
               ) : (
-                results.map((result, index) => {
+                filteredResults.map((result, index) => {
                   const resultId = result._id || result.id
                   return (
                 <tr key={resultId} style={{ backgroundColor: index % 2 === 0 ? "#FFF" : "#F9F9F9" }}>
@@ -1318,16 +1449,13 @@ export default function AdminResults() {
                     <input
                       type="date"
                       value={dateInputValue}
+                      max={getISTInputDate()}
                       onChange={(e) => {
-                        const dateValue = e.target.value;
-                        setDateInputValue(dateValue);
-                        if (dateValue) {
-                          const date = new Date(dateValue);
-                          const day = date.getDate().toString().padStart(2, '0');
-                          const month = (date.getMonth() + 1).toString().padStart(2, '0');
-                          const year = date.getFullYear();
-                          const formattedDate = `${day}/${month}/${year}`;
-                          setEditForm({ ...editForm, date: formattedDate });
+                        const dateValue = e.target.value
+                        setDateInputValue(dateValue)
+                        const formattedDate = parseInputDateToISTDisplay(dateValue)
+                        if (formattedDate) {
+                          setEditForm({ ...editForm, date: formattedDate })
                         }
                       }}
                       style={{
@@ -1347,14 +1475,10 @@ export default function AdminResults() {
                     <button
                       type="button"
                       onClick={() => {
-                        const today = new Date();
-                        const day = today.getDate().toString().padStart(2, '0');
-                        const month = (today.getMonth() + 1).toString().padStart(2, '0');
-                        const year = today.getFullYear();
-                        const formattedDate = `${day}/${month}/${year}`;
-                        const dateInput = `${year}-${month}-${day}`;
-                        setDateInputValue(dateInput);
-                        setEditForm({ ...editForm, date: formattedDate });
+                        const todayIso = getISTInputDate()
+                        const formattedDate = parseInputDateToISTDisplay(todayIso) || getISTDisplayDate()
+                        setDateInputValue(todayIso)
+                        setEditForm({ ...editForm, date: formattedDate })
                       }}
                       style={{
                         padding: "8px 12px",

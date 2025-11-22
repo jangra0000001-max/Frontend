@@ -1,0 +1,1841 @@
+{
+    "pageProps": {
+        "data": [
+            {
+                "gameName": "alwar",
+                "result": 24,
+                "resultDate": "01-01-2025",
+                "createdAt": "2025-01-01T14:00:48.608Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 41,
+                "resultDate": "02-01-2025",
+                "createdAt": "2025-01-02T13:59:18.165Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 99,
+                "resultDate": "03-01-2025",
+                "createdAt": "2025-01-03T13:58:10.940Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 13,
+                "resultDate": "04-01-2025",
+                "createdAt": "2025-01-04T13:56:12.551Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 6,
+                "resultDate": "05-01-2025",
+                "createdAt": "2025-01-05T14:00:26.550Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 51,
+                "resultDate": "06-01-2025",
+                "createdAt": "2025-01-06T13:56:39.106Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 62,
+                "resultDate": "07-01-2025",
+                "createdAt": "2025-01-07T14:03:33.524Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 16,
+                "resultDate": "08-01-2025",
+                "createdAt": "2025-01-08T13:59:09.963Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 35,
+                "resultDate": "09-01-2025",
+                "createdAt": "2025-01-09T13:55:40.951Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 91,
+                "resultDate": "10-01-2025",
+                "createdAt": "2025-01-10T13:59:15.076Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 11,
+                "resultDate": "11-01-2025",
+                "createdAt": "2025-01-11T13:56:58.776Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 85,
+                "resultDate": "12-01-2025",
+                "createdAt": "2025-01-12T13:59:27.485Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 27,
+                "resultDate": "13-01-2025",
+                "createdAt": "2025-01-13T13:58:02.323Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 29,
+                "resultDate": "14-01-2025",
+                "createdAt": "2025-01-14T13:56:55.555Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 88,
+                "resultDate": "15-01-2025",
+                "createdAt": "2025-01-15T14:00:26.027Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 75,
+                "resultDate": "16-01-2025",
+                "createdAt": "2025-01-16T13:57:25.018Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 76,
+                "resultDate": "17-01-2025",
+                "createdAt": "2025-01-17T13:57:36.428Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 84,
+                "resultDate": "18-01-2025",
+                "createdAt": "2025-01-18T13:58:14.718Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 86,
+                "resultDate": "19-01-2025",
+                "createdAt": "2025-01-19T13:58:47.311Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 16,
+                "resultDate": "20-01-2025",
+                "createdAt": "2025-01-20T13:58:08.821Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 12,
+                "resultDate": "21-01-2025",
+                "createdAt": "2025-01-21T14:00:30.707Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 93,
+                "resultDate": "22-01-2025",
+                "createdAt": "2025-01-22T13:57:33.143Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 46,
+                "resultDate": "23-01-2025",
+                "createdAt": "2025-01-23T13:57:51.549Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 79,
+                "resultDate": "24-01-2025",
+                "createdAt": "2025-01-24T13:58:35.240Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 86,
+                "resultDate": "25-01-2025",
+                "createdAt": "2025-01-25T13:58:37.006Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 28,
+                "resultDate": "26-01-2025",
+                "createdAt": "2025-01-26T14:00:11.874Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 6,
+                "resultDate": "27-01-2025",
+                "createdAt": "2025-01-27T13:59:04.046Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 41,
+                "resultDate": "28-01-2025",
+                "createdAt": "2025-01-28T14:03:45.030Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 90,
+                "resultDate": "29-01-2025",
+                "createdAt": "2025-01-29T13:59:54.713Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 52,
+                "resultDate": "30-01-2025",
+                "createdAt": "2025-01-30T13:57:03.407Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 61,
+                "resultDate": "01-02-2025",
+                "createdAt": "2025-02-01T13:59:20.172Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 57,
+                "resultDate": "02-02-2025",
+                "createdAt": "2025-02-02T13:59:03.959Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 63,
+                "resultDate": "03-02-2025",
+                "createdAt": "2025-02-03T13:57:56.341Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 2,
+                "resultDate": "04-02-2025",
+                "createdAt": "2025-02-04T14:02:25.514Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 62,
+                "resultDate": "05-02-2025",
+                "createdAt": "2025-02-05T13:57:21.456Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 55,
+                "resultDate": "06-02-2025",
+                "createdAt": "2025-02-06T13:56:31.452Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 10,
+                "resultDate": "07-02-2025",
+                "createdAt": "2025-02-07T14:00:45.846Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 88,
+                "resultDate": "08-02-2025",
+                "createdAt": "2025-02-08T13:58:56.596Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 73,
+                "resultDate": "09-02-2025",
+                "createdAt": "2025-02-09T14:06:48.321Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 59,
+                "resultDate": "10-02-2025",
+                "createdAt": "2025-02-10T14:01:57.062Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 2,
+                "resultDate": "11-02-2025",
+                "createdAt": "2025-02-11T14:04:43.192Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 26,
+                "resultDate": "12-02-2025",
+                "createdAt": "2025-02-12T14:08:26.998Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 85,
+                "resultDate": "13-02-2025",
+                "createdAt": "2025-02-13T14:05:28.463Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 27,
+                "resultDate": "14-02-2025",
+                "createdAt": "2025-02-14T14:08:56.704Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 21,
+                "resultDate": "15-02-2025",
+                "createdAt": "2025-02-15T14:12:23.082Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 83,
+                "resultDate": "16-02-2025",
+                "createdAt": "2025-02-16T14:04:38.025Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 7,
+                "resultDate": "17-02-2025",
+                "createdAt": "2025-02-17T14:07:42.517Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 33,
+                "resultDate": "18-02-2025",
+                "createdAt": "2025-02-18T14:04:44.134Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 41,
+                "resultDate": "19-02-2025",
+                "createdAt": "2025-02-19T14:04:39.381Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 29,
+                "resultDate": "20-02-2025",
+                "createdAt": "2025-02-20T14:01:15.814Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 81,
+                "resultDate": "21-02-2025",
+                "createdAt": "2025-02-21T14:05:20.683Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 72,
+                "resultDate": "22-02-2025",
+                "createdAt": "2025-02-22T14:03:55.574Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 85,
+                "resultDate": "23-02-2025",
+                "createdAt": "2025-02-23T14:10:44.929Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 22,
+                "resultDate": "24-02-2025",
+                "createdAt": "2025-02-24T14:00:42.264Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 31,
+                "resultDate": "25-02-2025",
+                "createdAt": "2025-02-25T14:00:36.047Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 27,
+                "resultDate": "26-02-2025",
+                "createdAt": "2025-02-26T14:01:39.428Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 11,
+                "resultDate": "27-02-2025",
+                "createdAt": "2025-02-27T14:10:42.304Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 52,
+                "resultDate": "01-03-2025",
+                "createdAt": "2025-03-01T14:02:56.736Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 94,
+                "resultDate": "02-03-2025",
+                "createdAt": "2025-03-02T14:02:38.630Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 71,
+                "resultDate": "03-03-2025",
+                "createdAt": "2025-03-03T14:04:23.927Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 4,
+                "resultDate": "04-03-2025",
+                "createdAt": "2025-03-04T14:01:46.750Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 69,
+                "resultDate": "05-03-2025",
+                "createdAt": "2025-03-05T14:00:42.022Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 75,
+                "resultDate": "06-03-2025",
+                "createdAt": "2025-03-06T14:01:03.174Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 90,
+                "resultDate": "07-03-2025",
+                "createdAt": "2025-03-07T14:01:20.991Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 0,
+                "resultDate": "08-03-2025",
+                "createdAt": "2025-03-08T14:03:30.327Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 47,
+                "resultDate": "09-03-2025",
+                "createdAt": "2025-03-09T14:03:59.605Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 58,
+                "resultDate": "10-03-2025",
+                "createdAt": "2025-03-10T14:08:32.069Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 2,
+                "resultDate": "11-03-2025",
+                "createdAt": "2025-03-11T14:02:19.451Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 43,
+                "resultDate": "12-03-2025",
+                "createdAt": "2025-03-12T14:02:26.690Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 51,
+                "resultDate": "13-03-2025",
+                "createdAt": "2025-03-13T14:01:29.738Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 31,
+                "resultDate": "14-03-2025",
+                "createdAt": "2025-03-14T13:59:47.268Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 87,
+                "resultDate": "15-03-2025",
+                "createdAt": "2025-03-15T14:04:12.558Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 32,
+                "resultDate": "16-03-2025",
+                "createdAt": "2025-03-16T14:02:17.580Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 85,
+                "resultDate": "17-03-2025",
+                "createdAt": "2025-03-17T14:04:05.344Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 26,
+                "resultDate": "18-03-2025",
+                "createdAt": "2025-03-18T14:02:01.781Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 36,
+                "resultDate": "19-03-2025",
+                "createdAt": "2025-03-19T14:01:12.838Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 9,
+                "resultDate": "20-03-2025",
+                "createdAt": "2025-03-20T14:07:21.802Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 37,
+                "resultDate": "21-03-2025",
+                "createdAt": "2025-03-21T14:07:20.972Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 74,
+                "resultDate": "22-03-2025",
+                "createdAt": "2025-03-22T14:06:30.592Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 81,
+                "resultDate": "23-03-2025",
+                "createdAt": "2025-03-23T14:06:03.387Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 41,
+                "resultDate": "24-03-2025",
+                "createdAt": "2025-03-24T14:09:37.513Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 17,
+                "resultDate": "25-03-2025",
+                "createdAt": "2025-03-25T14:05:10.886Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 25,
+                "resultDate": "26-03-2025",
+                "createdAt": "2025-03-26T14:04:41.212Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 3,
+                "resultDate": "27-03-2025",
+                "createdAt": "2025-03-27T14:03:09.980Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 53,
+                "resultDate": "28-03-2025",
+                "createdAt": "2025-03-28T14:06:05.632Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 17,
+                "resultDate": "29-03-2025",
+                "createdAt": "2025-03-29T14:07:02.831Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 31,
+                "resultDate": "30-03-2025",
+                "createdAt": "2025-03-30T14:04:38.755Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 75,
+                "resultDate": "01-04-2025",
+                "createdAt": "2025-04-01T14:04:23.684Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 4,
+                "resultDate": "02-04-2025",
+                "createdAt": "2025-04-02T14:03:02.603Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 73,
+                "resultDate": "03-04-2025",
+                "createdAt": "2025-04-03T14:06:54.699Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 72,
+                "resultDate": "04-04-2025",
+                "createdAt": "2025-04-04T14:05:38.847Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 24,
+                "resultDate": "05-04-2025",
+                "createdAt": "2025-04-05T14:06:35.165Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 6,
+                "resultDate": "06-04-2025",
+                "createdAt": "2025-04-06T14:04:36.664Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 92,
+                "resultDate": "07-04-2025",
+                "createdAt": "2025-04-07T14:06:20.256Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 65,
+                "resultDate": "08-04-2025",
+                "createdAt": "2025-04-08T14:04:26.854Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 86,
+                "resultDate": "09-04-2025",
+                "createdAt": "2025-04-09T14:03:18.674Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 63,
+                "resultDate": "10-04-2025",
+                "createdAt": "2025-04-10T14:05:46.184Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 88,
+                "resultDate": "11-04-2025",
+                "createdAt": "2025-04-11T14:04:01.755Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 53,
+                "resultDate": "12-04-2025",
+                "createdAt": "2025-04-12T14:03:15.770Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 21,
+                "resultDate": "13-04-2025",
+                "createdAt": "2025-04-13T14:05:39.945Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 90,
+                "resultDate": "14-04-2025",
+                "createdAt": "2025-04-14T14:07:27.405Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 51,
+                "resultDate": "15-04-2025",
+                "createdAt": "2025-04-15T14:07:18.600Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 66,
+                "resultDate": "16-04-2025",
+                "createdAt": "2025-04-16T14:02:26.512Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 71,
+                "resultDate": "17-04-2025",
+                "createdAt": "2025-04-17T14:04:20.615Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 93,
+                "resultDate": "18-04-2025",
+                "createdAt": "2025-04-18T14:02:24.611Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 99,
+                "resultDate": "19-04-2025",
+                "createdAt": "2025-04-19T14:02:23.154Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 26,
+                "resultDate": "20-04-2025",
+                "createdAt": "2025-04-20T14:04:42.619Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 14,
+                "resultDate": "21-04-2025",
+                "createdAt": "2025-04-21T14:04:42.355Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 15,
+                "resultDate": "22-04-2025",
+                "createdAt": "2025-04-22T14:04:18.508Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 77,
+                "resultDate": "23-04-2025",
+                "createdAt": "2025-04-23T14:04:18.726Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 49,
+                "resultDate": "24-04-2025",
+                "createdAt": "2025-04-24T14:03:05.469Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 98,
+                "resultDate": "25-04-2025",
+                "createdAt": "2025-04-25T14:03:34.034Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 43,
+                "resultDate": "26-04-2025",
+                "createdAt": "2025-04-26T14:02:46.309Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 83,
+                "resultDate": "27-04-2025",
+                "createdAt": "2025-04-27T14:00:49.165Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 84,
+                "resultDate": "28-04-2025",
+                "createdAt": "2025-04-28T14:01:14.492Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 15,
+                "resultDate": "29-04-2025",
+                "createdAt": "2025-04-29T14:05:18.134Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 17,
+                "resultDate": "01-05-2025",
+                "createdAt": "2025-05-01T14:04:11.956Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 14,
+                "resultDate": "02-05-2025",
+                "createdAt": "2025-05-02T14:04:06.706Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 4,
+                "resultDate": "03-05-2025",
+                "createdAt": "2025-05-03T14:04:56.443Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 28,
+                "resultDate": "04-05-2025",
+                "createdAt": "2025-05-04T14:02:47.735Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 45,
+                "resultDate": "05-05-2025",
+                "createdAt": "2025-05-05T14:04:32.758Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 38,
+                "resultDate": "06-05-2025",
+                "createdAt": "2025-05-06T14:03:54.604Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 33,
+                "resultDate": "07-05-2025",
+                "createdAt": "2025-05-07T14:05:17.513Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 18,
+                "resultDate": "08-05-2025",
+                "createdAt": "2025-05-08T14:02:46.154Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 60,
+                "resultDate": "09-05-2025",
+                "createdAt": "2025-05-09T14:05:48.734Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 15,
+                "resultDate": "10-05-2025",
+                "createdAt": "2025-05-10T14:04:01.812Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 84,
+                "resultDate": "11-05-2025",
+                "createdAt": "2025-05-11T14:03:05.922Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 6,
+                "resultDate": "12-05-2025",
+                "createdAt": "2025-05-12T14:03:55.426Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 93,
+                "resultDate": "13-05-2025",
+                "createdAt": "2025-05-13T14:03:33.102Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 23,
+                "resultDate": "14-05-2025",
+                "createdAt": "2025-05-14T14:03:31.987Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 35,
+                "resultDate": "15-05-2025",
+                "createdAt": "2025-05-15T14:03:13.721Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 46,
+                "resultDate": "16-05-2025",
+                "createdAt": "2025-05-16T14:05:18.022Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 44,
+                "resultDate": "17-05-2025",
+                "createdAt": "2025-05-17T14:07:10.704Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 82,
+                "resultDate": "18-05-2025",
+                "createdAt": "2025-05-18T14:03:51.186Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 8,
+                "resultDate": "19-05-2025",
+                "createdAt": "2025-05-19T14:04:06.249Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 54,
+                "resultDate": "20-05-2025",
+                "createdAt": "2025-05-20T14:02:43.350Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 51,
+                "resultDate": "21-05-2025",
+                "createdAt": "2025-05-21T14:01:57.963Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 3,
+                "resultDate": "22-05-2025",
+                "createdAt": "2025-05-22T14:04:53.180Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 41,
+                "resultDate": "23-05-2025",
+                "createdAt": "2025-05-23T14:02:36.623Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 94,
+                "resultDate": "24-05-2025",
+                "createdAt": "2025-05-24T14:02:43.349Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 68,
+                "resultDate": "25-05-2025",
+                "createdAt": "2025-05-25T14:04:38.821Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 70,
+                "resultDate": "26-05-2025",
+                "createdAt": "2025-05-26T14:04:52.894Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 38,
+                "resultDate": "27-05-2025",
+                "createdAt": "2025-05-27T14:04:05.847Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 97,
+                "resultDate": "28-05-2025",
+                "createdAt": "2025-05-28T14:07:52.541Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 74,
+                "resultDate": "29-05-2025",
+                "createdAt": "2025-05-29T14:02:42.360Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 3,
+                "resultDate": "30-05-2025",
+                "createdAt": "2025-05-30T14:06:33.402Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 63,
+                "resultDate": "01-06-2025",
+                "createdAt": "2025-06-01T14:08:14.932Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 9,
+                "resultDate": "02-06-2025",
+                "createdAt": "2025-06-02T14:02:39.722Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 56,
+                "resultDate": "03-06-2025",
+                "createdAt": "2025-06-03T14:04:59.439Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 53,
+                "resultDate": "04-06-2025",
+                "createdAt": "2025-06-04T14:03:58.181Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 52,
+                "resultDate": "05-06-2025",
+                "createdAt": "2025-06-05T14:10:53.334Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 2,
+                "resultDate": "06-06-2025",
+                "createdAt": "2025-06-06T14:04:12.736Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 2,
+                "resultDate": "07-06-2025",
+                "createdAt": "2025-06-07T14:08:55.426Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 96,
+                "resultDate": "08-06-2025",
+                "createdAt": "2025-06-08T14:05:29.092Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 31,
+                "resultDate": "09-06-2025",
+                "createdAt": "2025-06-09T14:04:30.816Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 34,
+                "resultDate": "10-06-2025",
+                "createdAt": "2025-06-10T14:03:29.650Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 11,
+                "resultDate": "11-06-2025",
+                "createdAt": "2025-06-11T14:09:02.206Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 36,
+                "resultDate": "12-06-2025",
+                "createdAt": "2025-06-12T14:03:54.167Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 8,
+                "resultDate": "13-06-2025",
+                "createdAt": "2025-06-13T14:04:23.095Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 66,
+                "resultDate": "14-06-2025",
+                "createdAt": "2025-06-14T14:00:56.633Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 40,
+                "resultDate": "15-06-2025",
+                "createdAt": "2025-06-15T14:02:15.384Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 65,
+                "resultDate": "16-06-2025",
+                "createdAt": "2025-06-16T14:05:16.378Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 96,
+                "resultDate": "17-06-2025",
+                "createdAt": "2025-06-17T14:04:35.158Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 31,
+                "resultDate": "18-06-2025",
+                "createdAt": "2025-06-18T14:07:48.145Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 44,
+                "resultDate": "19-06-2025",
+                "createdAt": "2025-06-19T14:05:43.390Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 93,
+                "resultDate": "20-06-2025",
+                "createdAt": "2025-06-20T14:02:50.341Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 13,
+                "resultDate": "21-06-2025",
+                "createdAt": "2025-06-21T14:03:25.871Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 53,
+                "resultDate": "22-06-2025",
+                "createdAt": "2025-06-22T14:06:53.639Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 38,
+                "resultDate": "23-06-2025",
+                "createdAt": "2025-06-23T14:04:28.868Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 80,
+                "resultDate": "24-06-2025",
+                "createdAt": "2025-06-24T14:07:56.158Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 86,
+                "resultDate": "25-06-2025",
+                "createdAt": "2025-06-25T14:05:01.133Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 42,
+                "resultDate": "26-06-2025",
+                "createdAt": "2025-06-26T14:08:20.902Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 31,
+                "resultDate": "27-06-2025",
+                "createdAt": "2025-06-27T14:02:42.982Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 40,
+                "resultDate": "28-06-2025",
+                "createdAt": "2025-06-28T14:02:42.155Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 88,
+                "resultDate": "29-06-2025",
+                "createdAt": "2025-06-29T14:09:23.850Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 14,
+                "resultDate": "01-07-2025",
+                "createdAt": "2025-07-01T14:04:16.131Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 61,
+                "resultDate": "02-07-2025",
+                "createdAt": "2025-07-02T14:03:04.490Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 42,
+                "resultDate": "03-07-2025",
+                "createdAt": "2025-07-03T14:02:21.132Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 98,
+                "resultDate": "04-07-2025",
+                "createdAt": "2025-07-04T14:04:28.102Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 33,
+                "resultDate": "05-07-2025",
+                "createdAt": "2025-07-05T14:02:57.113Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 78,
+                "resultDate": "06-07-2025",
+                "createdAt": "2025-07-06T14:04:31.318Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 75,
+                "resultDate": "07-07-2025",
+                "createdAt": "2025-07-07T14:06:08.656Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 82,
+                "resultDate": "08-07-2025",
+                "createdAt": "2025-07-08T14:10:11.691Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 92,
+                "resultDate": "09-07-2025",
+                "createdAt": "2025-07-09T14:05:50.113Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 41,
+                "resultDate": "10-07-2025",
+                "createdAt": "2025-07-10T14:04:31.311Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 60,
+                "resultDate": "11-07-2025",
+                "createdAt": "2025-07-11T14:07:54.646Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 56,
+                "resultDate": "12-07-2025",
+                "createdAt": "2025-07-12T14:03:48.952Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 69,
+                "resultDate": "13-07-2025",
+                "createdAt": "2025-07-13T14:03:42.569Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 95,
+                "resultDate": "14-07-2025",
+                "createdAt": "2025-07-14T14:03:54.464Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 75,
+                "resultDate": "15-07-2025",
+                "createdAt": "2025-07-15T14:07:23.647Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 43,
+                "resultDate": "16-07-2025",
+                "createdAt": "2025-07-16T14:06:33.198Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 51,
+                "resultDate": "17-07-2025",
+                "createdAt": "2025-07-17T14:17:55.487Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 21,
+                "resultDate": "18-07-2025",
+                "createdAt": "2025-07-18T14:06:10.606Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 79,
+                "resultDate": "19-07-2025",
+                "createdAt": "2025-07-19T14:09:45.576Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 15,
+                "resultDate": "20-07-2025",
+                "createdAt": "2025-07-20T14:06:06.674Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 52,
+                "resultDate": "21-07-2025",
+                "createdAt": "2025-07-21T14:15:33.130Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 36,
+                "resultDate": "22-07-2025",
+                "createdAt": "2025-07-22T14:03:49.652Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 64,
+                "resultDate": "23-07-2025",
+                "createdAt": "2025-07-23T14:03:32.662Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 68,
+                "resultDate": "24-07-2025",
+                "createdAt": "2025-07-24T14:05:11.473Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 60,
+                "resultDate": "25-07-2025",
+                "createdAt": "2025-07-25T14:06:32.701Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 54,
+                "resultDate": "26-07-2025",
+                "createdAt": "2025-07-26T14:04:31.066Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 24,
+                "resultDate": "27-07-2025",
+                "createdAt": "2025-07-27T14:05:49.756Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 32,
+                "resultDate": "28-07-2025",
+                "createdAt": "2025-07-28T14:06:07.591Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 5,
+                "resultDate": "29-07-2025",
+                "createdAt": "2025-07-29T14:06:00.829Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 85,
+                "resultDate": "30-07-2025",
+                "createdAt": "2025-07-30T14:06:55.529Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 7,
+                "resultDate": "01-08-2025",
+                "createdAt": "2025-08-01T14:02:33.338Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 28,
+                "resultDate": "02-08-2025",
+                "createdAt": "2025-08-02T14:10:51.283Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 72,
+                "resultDate": "03-08-2025",
+                "createdAt": "2025-08-03T14:02:59.877Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 42,
+                "resultDate": "04-08-2025",
+                "createdAt": "2025-08-04T14:09:02.949Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 49,
+                "resultDate": "05-08-2025",
+                "createdAt": "2025-08-05T14:02:19.095Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 27,
+                "resultDate": "06-08-2025",
+                "createdAt": "2025-08-06T14:03:06.243Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 49,
+                "resultDate": "07-08-2025",
+                "createdAt": "2025-08-07T14:07:30.248Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 64,
+                "resultDate": "08-08-2025",
+                "createdAt": "2025-08-08T14:03:58.293Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 10,
+                "resultDate": "09-08-2025",
+                "createdAt": "2025-08-09T14:02:32.190Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 26,
+                "resultDate": "10-08-2025",
+                "createdAt": "2025-08-10T14:06:00.145Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 84,
+                "resultDate": "11-08-2025",
+                "createdAt": "2025-08-11T14:02:56.380Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 92,
+                "resultDate": "12-08-2025",
+                "createdAt": "2025-08-12T14:05:04.534Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 18,
+                "resultDate": "13-08-2025",
+                "createdAt": "2025-08-13T14:04:03.686Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 20,
+                "resultDate": "14-08-2025",
+                "createdAt": "2025-08-14T14:06:28.040Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 49,
+                "resultDate": "15-08-2025",
+                "createdAt": "2025-08-15T14:06:36.719Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 54,
+                "resultDate": "16-08-2025",
+                "createdAt": "2025-08-16T14:04:10.365Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 15,
+                "resultDate": "17-08-2025",
+                "createdAt": "2025-08-17T14:05:51.255Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 31,
+                "resultDate": "18-08-2025",
+                "createdAt": "2025-08-18T14:05:06.686Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 51,
+                "resultDate": "19-08-2025",
+                "createdAt": "2025-08-19T14:02:39.213Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 89,
+                "resultDate": "20-08-2025",
+                "createdAt": "2025-08-20T14:05:34.077Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 3,
+                "resultDate": "21-08-2025",
+                "createdAt": "2025-08-21T14:05:51.520Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 93,
+                "resultDate": "22-08-2025",
+                "createdAt": "2025-08-22T14:05:06.831Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 72,
+                "resultDate": "23-08-2025",
+                "createdAt": "2025-08-23T14:03:54.677Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 70,
+                "resultDate": "24-08-2025",
+                "createdAt": "2025-08-24T14:04:41.849Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 1,
+                "resultDate": "25-08-2025",
+                "createdAt": "2025-08-25T14:05:58.208Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 15,
+                "resultDate": "26-08-2025",
+                "createdAt": "2025-08-26T14:06:30.644Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 8,
+                "resultDate": "27-08-2025",
+                "createdAt": "2025-08-27T14:04:24.904Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 34,
+                "resultDate": "28-08-2025",
+                "createdAt": "2025-08-28T14:05:10.827Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 43,
+                "resultDate": "29-08-2025",
+                "createdAt": "2025-08-29T14:06:11.688Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 65,
+                "resultDate": "30-08-2025",
+                "createdAt": "2025-08-30T14:08:36.792Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 33,
+                "resultDate": "01-09-2025",
+                "createdAt": "2025-09-01T14:07:17.292Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 35,
+                "resultDate": "02-09-2025",
+                "createdAt": "2025-09-02T14:07:38.974Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 79,
+                "resultDate": "03-09-2025",
+                "createdAt": "2025-09-03T14:06:51.989Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 60,
+                "resultDate": "04-09-2025",
+                "createdAt": "2025-09-04T14:08:32.399Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 2,
+                "resultDate": "05-09-2025",
+                "createdAt": "2025-09-05T14:11:04.089Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 51,
+                "resultDate": "06-09-2025",
+                "createdAt": "2025-09-06T14:00:59.833Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 34,
+                "resultDate": "07-09-2025",
+                "createdAt": "2025-09-07T14:04:54.126Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 94,
+                "resultDate": "08-09-2025",
+                "createdAt": "2025-09-08T14:05:01.823Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 24,
+                "resultDate": "09-09-2025",
+                "createdAt": "2025-09-09T14:12:22.660Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 21,
+                "resultDate": "10-09-2025",
+                "createdAt": "2025-09-10T14:04:02.870Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 81,
+                "resultDate": "11-09-2025",
+                "createdAt": "2025-09-11T14:06:06.992Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 38,
+                "resultDate": "12-09-2025",
+                "createdAt": "2025-09-12T14:08:59.245Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 55,
+                "resultDate": "13-09-2025",
+                "createdAt": "2025-09-13T14:05:18.826Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 48,
+                "resultDate": "14-09-2025",
+                "createdAt": "2025-09-14T14:04:51.144Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 29,
+                "resultDate": "15-09-2025",
+                "createdAt": "2025-09-15T14:01:53.671Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 61,
+                "resultDate": "16-09-2025",
+                "createdAt": "2025-09-16T14:04:14.793Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 37,
+                "resultDate": "17-09-2025",
+                "createdAt": "2025-09-17T14:05:53.743Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 57,
+                "resultDate": "18-09-2025",
+                "createdAt": "2025-09-18T14:02:09.163Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 26,
+                "resultDate": "19-09-2025",
+                "createdAt": "2025-09-19T14:06:50.970Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 55,
+                "resultDate": "20-09-2025",
+                "createdAt": "2025-09-20T14:08:35.400Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 74,
+                "resultDate": "21-09-2025",
+                "createdAt": "2025-09-21T14:04:52.481Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 72,
+                "resultDate": "22-09-2025",
+                "createdAt": "2025-09-22T14:06:45.422Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 8,
+                "resultDate": "23-09-2025",
+                "createdAt": "2025-09-23T14:06:30.264Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 70,
+                "resultDate": "24-09-2025",
+                "createdAt": "2025-09-24T14:04:29.669Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 19,
+                "resultDate": "25-09-2025",
+                "createdAt": "2025-09-25T14:05:38.555Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 3,
+                "resultDate": "26-09-2025",
+                "createdAt": "2025-09-26T14:06:52.558Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 98,
+                "resultDate": "27-09-2025",
+                "createdAt": "2025-09-27T14:06:28.656Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 14,
+                "resultDate": "28-09-2025",
+                "createdAt": "2025-09-28T14:02:34.736Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 91,
+                "resultDate": "29-09-2025",
+                "createdAt": "2025-09-29T14:07:53.828Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 79,
+                "resultDate": "01-10-2025",
+                "createdAt": "2025-10-01T14:13:45.671Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 60,
+                "resultDate": "02-10-2025",
+                "createdAt": "2025-10-02T14:05:44.696Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 14,
+                "resultDate": "03-10-2025",
+                "createdAt": "2025-10-03T14:08:22.518Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 30,
+                "resultDate": "04-10-2025",
+                "createdAt": "2025-10-04T14:08:38.884Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 13,
+                "resultDate": "05-10-2025",
+                "createdAt": "2025-10-05T14:06:47.979Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 90,
+                "resultDate": "06-10-2025",
+                "createdAt": "2025-10-06T14:12:24.120Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 38,
+                "resultDate": "07-10-2025",
+                "createdAt": "2025-10-07T14:09:18.667Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 87,
+                "resultDate": "08-10-2025",
+                "createdAt": "2025-10-08T14:06:25.075Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 48,
+                "resultDate": "09-10-2025",
+                "createdAt": "2025-10-09T14:10:07.374Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 93,
+                "resultDate": "10-10-2025",
+                "createdAt": "2025-10-10T14:07:57.659Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 59,
+                "resultDate": "11-10-2025",
+                "createdAt": "2025-10-11T14:07:21.903Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 2,
+                "resultDate": "12-10-2025",
+                "createdAt": "2025-10-12T14:09:40.529Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 95,
+                "resultDate": "13-10-2025",
+                "createdAt": "2025-10-13T14:08:10.318Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 70,
+                "resultDate": "14-10-2025",
+                "createdAt": "2025-10-14T14:08:12.916Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 66,
+                "resultDate": "15-10-2025",
+                "createdAt": "2025-10-15T14:10:19.421Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 7,
+                "resultDate": "16-10-2025",
+                "createdAt": "2025-10-16T14:17:40.458Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 16,
+                "resultDate": "17-10-2025",
+                "createdAt": "2025-10-17T14:06:20.164Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 89,
+                "resultDate": "18-10-2025",
+                "createdAt": "2025-10-18T14:11:54.476Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 87,
+                "resultDate": "19-10-2025",
+                "createdAt": "2025-10-19T14:07:25.405Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 6,
+                "resultDate": "20-10-2025",
+                "createdAt": "2025-10-20T14:08:31.664Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 92,
+                "resultDate": "21-10-2025",
+                "createdAt": "2025-10-21T14:09:16.164Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 43,
+                "resultDate": "22-10-2025",
+                "createdAt": "2025-10-22T14:08:01.784Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 13,
+                "resultDate": "23-10-2025",
+                "createdAt": "2025-10-23T14:06:02.515Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 94,
+                "resultDate": "24-10-2025",
+                "createdAt": "2025-10-24T14:14:24.480Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 82,
+                "resultDate": "25-10-2025",
+                "createdAt": "2025-10-25T14:08:54.762Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 47,
+                "resultDate": "26-10-2025",
+                "createdAt": "2025-10-26T14:06:49.450Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 90,
+                "resultDate": "27-10-2025",
+                "createdAt": "2025-10-27T14:16:38.480Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 93,
+                "resultDate": "28-10-2025",
+                "createdAt": "2025-10-28T14:08:29.083Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 31,
+                "resultDate": "29-10-2025",
+                "createdAt": "2025-10-29T14:12:09.538Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 66,
+                "resultDate": "30-10-2025",
+                "createdAt": "2025-10-30T14:07:29.307Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 34,
+                "resultDate": "01-11-2025",
+                "createdAt": "2025-11-01T14:09:27.474Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 5,
+                "resultDate": "02-11-2025",
+                "createdAt": "2025-11-02T14:14:27.935Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 87,
+                "resultDate": "03-11-2025",
+                "createdAt": "2025-11-03T14:06:17.968Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 98,
+                "resultDate": "04-11-2025",
+                "createdAt": "2025-11-04T14:09:53.333Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 82,
+                "resultDate": "05-11-2025",
+                "createdAt": "2025-11-05T14:06:24.698Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 42,
+                "resultDate": "06-11-2025",
+                "createdAt": "2025-11-06T14:06:59.046Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 71,
+                "resultDate": "07-11-2025",
+                "createdAt": "2025-11-07T14:08:34.489Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 47,
+                "resultDate": "08-11-2025",
+                "createdAt": "2025-11-08T14:09:45.691Z"
+            },
+            {
+                "gameName": "alwar",
+                "result": 17,
+                "resultDate": "09-11-2025",
+                "createdAt": "2025-11-09T14:08:10.228Z"
+            }
+        ],
+        "page": {
+            "_id": "657d612add5746f86aad47ee",
+            "page": "alwar",
+            "metaTitle": "ALWAR SATTA KING – chart your path to Satta success with real-time insights and strategic gameplay.",
+            "metaDescription": "Immerse yourself in the exhilarating world of ALWAR Satta, where strategy meets luck! Explore the highs and lows of Satta gaming with ALWAR SATTA KING 2024.",
+            "metaKeywords": "alwar result , alwar satta king 2024, alwar play bazar , alwar satta bazar , alwar satta com , today alwar satta result 2024 , alwar satta express result , free alwar satta leak , alwar satta king 2024, online satta king website, black satta leak alwar satta",
+            "content": "-",
+            "indexPage": true,
+            "slug": "alwar",
+            "createdAt": "2023-12-16T08:34:50.762Z",
+            "updatedAt": "2024-12-17T04:25:53.215Z",
+            "__v": 0,
+            "faqHeading": "",
+            "faqs": [],
+            "redirectUrl": ""
+        }
+    },
+    "__N_SSG": true
+}

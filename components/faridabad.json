@@ -1,0 +1,1733 @@
+{
+    "pageProps": {
+        "data": [
+            {
+                "gameName": "faridabad",
+                "result": 35,
+                "resultDate": "01-01-2025",
+                "createdAt": "2025-01-01T12:36:12.194Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 70,
+                "resultDate": "02-01-2025",
+                "createdAt": "2025-01-02T12:34:54.346Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 91,
+                "resultDate": "03-01-2025",
+                "createdAt": "2025-01-03T12:35:20.259Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 84,
+                "resultDate": "04-01-2025",
+                "createdAt": "2025-01-04T12:34:40.799Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 66,
+                "resultDate": "05-01-2025",
+                "createdAt": "2025-01-05T12:39:19.563Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 27,
+                "resultDate": "06-01-2025",
+                "createdAt": "2025-01-06T12:33:51.861Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 75,
+                "resultDate": "07-01-2025",
+                "createdAt": "2025-01-07T12:36:57.688Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 43,
+                "resultDate": "08-01-2025",
+                "createdAt": "2025-01-08T12:35:55.090Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 96,
+                "resultDate": "09-01-2025",
+                "createdAt": "2025-01-09T12:36:02.161Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 99,
+                "resultDate": "10-01-2025",
+                "createdAt": "2025-01-10T12:34:26.862Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 64,
+                "resultDate": "11-01-2025",
+                "createdAt": "2025-01-11T12:34:47.998Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 45,
+                "resultDate": "12-01-2025",
+                "createdAt": "2025-01-12T12:35:41.753Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 88,
+                "resultDate": "13-01-2025",
+                "createdAt": "2025-01-13T12:39:20.515Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 42,
+                "resultDate": "14-01-2025",
+                "createdAt": "2025-01-14T12:34:59.251Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 31,
+                "resultDate": "15-01-2025",
+                "createdAt": "2025-01-15T12:38:53.680Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 48,
+                "resultDate": "16-01-2025",
+                "createdAt": "2025-01-16T12:36:18.423Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 12,
+                "resultDate": "17-01-2025",
+                "createdAt": "2025-01-17T12:41:21.837Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 43,
+                "resultDate": "18-01-2025",
+                "createdAt": "2025-01-18T12:38:55.616Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 49,
+                "resultDate": "19-01-2025",
+                "createdAt": "2025-01-19T12:38:18.233Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 2,
+                "resultDate": "20-01-2025",
+                "createdAt": "2025-01-20T12:42:42.464Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 49,
+                "resultDate": "21-01-2025",
+                "createdAt": "2025-01-21T13:59:40.079Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 46,
+                "resultDate": "22-01-2025",
+                "createdAt": "2025-01-22T12:37:57.499Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 31,
+                "resultDate": "23-01-2025",
+                "createdAt": "2025-01-23T12:35:32.040Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 38,
+                "resultDate": "24-01-2025",
+                "createdAt": "2025-01-24T12:35:13.603Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 72,
+                "resultDate": "25-01-2025",
+                "createdAt": "2025-01-25T12:35:00.290Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 60,
+                "resultDate": "26-01-2025",
+                "createdAt": "2025-01-26T12:39:45.766Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 77,
+                "resultDate": "27-01-2025",
+                "createdAt": "2025-01-27T12:32:27.649Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 68,
+                "resultDate": "28-01-2025",
+                "createdAt": "2025-01-28T12:33:07.265Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 43,
+                "resultDate": "29-01-2025",
+                "createdAt": "2025-01-30T12:41:52.682Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 4,
+                "resultDate": "30-01-2025",
+                "createdAt": "2025-01-31T01:53:38.690Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 76,
+                "resultDate": "01-02-2025",
+                "createdAt": "2025-02-01T12:44:40.841Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 0,
+                "resultDate": "02-02-2025",
+                "createdAt": "2025-02-02T12:42:29.044Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 76,
+                "resultDate": "03-02-2025",
+                "createdAt": "2025-02-03T12:42:31.351Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 98,
+                "resultDate": "04-02-2025",
+                "createdAt": "2025-02-04T12:41:53.786Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 46,
+                "resultDate": "05-02-2025",
+                "createdAt": "2025-02-05T12:43:31.530Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 88,
+                "resultDate": "06-02-2025",
+                "createdAt": "2025-02-06T12:46:55.514Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 19,
+                "resultDate": "07-02-2025",
+                "createdAt": "2025-02-07T12:51:41.748Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 15,
+                "resultDate": "08-02-2025",
+                "createdAt": "2025-02-08T12:45:00.201Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 77,
+                "resultDate": "09-02-2025",
+                "createdAt": "2025-02-09T12:45:40.388Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 4,
+                "resultDate": "10-02-2025",
+                "createdAt": "2025-02-10T12:46:18.191Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 5,
+                "resultDate": "11-02-2025",
+                "createdAt": "2025-02-11T12:47:26.168Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 2,
+                "resultDate": "12-02-2025",
+                "createdAt": "2025-02-12T12:45:01.126Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 83,
+                "resultDate": "13-02-2025",
+                "createdAt": "2025-02-13T12:46:46.797Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 12,
+                "resultDate": "14-02-2025",
+                "createdAt": "2025-02-14T12:44:59.512Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 24,
+                "resultDate": "15-02-2025",
+                "createdAt": "2025-02-15T12:44:58.458Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 71,
+                "resultDate": "16-02-2025",
+                "createdAt": "2025-02-16T12:43:41.900Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 82,
+                "resultDate": "17-02-2025",
+                "createdAt": "2025-02-17T12:45:25.198Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 82,
+                "resultDate": "18-02-2025",
+                "createdAt": "2025-02-18T12:44:41.647Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 95,
+                "resultDate": "19-02-2025",
+                "createdAt": "2025-02-19T12:45:38.825Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 41,
+                "resultDate": "20-02-2025",
+                "createdAt": "2025-02-20T12:46:49.281Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 49,
+                "resultDate": "21-02-2025",
+                "createdAt": "2025-02-21T12:45:08.946Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 76,
+                "resultDate": "22-02-2025",
+                "createdAt": "2025-02-22T12:45:09.875Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 1,
+                "resultDate": "23-02-2025",
+                "createdAt": "2025-02-23T12:48:00.094Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 74,
+                "resultDate": "24-02-2025",
+                "createdAt": "2025-02-24T12:47:33.999Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 13,
+                "resultDate": "25-02-2025",
+                "createdAt": "2025-02-25T12:48:26.535Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 29,
+                "resultDate": "26-02-2025",
+                "createdAt": "2025-02-26T12:45:47.428Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 70,
+                "resultDate": "27-02-2025",
+                "createdAt": "2025-02-27T12:47:04.385Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 47,
+                "resultDate": "01-03-2025",
+                "createdAt": "2025-03-01T12:45:33.352Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 53,
+                "resultDate": "02-03-2025",
+                "createdAt": "2025-03-02T12:45:25.719Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 22,
+                "resultDate": "03-03-2025",
+                "createdAt": "2025-03-03T12:44:33.995Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 71,
+                "resultDate": "04-03-2025",
+                "createdAt": "2025-03-04T12:45:29.320Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 25,
+                "resultDate": "05-03-2025",
+                "createdAt": "2025-03-05T12:44:42.755Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 99,
+                "resultDate": "06-03-2025",
+                "createdAt": "2025-03-06T12:44:59.235Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 29,
+                "resultDate": "07-03-2025",
+                "createdAt": "2025-03-07T12:48:11.341Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 27,
+                "resultDate": "08-03-2025",
+                "createdAt": "2025-03-08T12:44:45.837Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 15,
+                "resultDate": "09-03-2025",
+                "createdAt": "2025-03-09T12:45:32.530Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 69,
+                "resultDate": "10-03-2025",
+                "createdAt": "2025-03-10T12:45:24.680Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 78,
+                "resultDate": "11-03-2025",
+                "createdAt": "2025-03-11T12:44:16.543Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 98,
+                "resultDate": "12-03-2025",
+                "createdAt": "2025-03-12T12:44:44.810Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 35,
+                "resultDate": "13-03-2025",
+                "createdAt": "2025-03-13T12:44:08.545Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 37,
+                "resultDate": "14-03-2025",
+                "createdAt": "2025-03-14T12:46:53.803Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 6,
+                "resultDate": "15-03-2025",
+                "createdAt": "2025-03-15T12:45:19.024Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 33,
+                "resultDate": "16-03-2025",
+                "createdAt": "2025-03-16T12:44:52.038Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 64,
+                "resultDate": "17-03-2025",
+                "createdAt": "2025-03-17T12:44:30.666Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 73,
+                "resultDate": "18-03-2025",
+                "createdAt": "2025-03-18T12:47:02.085Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 77,
+                "resultDate": "19-03-2025",
+                "createdAt": "2025-03-19T12:45:58.670Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 28,
+                "resultDate": "20-03-2025",
+                "createdAt": "2025-03-20T12:47:46.141Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 61,
+                "resultDate": "21-03-2025",
+                "createdAt": "2025-03-21T12:45:35.463Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 49,
+                "resultDate": "22-03-2025",
+                "createdAt": "2025-03-22T12:44:24.544Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 69,
+                "resultDate": "23-03-2025",
+                "createdAt": "2025-03-23T12:44:30.307Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 63,
+                "resultDate": "24-03-2025",
+                "createdAt": "2025-03-24T12:44:59.889Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 98,
+                "resultDate": "25-03-2025",
+                "createdAt": "2025-03-25T12:45:56.807Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 94,
+                "resultDate": "26-03-2025",
+                "createdAt": "2025-03-26T12:46:09.016Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 71,
+                "resultDate": "27-03-2025",
+                "createdAt": "2025-03-27T12:44:49.670Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 3,
+                "resultDate": "28-03-2025",
+                "createdAt": "2025-03-28T12:46:17.029Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 22,
+                "resultDate": "29-03-2025",
+                "createdAt": "2025-03-29T12:46:08.207Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 80,
+                "resultDate": "30-03-2025",
+                "createdAt": "2025-03-30T12:45:02.711Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 9,
+                "resultDate": "01-04-2025",
+                "createdAt": "2025-04-01T12:46:17.027Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 3,
+                "resultDate": "02-04-2025",
+                "createdAt": "2025-04-02T12:52:14.598Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 98,
+                "resultDate": "03-04-2025",
+                "createdAt": "2025-04-03T12:45:51.060Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 82,
+                "resultDate": "04-04-2025",
+                "createdAt": "2025-04-04T12:45:35.441Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 68,
+                "resultDate": "05-04-2025",
+                "createdAt": "2025-04-05T12:46:33.499Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 68,
+                "resultDate": "06-04-2025",
+                "createdAt": "2025-04-06T12:45:28.967Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 51,
+                "resultDate": "07-04-2025",
+                "createdAt": "2025-04-07T12:45:23.345Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 55,
+                "resultDate": "08-04-2025",
+                "createdAt": "2025-04-08T12:47:53.815Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 44,
+                "resultDate": "09-04-2025",
+                "createdAt": "2025-04-09T12:44:41.181Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 56,
+                "resultDate": "10-04-2025",
+                "createdAt": "2025-04-10T12:45:56.655Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 20,
+                "resultDate": "11-04-2025",
+                "createdAt": "2025-04-11T12:47:28.600Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 74,
+                "resultDate": "12-04-2025",
+                "createdAt": "2025-04-12T12:46:08.501Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 67,
+                "resultDate": "13-04-2025",
+                "createdAt": "2025-04-13T12:47:54.292Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 3,
+                "resultDate": "14-04-2025",
+                "createdAt": "2025-04-14T12:46:46.070Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 81,
+                "resultDate": "15-04-2025",
+                "createdAt": "2025-04-15T12:45:41.982Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 60,
+                "resultDate": "16-04-2025",
+                "createdAt": "2025-04-16T12:45:25.998Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 80,
+                "resultDate": "17-04-2025",
+                "createdAt": "2025-04-17T12:45:14.215Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 15,
+                "resultDate": "18-04-2025",
+                "createdAt": "2025-04-18T12:43:55.793Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 57,
+                "resultDate": "19-04-2025",
+                "createdAt": "2025-04-19T12:46:37.889Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 33,
+                "resultDate": "20-04-2025",
+                "createdAt": "2025-04-20T12:47:08.212Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 17,
+                "resultDate": "21-04-2025",
+                "createdAt": "2025-04-21T12:44:29.531Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 3,
+                "resultDate": "22-04-2025",
+                "createdAt": "2025-04-22T12:47:45.241Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 52,
+                "resultDate": "23-04-2025",
+                "createdAt": "2025-04-23T12:44:28.764Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 1,
+                "resultDate": "24-04-2025",
+                "createdAt": "2025-04-24T12:45:14.508Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 17,
+                "resultDate": "25-04-2025",
+                "createdAt": "2025-04-25T12:45:08.727Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 90,
+                "resultDate": "26-04-2025",
+                "createdAt": "2025-04-26T12:44:50.916Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 73,
+                "resultDate": "27-04-2025",
+                "createdAt": "2025-04-27T12:44:44.418Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 65,
+                "resultDate": "28-04-2025",
+                "createdAt": "2025-04-28T12:44:56.438Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 36,
+                "resultDate": "29-04-2025",
+                "createdAt": "2025-04-29T12:45:50.391Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 26,
+                "resultDate": "01-05-2025",
+                "createdAt": "2025-05-01T12:44:40.492Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 6,
+                "resultDate": "02-05-2025",
+                "createdAt": "2025-05-02T12:45:14.983Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 62,
+                "resultDate": "03-05-2025",
+                "createdAt": "2025-05-03T12:45:36.612Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 40,
+                "resultDate": "04-05-2025",
+                "createdAt": "2025-05-04T12:44:41.443Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 90,
+                "resultDate": "05-05-2025",
+                "createdAt": "2025-05-05T12:44:18.547Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 57,
+                "resultDate": "06-05-2025",
+                "createdAt": "2025-05-06T12:45:29.986Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 93,
+                "resultDate": "07-05-2025",
+                "createdAt": "2025-05-07T12:45:57.551Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 71,
+                "resultDate": "08-05-2025",
+                "createdAt": "2025-05-08T12:46:01.397Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 64,
+                "resultDate": "09-05-2025",
+                "createdAt": "2025-05-09T12:52:02.571Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 64,
+                "resultDate": "10-05-2025",
+                "createdAt": "2025-05-10T12:44:53.861Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 79,
+                "resultDate": "11-05-2025",
+                "createdAt": "2025-05-11T12:45:28.640Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 84,
+                "resultDate": "12-05-2025",
+                "createdAt": "2025-05-12T12:45:47.193Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 82,
+                "resultDate": "13-05-2025",
+                "createdAt": "2025-05-13T12:45:39.975Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 56,
+                "resultDate": "14-05-2025",
+                "createdAt": "2025-05-14T12:45:23.672Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 39,
+                "resultDate": "15-05-2025",
+                "createdAt": "2025-05-15T12:45:25.233Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 97,
+                "resultDate": "16-05-2025",
+                "createdAt": "2025-05-16T12:45:13.471Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 32,
+                "resultDate": "17-05-2025",
+                "createdAt": "2025-05-17T12:45:29.524Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 75,
+                "resultDate": "18-05-2025",
+                "createdAt": "2025-05-18T12:45:18.633Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 78,
+                "resultDate": "19-05-2025",
+                "createdAt": "2025-05-19T12:46:25.723Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 66,
+                "resultDate": "20-05-2025",
+                "createdAt": "2025-05-20T12:45:26.012Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 44,
+                "resultDate": "21-05-2025",
+                "createdAt": "2025-05-21T12:46:34.189Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 86,
+                "resultDate": "22-05-2025",
+                "createdAt": "2025-05-22T12:46:06.602Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 44,
+                "resultDate": "23-05-2025",
+                "createdAt": "2025-05-23T12:45:45.567Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 8,
+                "resultDate": "24-05-2025",
+                "createdAt": "2025-05-24T12:45:23.055Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 37,
+                "resultDate": "25-05-2025",
+                "createdAt": "2025-05-25T12:45:50.074Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 39,
+                "resultDate": "26-05-2025",
+                "createdAt": "2025-05-26T12:46:28.300Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 99,
+                "resultDate": "27-05-2025",
+                "createdAt": "2025-05-27T12:45:17.572Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 58,
+                "resultDate": "28-05-2025",
+                "createdAt": "2025-05-28T12:45:31.700Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 2,
+                "resultDate": "29-05-2025",
+                "createdAt": "2025-05-29T12:45:12.667Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 58,
+                "resultDate": "30-05-2025",
+                "createdAt": "2025-05-30T13:54:36.110Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 83,
+                "resultDate": "01-06-2025",
+                "createdAt": "2025-06-01T12:46:59.467Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 1,
+                "resultDate": "02-06-2025",
+                "createdAt": "2025-06-02T12:45:51.215Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 7,
+                "resultDate": "03-06-2025",
+                "createdAt": "2025-06-03T12:44:57.679Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 84,
+                "resultDate": "04-06-2025",
+                "createdAt": "2025-06-04T12:45:42.694Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 18,
+                "resultDate": "05-06-2025",
+                "createdAt": "2025-06-05T12:45:19.169Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 50,
+                "resultDate": "06-06-2025",
+                "createdAt": "2025-06-06T12:46:35.741Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 85,
+                "resultDate": "07-06-2025",
+                "createdAt": "2025-06-07T12:48:25.838Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 42,
+                "resultDate": "08-06-2025",
+                "createdAt": "2025-06-08T12:45:16.245Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 59,
+                "resultDate": "09-06-2025",
+                "createdAt": "2025-06-09T12:45:03.847Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 26,
+                "resultDate": "10-06-2025",
+                "createdAt": "2025-06-10T12:45:48.815Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 68,
+                "resultDate": "11-06-2025",
+                "createdAt": "2025-06-11T12:47:52.195Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 38,
+                "resultDate": "12-06-2025",
+                "createdAt": "2025-06-12T12:45:31.296Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 2,
+                "resultDate": "13-06-2025",
+                "createdAt": "2025-06-13T12:45:53.642Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 36,
+                "resultDate": "14-06-2025",
+                "createdAt": "2025-06-14T12:45:01.308Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 50,
+                "resultDate": "15-06-2025",
+                "createdAt": "2025-06-15T12:45:10.689Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 68,
+                "resultDate": "16-06-2025",
+                "createdAt": "2025-06-16T12:45:10.240Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 72,
+                "resultDate": "17-06-2025",
+                "createdAt": "2025-06-17T12:47:49.304Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 39,
+                "resultDate": "18-06-2025",
+                "createdAt": "2025-06-18T12:47:48.706Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 17,
+                "resultDate": "19-06-2025",
+                "createdAt": "2025-06-19T12:45:09.557Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 11,
+                "resultDate": "20-06-2025",
+                "createdAt": "2025-06-20T12:44:46.540Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 58,
+                "resultDate": "21-06-2025",
+                "createdAt": "2025-06-21T12:45:05.383Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 82,
+                "resultDate": "22-06-2025",
+                "createdAt": "2025-06-22T12:46:37.689Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 66,
+                "resultDate": "23-06-2025",
+                "createdAt": "2025-06-23T12:45:11.858Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 7,
+                "resultDate": "24-06-2025",
+                "createdAt": "2025-06-24T12:45:10.680Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 79,
+                "resultDate": "25-06-2025",
+                "createdAt": "2025-06-25T12:45:33.123Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 45,
+                "resultDate": "26-06-2025",
+                "createdAt": "2025-06-26T12:46:06.675Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 87,
+                "resultDate": "27-06-2025",
+                "createdAt": "2025-06-27T12:45:22.275Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 1,
+                "resultDate": "28-06-2025",
+                "createdAt": "2025-06-28T12:47:43.764Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 47,
+                "resultDate": "29-06-2025",
+                "createdAt": "2025-06-29T12:45:43.881Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 27,
+                "resultDate": "01-07-2025",
+                "createdAt": "2025-07-01T12:45:32.193Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 11,
+                "resultDate": "02-07-2025",
+                "createdAt": "2025-07-02T12:45:13.862Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 32,
+                "resultDate": "03-07-2025",
+                "createdAt": "2025-07-03T12:45:59.502Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 77,
+                "resultDate": "04-07-2025",
+                "createdAt": "2025-07-04T12:46:05.198Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 74,
+                "resultDate": "05-07-2025",
+                "createdAt": "2025-07-05T12:46:35.439Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 56,
+                "resultDate": "06-07-2025",
+                "createdAt": "2025-07-06T12:46:29.801Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 69,
+                "resultDate": "07-07-2025",
+                "createdAt": "2025-07-07T12:45:38.225Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 29,
+                "resultDate": "08-07-2025",
+                "createdAt": "2025-07-08T12:47:23.472Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 33,
+                "resultDate": "09-07-2025",
+                "createdAt": "2025-07-09T12:46:51.075Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 40,
+                "resultDate": "10-07-2025",
+                "createdAt": "2025-07-10T12:45:33.744Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 45,
+                "resultDate": "11-07-2025",
+                "createdAt": "2025-07-11T12:46:52.742Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 22,
+                "resultDate": "12-07-2025",
+                "createdAt": "2025-07-12T12:45:54.232Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 33,
+                "resultDate": "13-07-2025",
+                "createdAt": "2025-07-13T12:46:23.288Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 3,
+                "resultDate": "14-07-2025",
+                "createdAt": "2025-07-14T12:50:16.248Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 99,
+                "resultDate": "15-07-2025",
+                "createdAt": "2025-07-15T12:46:25.165Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 57,
+                "resultDate": "16-07-2025",
+                "createdAt": "2025-07-16T12:45:34.739Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 56,
+                "resultDate": "17-07-2025",
+                "createdAt": "2025-07-17T12:45:54.654Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 52,
+                "resultDate": "18-07-2025",
+                "createdAt": "2025-07-18T12:45:29.889Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 54,
+                "resultDate": "19-07-2025",
+                "createdAt": "2025-07-19T12:45:45.139Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 42,
+                "resultDate": "20-07-2025",
+                "createdAt": "2025-07-20T12:46:05.190Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 77,
+                "resultDate": "21-07-2025",
+                "createdAt": "2025-07-21T12:47:13.463Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 92,
+                "resultDate": "22-07-2025",
+                "createdAt": "2025-07-22T12:48:15.825Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 77,
+                "resultDate": "23-07-2025",
+                "createdAt": "2025-07-23T12:45:57.002Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 20,
+                "resultDate": "24-07-2025",
+                "createdAt": "2025-07-24T12:46:10.128Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 21,
+                "resultDate": "25-07-2025",
+                "createdAt": "2025-07-25T12:46:30.262Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 80,
+                "resultDate": "26-07-2025",
+                "createdAt": "2025-07-26T12:46:39.466Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 24,
+                "resultDate": "27-07-2025",
+                "createdAt": "2025-07-27T12:46:34.844Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 59,
+                "resultDate": "28-07-2025",
+                "createdAt": "2025-07-28T12:46:41.708Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 10,
+                "resultDate": "29-07-2025",
+                "createdAt": "2025-07-29T12:47:37.970Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 6,
+                "resultDate": "30-07-2025",
+                "createdAt": "2025-07-30T12:46:34.723Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 23,
+                "resultDate": "01-08-2025",
+                "createdAt": "2025-08-01T12:47:54.853Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 80,
+                "resultDate": "02-08-2025",
+                "createdAt": "2025-08-02T12:49:36.816Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 0,
+                "resultDate": "03-08-2025",
+                "createdAt": "2025-08-03T12:46:30.137Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 22,
+                "resultDate": "04-08-2025",
+                "createdAt": "2025-08-04T12:51:13.135Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 14,
+                "resultDate": "05-08-2025",
+                "createdAt": "2025-08-05T12:46:10.154Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 66,
+                "resultDate": "06-08-2025",
+                "createdAt": "2025-08-06T12:46:56.314Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 71,
+                "resultDate": "07-08-2025",
+                "createdAt": "2025-08-07T12:46:00.236Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 14,
+                "resultDate": "08-08-2025",
+                "createdAt": "2025-08-08T12:50:46.407Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 84,
+                "resultDate": "09-08-2025",
+                "createdAt": "2025-08-09T12:46:22.507Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 26,
+                "resultDate": "10-08-2025",
+                "createdAt": "2025-08-10T12:45:55.802Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 37,
+                "resultDate": "11-08-2025",
+                "createdAt": "2025-08-11T12:45:47.699Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 12,
+                "resultDate": "12-08-2025",
+                "createdAt": "2025-08-12T12:45:51.350Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 73,
+                "resultDate": "13-08-2025",
+                "createdAt": "2025-08-13T12:45:45.728Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 62,
+                "resultDate": "14-08-2025",
+                "createdAt": "2025-08-14T12:47:07.607Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 1,
+                "resultDate": "15-08-2025",
+                "createdAt": "2025-08-15T12:45:57.524Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 63,
+                "resultDate": "16-08-2025",
+                "createdAt": "2025-08-16T12:47:57.194Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 11,
+                "resultDate": "17-08-2025",
+                "createdAt": "2025-08-17T12:46:15.969Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 0,
+                "resultDate": "18-08-2025",
+                "createdAt": "2025-08-18T12:45:48.285Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 60,
+                "resultDate": "19-08-2025",
+                "createdAt": "2025-08-19T12:45:57.818Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 28,
+                "resultDate": "20-08-2025",
+                "createdAt": "2025-08-20T12:45:45.386Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 14,
+                "resultDate": "21-08-2025",
+                "createdAt": "2025-08-21T12:46:17.968Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 1,
+                "resultDate": "22-08-2025",
+                "createdAt": "2025-08-22T12:46:07.785Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 84,
+                "resultDate": "23-08-2025",
+                "createdAt": "2025-08-23T12:46:33.381Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 49,
+                "resultDate": "24-08-2025",
+                "createdAt": "2025-08-24T12:45:48.340Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 58,
+                "resultDate": "25-08-2025",
+                "createdAt": "2025-08-25T12:46:05.405Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 9,
+                "resultDate": "26-08-2025",
+                "createdAt": "2025-08-26T12:48:16.107Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 26,
+                "resultDate": "27-08-2025",
+                "createdAt": "2025-08-27T12:45:42.747Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 44,
+                "resultDate": "28-08-2025",
+                "createdAt": "2025-08-28T12:45:54.442Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 67,
+                "resultDate": "29-08-2025",
+                "createdAt": "2025-08-29T12:45:53.191Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 64,
+                "resultDate": "30-08-2025",
+                "createdAt": "2025-08-30T12:45:42.127Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 70,
+                "resultDate": "01-09-2025",
+                "createdAt": "2025-09-01T12:46:03.956Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 0,
+                "resultDate": "02-09-2025",
+                "createdAt": "2025-09-02T12:45:58.823Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 88,
+                "resultDate": "03-09-2025",
+                "createdAt": "2025-09-03T12:46:11.534Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 0,
+                "resultDate": "04-09-2025",
+                "createdAt": "2025-09-04T12:46:07.227Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 52,
+                "resultDate": "05-09-2025",
+                "createdAt": "2025-09-05T12:45:59.882Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 82,
+                "resultDate": "06-09-2025",
+                "createdAt": "2025-09-06T12:45:39.561Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 83,
+                "resultDate": "07-09-2025",
+                "createdAt": "2025-09-07T12:45:24.895Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 3,
+                "resultDate": "08-09-2025",
+                "createdAt": "2025-09-08T12:45:42.771Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 96,
+                "resultDate": "09-09-2025",
+                "createdAt": "2025-09-09T12:46:51.652Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 8,
+                "resultDate": "10-09-2025",
+                "createdAt": "2025-09-10T12:45:52.274Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 13,
+                "resultDate": "11-09-2025",
+                "createdAt": "2025-09-11T12:46:17.809Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 78,
+                "resultDate": "12-09-2025",
+                "createdAt": "2025-09-12T12:45:56.655Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 41,
+                "resultDate": "13-09-2025",
+                "createdAt": "2025-09-13T12:46:20.814Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 40,
+                "resultDate": "14-09-2025",
+                "createdAt": "2025-09-14T12:45:38.894Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 12,
+                "resultDate": "15-09-2025",
+                "createdAt": "2025-09-15T12:45:44.807Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 90,
+                "resultDate": "16-09-2025",
+                "createdAt": "2025-09-16T12:45:46.633Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 41,
+                "resultDate": "17-09-2025",
+                "createdAt": "2025-09-17T12:45:45.127Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 33,
+                "resultDate": "18-09-2025",
+                "createdAt": "2025-09-18T12:45:39.254Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 94,
+                "resultDate": "19-09-2025",
+                "createdAt": "2025-09-19T12:47:22.278Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 19,
+                "resultDate": "20-09-2025",
+                "createdAt": "2025-09-20T12:46:21.496Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 8,
+                "resultDate": "21-09-2025",
+                "createdAt": "2025-09-21T12:45:44.853Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 55,
+                "resultDate": "22-09-2025",
+                "createdAt": "2025-09-22T12:45:50.627Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 55,
+                "resultDate": "22-09-2025",
+                "createdAt": "2025-09-22T12:45:50.650Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 64,
+                "resultDate": "23-09-2025",
+                "createdAt": "2025-09-23T12:46:00.253Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 44,
+                "resultDate": "24-09-2025",
+                "createdAt": "2025-09-24T12:47:43.387Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 10,
+                "resultDate": "25-09-2025",
+                "createdAt": "2025-09-25T12:46:11.902Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 91,
+                "resultDate": "26-09-2025",
+                "createdAt": "2025-09-26T12:45:56.402Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 60,
+                "resultDate": "27-09-2025",
+                "createdAt": "2025-09-27T12:45:51.467Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 58,
+                "resultDate": "28-09-2025",
+                "createdAt": "2025-09-28T12:45:51.464Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 57,
+                "resultDate": "29-09-2025",
+                "createdAt": "2025-09-29T12:46:06.728Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 54,
+                "resultDate": "01-10-2025",
+                "createdAt": "2025-10-01T12:46:25.139Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 63,
+                "resultDate": "02-10-2025",
+                "createdAt": "2025-10-02T12:46:08.253Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 31,
+                "resultDate": "03-10-2025",
+                "createdAt": "2025-10-03T12:46:04.222Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 26,
+                "resultDate": "04-10-2025",
+                "createdAt": "2025-10-04T12:45:57.397Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 43,
+                "resultDate": "05-10-2025",
+                "createdAt": "2025-10-05T12:46:17.534Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 4,
+                "resultDate": "06-10-2025",
+                "createdAt": "2025-10-06T12:46:55.576Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 84,
+                "resultDate": "07-10-2025",
+                "createdAt": "2025-10-07T12:45:58.164Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 37,
+                "resultDate": "08-10-2025",
+                "createdAt": "2025-10-08T12:46:18.706Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 32,
+                "resultDate": "09-10-2025",
+                "createdAt": "2025-10-09T12:46:13.343Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 52,
+                "resultDate": "10-10-2025",
+                "createdAt": "2025-10-10T12:47:24.253Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 64,
+                "resultDate": "11-10-2025",
+                "createdAt": "2025-10-11T12:46:24.534Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 95,
+                "resultDate": "12-10-2025",
+                "createdAt": "2025-10-12T12:46:11.184Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 92,
+                "resultDate": "13-10-2025",
+                "createdAt": "2025-10-13T12:45:37.468Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 23,
+                "resultDate": "14-10-2025",
+                "createdAt": "2025-10-14T12:45:52.807Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 88,
+                "resultDate": "15-10-2025",
+                "createdAt": "2025-10-15T12:46:12.970Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 72,
+                "resultDate": "16-10-2025",
+                "createdAt": "2025-10-16T12:46:21.195Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 59,
+                "resultDate": "17-10-2025",
+                "createdAt": "2025-10-17T12:46:55.044Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 19,
+                "resultDate": "18-10-2025",
+                "createdAt": "2025-10-18T12:48:32.887Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 57,
+                "resultDate": "19-10-2025",
+                "createdAt": "2025-10-19T12:46:02.356Z"
+            },
+            {
+                "gameName": "faridabad",
+                "result": 38,
+                "resultDate": "20-10-2025",
+                "createdAt": "2025-10-20T13:24:10.432Z"
+            }
+        ],
+        "page": {
+            "_id": "657d612add5746f86aad47f1",
+            "page": "faridabad",
+            "metaTitle": "Make Satta Strategies for Success by analyzing FARIDABAD SATTA KING CHART",
+            "metaDescription": "Immerse yourself in the exhilarating world of FARIDABAD Satta, where strategy meets luck! Explore the highs and lows of Satta gaming with FARIDABAD SATTA KING 2024.",
+            "metaKeywords": "faridabad satta king 2024 , faridabad satta king 2023 chart ,online satta, faridabad satta king 786 , faridabad satta , faridabad satta king , today faridabad satta result 2024 , free faridabad satta leak , black satta leak faridabad satta",
+            "content": "-",
+            "indexPage": true,
+            "slug": "faridabad",
+            "createdAt": "2023-12-16T08:34:50.772Z",
+            "updatedAt": "2024-12-17T04:25:53.215Z",
+            "__v": 0,
+            "faqHeading": "",
+            "faqs": [],
+            "redirectUrl": ""
+        }
+    },
+    "__N_SSG": true
+}

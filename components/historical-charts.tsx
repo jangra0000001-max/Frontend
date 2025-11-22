@@ -1,5 +1,19 @@
 "use client"
-import { useState } from "react";
+import { useState, useMemo } from "react";
+
+// Import JSON data files
+import sadarBazarData from "./sadar-bazar.json";
+import gwaliorData from "./gwalior.json";
+import delhiMatkaData from "./delhi-matka.json";
+import delhiBazarData from "./delhi-bazar.json";
+import shriGaneshData from "./shri-ganesh.json";
+import agraData from "./agra.json";
+import faridabadData from "./faridabad.json";
+import alwarData from "./alwar.json";
+import gaziabadData from "./gaziabad.json";
+import dwarkaData from "./dwarka.json";
+import galiData from "./gali.json";
+import hrSattaData from "./hr-satta.json";
 
 interface HistoricalChartsProps {
   data?: {
@@ -8,28 +22,110 @@ interface HistoricalChartsProps {
   } | null
 }
 
+interface GameData {
+  gameName: string;
+  result: number;
+  resultDate: string;
+  createdAt: string;
+}
+
+// Mapping JSON files to game column names
+const gameDataSources: Record<string, any> = {
+  "SADAR BAZAR": sadarBazarData,
+  "GWALIOR": gwaliorData,
+  "DELHI MATKA": delhiMatkaData,
+  "DELHI BAZAR": delhiBazarData,
+  "SHRI GANESH": shriGaneshData,
+  "AGRA": agraData,
+  "FARIDABAD": faridabadData,
+  "ALWAR": alwarData,
+  "GAZIABAD": gaziabadData,
+  "DWARKA": dwarkaData,
+  "GALI": galiData,
+  "HR SATTA": hrSattaData,
+};
+
+// Game columns in order
+const gameColumns = [
+  "SADAR BAZAR",
+  "GWALIOR",
+  "DELHI MATKA",
+  "DELHI BAZAR",
+  "SHRI GANESH",
+  "AGRA",
+  "FARIDABAD",
+  "ALWAR",
+  "GAZIABAD",
+  "DWARKA",
+  "GALI",
+  "HR SATTA"
+];
+
 export default function HistoricalCharts({ data }: HistoricalChartsProps) {
   const [selectedGame, setSelectedGame] = useState("दिसावर");
-  const monthNameHindi = "सितम्बर";
-  const historicalData = [
-    { date: "01/09/2025", गली: "12", दिसावर: "56", फरीदाबाद: "34", गाज़ियाबाद: "78" },
-    { date: "02/09/2025", गली: "45", दिसावर: "89", फरीदाबाद: "67", गाज़ियाबाद: "23" },
-    { date: "03/09/2025", गली: "33", दिसावर: "11", फरीदाबाद: "90", गाज़ियाबाद: "45" },
-    { date: "04/09/2025", गली: "76", दिसावर: "22", फरीदाबाद: "58", गाज़ियाबाद: "69" },
-    { date: "05/09/2025", गली: "81", दिसावर: "65", फरीदाबाद: "43", गाज़ियाबाद: "37" },
-    { date: "06/09/2025", गली: "59", दिसावर: "77", फरीदाबाद: "25", गाज़ियाबाद: "88" },
-    { date: "07/09/2025", गली: "92", दिसावर: "39", फरीदाबाद: "71", गाज़ियाबाद: "14" },
-    { date: "08/09/2025", गली: "21", दिसावर: "84", फरीदाबाद: "62", गाज़ियाबाद: "47" },
-    { date: "09/09/2025", गली: "63", दिसावर: "19", फरीदाबाद: "54", गाज़ियाबाद: "82" },
-    { date: "10/09/2025", गली: "37", दिसावर: "91", फरीदाबाद: "33", गाज़ियाबाद: "56" },
-    { date: "11/09/2025", गली: "44", दिसावर: "72", फरीदाबाद: "86", गाज़ियाबाद: "28" },
-    { date: "12/09/2025", गली: "28", दिसावर: "36", फरीदाबाद: "95", गाज़ियाबाद: "63" },
-    { date: "13/09/2025", गली: "53", दिसावर: "60", फरीदाबाद: "17", गाज़ियाबाद: "74" },
-    { date: "14/09/2025", गली: "71", दिसावर: "48", फरीदाबाद: "39", गाज़ियाबाद: "92" },
-    { date: "15/09/2025", गली: "18", दिसावर: "82", फरीदाबाद: "27", गाज़ियाबाद: "55" },
-    { date: "16/09/2025", गली: "85", दिसावर: "24", फरीदाबाद: "68", गाज़ियाबाद: "31" },
-    { date: "17/09/2025", गली: "66", दिसावर: "93", फरीदाबाद: "41", गाज़ियाबाद: "79" },
+  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth() + 1); // 1-12
+  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+
+  const monthNames = [
+    "जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून",
+    "जुलाई", "अगस्त", "सितम्बर", "अक्टूबर", "नवम्बर", "दिसम्बर"
   ];
+
+  const monthNameHindi = monthNames[selectedMonth - 1];
+
+  // Process and group data by date
+  const historicalData = useMemo(() => {
+    try {
+      // Collect all data from JSON files
+      const allData: Array<GameData & { columnName: string }> = [];
+      
+      Object.entries(gameDataSources).forEach(([columnName, jsonData]) => {
+        if (jsonData?.pageProps?.data) {
+          jsonData.pageProps.data.forEach((item: GameData) => {
+            allData.push({
+              ...item,
+              columnName: columnName // Use the column name from mapping
+            });
+          });
+        }
+      });
+
+      // Filter by selected month and year
+      const filteredData = allData.filter((item) => {
+        const [day, month, year] = item.resultDate.split("-").map(Number);
+        return month === selectedMonth && year === selectedYear;
+      });
+
+      // Group by date (DD-MM format)
+      const dateMap = new Map<string, Record<string, string>>();
+
+      filteredData.forEach((item) => {
+        const [day, month] = item.resultDate.split("-");
+        const dateKey = `${day}-${month}`;
+        
+        if (!dateMap.has(dateKey)) {
+          dateMap.set(dateKey, { date: dateKey });
+        }
+        
+        const row = dateMap.get(dateKey)!;
+        // Use the column name from the mapping
+        row[item.columnName] = item.result.toString().padStart(2, '0');
+      });
+
+      // Convert to array and sort by date
+      const result = Array.from(dateMap.values()).sort((a, b) => {
+        const [dayA, monthA] = a.date.split("-").map(Number);
+        const [dayB, monthB] = b.date.split("-").map(Number);
+        if (monthA !== monthB) return monthA - monthB;
+        return dayA - dayB;
+      });
+
+      return result;
+    } catch (error) {
+      console.error("Error processing historical data:", error);
+      return [];
+    }
+  }, [selectedMonth, selectedYear]);
 
   const gameOptions = [
     "दिसावर", "सदर बाजार", "ग्वालियर", "दिल्ली मटका", "श्री गणेश", "आगरा",
@@ -44,58 +140,82 @@ export default function HistoricalCharts({ data }: HistoricalChartsProps) {
     "सैनी सिटी", "ओम बाजार", "उदयपुर", "सरोजिनी", "दिल्ली सिटी", "फतेहगढ़", "सुपर फरीदाबाद"
   ];
 
+  const years = Array.from({ length: 3 }, (_, i) => new Date().getFullYear() - i);
+
   return (
     <section className="bg-white py-10">
       <div className="mx-auto px-4">
         {/* Header */}
         <div className="bg-yellow-400 border-2 border-black text-center py-4">
-          <h2 className="text-2xl md:text-3xl font-bold text-black">
-            {monthNameHindi} {new Date().getFullYear()} का रिज़ल्ट चार्ट डेटा
+          <h2 className="text-2xl md:text-3xl font-bold text-black uppercase">
+            {monthNameHindi} {selectedYear} RESULT CHART
           </h2>
         </div>
 
-        {/* Dropdown */}
+        {/* Dropdowns */}
         <div className="flex flex-col md:flex-row justify-center items-center mt-6 gap-4">
           <select
             className="px-4 py-2 text-sm md:text-xl font-medium uppercase border-2 border-yellow-400 rounded-md outline-none text-black"
-            aria-label="सट्टा गेम नाम"
-            value={selectedGame}
-            onChange={(e) => setSelectedGame(e.target.value)}
+            aria-label="महीना"
+            value={selectedMonth}
+            onChange={(e) => setSelectedMonth(Number(e.target.value))}
           >
-            {gameOptions.map((game, i) => (
-              <option key={i} value={game}>
-                {game}
+            {monthNames.map((month, i) => (
+              <option key={i} value={i + 1}>
+                {month}
+              </option>
+            ))}
+          </select>
+          <select
+            className="px-4 py-2 text-sm md:text-xl font-medium uppercase border-2 border-yellow-400 rounded-md outline-none text-black"
+            aria-label="साल"
+            value={selectedYear}
+            onChange={(e) => setSelectedYear(Number(e.target.value))}
+          >
+            {years.map((year) => (
+              <option key={year} value={year}>
+                {year}
               </option>
             ))}
           </select>
         </div>
 
-        {/* Table */}
-        <div className="border-2 border-black border-t-0 mt-6 overflow-x-auto">
-          <table className="w-full table-auto border-collapse text-center">
-            <thead className="bg-yellow-400 text-black">
-              <tr>
-                <th className="border border-black px-4 py-2 text-base font-bold">तारीख</th>
-                <th className="border border-black px-4 py-2 text-base font-bold">गली</th>
-                <th className="border border-black px-4 py-2 text-base font-bold">दिसावर</th>
-                <th className="border border-black px-4 py-2 text-base font-bold">फरीदाबाद</th>
-                <th className="border border-black px-4 py-2 text-base font-bold">गाज़ियाबाद</th>
-              </tr>
-            </thead>
-            <tbody>
-              {historicalData.map((row, idx) => (
-                <tr key={idx} className={idx % 2 === 0 ? "bg-white" : "bg-gray-50"}>
-                  <td className="border border-black px-4 py-2 font-semibold bg-yellow-400 text-black">
-                    {row.date}
-                  </td>
-                  <td className="border border-black px-4 py-2 text-red-600 font-bold text-lg">{row.गली}</td>
-                  <td className="border border-black px-4 py-2 text-red-600 font-bold text-lg">{row.दिसावर}</td>
-                  <td className="border border-black px-4 py-2 text-red-600 font-bold text-lg">{row.फरीदाबाद}</td>
-                  <td className="border border-black px-4 py-2 text-red-600 font-bold text-lg">{row.गाज़ियाबाद}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        {/* Scrollable Table Container */}
+        <div className="border-2 border-black border-t-0 mt-6 overflow-x-auto" style={{ maxWidth: '100%' }}>
+          {historicalData.length === 0 ? (
+            <div className="text-center py-8">
+              <div className="text-xl font-bold">No data available for {monthNameHindi} {selectedYear}</div>
+            </div>
+          ) : (
+            <div style={{ minWidth: 'max-content' }}>
+              <table className="w-full table-auto border-collapse text-center" style={{ minWidth: '100%' }}>
+                <thead className="bg-yellow-400 text-black">
+                  <tr>
+                    <th className="border border-black px-3 py-2 text-sm md:text-base font-bold sticky left-0 bg-yellow-400 z-10 min-w-[80px]">Date</th>
+                    {gameColumns.map((game, idx) => (
+                      <th key={idx} className="border border-black px-3 py-2 text-xs md:text-sm font-bold whitespace-nowrap min-w-[100px]">
+                        {game}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {historicalData.map((row, idx) => (
+                    <tr key={idx} className={idx % 2 === 0 ? "bg-white" : "bg-gray-50"}>
+                      <td className="border border-black px-3 py-2 font-semibold bg-yellow-400 text-black sticky left-0 z-10 min-w-[80px]">
+                        {row.date}
+                      </td>
+                      {gameColumns.map((game, colIdx) => (
+                        <td key={colIdx} className="border border-black px-3 py-2 text-red-600 font-bold text-base md:text-lg whitespace-nowrap min-w-[100px]">
+                          {row[game as keyof typeof row] || "-"}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </div>
     </section>

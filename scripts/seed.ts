@@ -57,44 +57,235 @@ async function seedDatabase() {
       console.log('ℹ️ Settings already exist')
     }
 
-    // Create sample results
-    const sampleResults = [
+    // Create November 2024 daily results from provided chart
+    const rawResultsByDate: Array<{
+      date: string
+      games: Record<string, string>
+    }> = [
       {
-        game: "SADAR BAZAR",
-        yesterdayResult: "78",
-        todayResult: "78",
-        time: "1:40 PM",
-        date: "27/07/2025",
-        status: "Published",
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        date: '2024-11-01',
+        games: {
+          'SADAR BAZAR': '49',
+          GWALIOR: '21',
+          'DELHI BAZAR': '88',
+          'DELHI MATKA': '67',
+          'SHRI GANESH': '54',
+          AGRA: '74',
+          FARIDABAD: '26',
+          ALWAR: '34',
+          GAZIYABAD: '89',
+          DWARKA: '07',
+          GALI: '40',
+          DISAWER: '--',
+          'NEW GANGA': '60',
+          'DELHI DARBAR': '02',
+          'MANDI BAZAR': '37',
+          'HR SATTA': '48',
+          'DELHI SUPER': '01',
+          'RAJ SHREE': '83',
+          'DIAMOND SATTA': '91',
+        },
       },
       {
-        game: "GWALIOR",
-        yesterdayResult: "20",
-        todayResult: "38",
-        time: "2:40 PM",
-        date: "27/07/2025",
-        status: "Published",
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        date: '2024-11-02',
+        games: {
+          'SADAR BAZAR': '68',
+          GWALIOR: '87',
+          'DELHI BAZAR': '91',
+          'DELHI MATKA': '90',
+          'SHRI GANESH': '30',
+          AGRA: '67',
+          FARIDABAD: '08',
+          ALWAR: '05',
+          GAZIYABAD: '69',
+          DWARKA: '41',
+          GALI: '75',
+          DISAWER: '37',
+          'NEW GANGA': '59',
+          'DELHI DARBAR': '52',
+          'MANDI BAZAR': '93',
+          'HR SATTA': '18',
+          'DELHI SUPER': '87',
+          'RAJ SHREE': '88',
+          'DIAMOND SATTA': '30',
+        },
       },
       {
-        game: "DELHI MATKA",
-        yesterdayResult: "31",
-        todayResult: "21",
-        time: "3:40 PM",
-        date: "27/07/2025",
-        status: "Published",
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        date: '2024-11-03',
+        games: {
+          'SADAR BAZAR': '24',
+          GWALIOR: '33',
+          'DELHI BAZAR': '87',
+          'DELHI MATKA': '83',
+          'SHRI GANESH': '30',
+          AGRA: '63',
+          FARIDABAD: '28',
+          ALWAR: '87',
+          GAZIYABAD: '35',
+          DWARKA: '70',
+          GALI: '07',
+          DISAWER: '89',
+          'NEW GANGA': '13',
+          'DELHI DARBAR': '64',
+          'MANDI BAZAR': '51',
+          'HR SATTA': '65',
+          'DELHI SUPER': '16',
+          'RAJ SHREE': '17',
+          'DIAMOND SATTA': '30',
+        },
+      },
+      {
+        date: '2024-11-04',
+        games: {
+          'SADAR BAZAR': '98',
+          GWALIOR: '50',
+          'DELHI BAZAR': '57',
+          'DELHI MATKA': '58',
+          'SHRI GANESH': '76',
+          AGRA: '93',
+          FARIDABAD: '74',
+          ALWAR: '98',
+          GAZIYABAD: '20',
+          DWARKA: '89',
+          GALI: '79',
+          DISAWER: '29',
+          'NEW GANGA': '30',
+          'DELHI DARBAR': '21',
+          'MANDI BAZAR': '40',
+          'HR SATTA': '77',
+          'DELHI SUPER': '60',
+          'RAJ SHREE': '69',
+          'DIAMOND SATTA': '99',
+        },
+      },
+      {
+        date: '2024-11-05',
+        games: {
+          'SADAR BAZAR': '67',
+          GWALIOR: '51',
+          'DELHI BAZAR': '94',
+          'DELHI MATKA': '94',
+          'SHRI GANESH': '02',
+          AGRA: '10',
+          FARIDABAD: '02',
+          ALWAR: '82',
+          GAZIYABAD: '92',
+          DWARKA: '41',
+          GALI: '80',
+          DISAWER: '92',
+          'NEW GANGA': '78',
+          'DELHI DARBAR': '73',
+          'MANDI BAZAR': '03',
+          'HR SATTA': '77',
+          'DELHI SUPER': '57',
+          'RAJ SHREE': '63',
+          'DIAMOND SATTA': '51',
+        },
+      },
+      {
+        date: '2024-11-06',
+        games: {
+          'SADAR BAZAR': '84',
+          GWALIOR: '04',
+          'DELHI BAZAR': '16',
+          'DELHI MATKA': '75',
+          'SHRI GANESH': '73',
+          AGRA: '92',
+          FARIDABAD: '60',
+          ALWAR: '42',
+          GAZIYABAD: '06',
+          DWARKA: '34',
+          GALI: '73',
+          DISAWER: '68',
+          'NEW GANGA': '77',
+          'DELHI DARBAR': '41',
+          'MANDI BAZAR': '66',
+          'HR SATTA': '28',
+          'DELHI SUPER': '69',
+          'RAJ SHREE': '43',
+          'DIAMOND SATTA': '91',
+        },
+      },
+      {
+        date: '2024-11-07',
+        games: {
+          'SADAR BAZAR': '68',
+          GWALIOR: '79',
+          'DELHI BAZAR': '53',
+          'DELHI MATKA': '51',
+          'SHRI GANESH': '76',
+          AGRA: '16',
+          FARIDABAD: '05',
+          ALWAR: '71',
+          GAZIYABAD: '08',
+          DWARKA: '06',
+          GALI: '19',
+          DISAWER: '94',
+          'NEW GANGA': '58',
+          'DELHI DARBAR': '36',
+          'MANDI BAZAR': '71',
+          'HR SATTA': '73',
+          'DELHI SUPER': '27',
+          'RAJ SHREE': '84',
+          'DIAMOND SATTA': '46',
+        },
+      },
+      {
+        date: '2024-11-08',
+        games: {
+          'SADAR BAZAR': '52',
+          GWALIOR: '74',
+          'DELHI BAZAR': '07',
+          'DELHI MATKA': '95',
+          'SHRI GANESH': '62',
+          AGRA: '32',
+          FARIDABAD: '17',
+          ALWAR: '47',
+          GAZIYABAD: '79',
+          DWARKA: '71',
+          GALI: '53',
+          DISAWER: '85',
+          'NEW GANGA': '90',
+          'DELHI DARBAR': '03',
+          'MANDI BAZAR': '53',
+          'HR SATTA': '91',
+          'DELHI SUPER': '34',
+          'RAJ SHREE': '93',
+          'DIAMOND SATTA': '26',
+        },
       },
     ]
 
+    const lastResults = new Map<string, string>()
+    const seededResults = rawResultsByDate.flatMap(({ date, games }) => {
+      const entryDate = new Date(`${date}T00:00:00Z`)
+
+      return Object.entries(games).map(([game, todayResultRaw]) => {
+        const todayResult = todayResultRaw.trim()
+        const yesterdayResult = lastResults.get(game) ?? '--'
+        const status = todayResult === '--' ? 'Pending' : 'Published'
+
+        if (todayResult !== '--') {
+          lastResults.set(game, todayResult)
+        }
+
+        return {
+          game,
+          yesterdayResult,
+          todayResult,
+          time: 'N/A',
+          date,
+          status,
+          createdAt: entryDate,
+          updatedAt: entryDate,
+        }
+      })
+    })
+
     // Clear existing results and create fresh data
     await db.collection(COLLECTIONS.RESULTS).deleteMany({})
-    await db.collection(COLLECTIONS.RESULTS).insertMany(sampleResults)
-    console.log('✅ Fresh results created successfully')
+    await db.collection(COLLECTIONS.RESULTS).insertMany(seededResults)
+    console.log('✅ November 2024 results created successfully')
 
     // Create sample social links
     const sampleSocialLinks = [

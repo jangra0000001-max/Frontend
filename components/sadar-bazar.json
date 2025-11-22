@@ -1,0 +1,1727 @@
+{
+    "pageProps": {
+        "data": [
+            {
+                "gameName": "sadar bazar",
+                "result": 82,
+                "resultDate": "01-01-2025",
+                "createdAt": "2025-01-01T08:09:14.765Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 57,
+                "resultDate": "02-01-2025",
+                "createdAt": "2025-01-02T08:03:22.447Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 82,
+                "resultDate": "03-01-2025",
+                "createdAt": "2025-01-03T08:03:39.929Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 26,
+                "resultDate": "04-01-2025",
+                "createdAt": "2025-01-04T08:05:42.986Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 2,
+                "resultDate": "05-01-2025",
+                "createdAt": "2025-01-05T08:02:37.427Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 97,
+                "resultDate": "06-01-2025",
+                "createdAt": "2025-01-06T08:06:53.413Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 65,
+                "resultDate": "07-01-2025",
+                "createdAt": "2025-01-07T08:06:51.734Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 79,
+                "resultDate": "08-01-2025",
+                "createdAt": "2025-01-08T08:09:59.361Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 89,
+                "resultDate": "09-01-2025",
+                "createdAt": "2025-01-09T08:11:20.140Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 3,
+                "resultDate": "10-01-2025",
+                "createdAt": "2025-01-10T08:04:18.258Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 65,
+                "resultDate": "11-01-2025",
+                "createdAt": "2025-01-11T08:05:32.126Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 34,
+                "resultDate": "12-01-2025",
+                "createdAt": "2025-01-12T08:06:57.679Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 63,
+                "resultDate": "13-01-2025",
+                "createdAt": "2025-01-13T08:10:58.292Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 34,
+                "resultDate": "14-01-2025",
+                "createdAt": "2025-01-14T08:08:00.980Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 42,
+                "resultDate": "15-01-2025",
+                "createdAt": "2025-01-15T08:06:17.150Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 10,
+                "resultDate": "16-01-2025",
+                "createdAt": "2025-01-16T08:07:11.303Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 72,
+                "resultDate": "17-01-2025",
+                "createdAt": "2025-01-17T08:07:53.712Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 1,
+                "resultDate": "18-01-2025",
+                "createdAt": "2025-01-18T08:10:39.312Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 21,
+                "resultDate": "19-01-2025",
+                "createdAt": "2025-01-19T08:09:33.001Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 52,
+                "resultDate": "20-01-2025",
+                "createdAt": "2025-01-20T08:11:35.279Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 87,
+                "resultDate": "21-01-2025",
+                "createdAt": "2025-01-21T08:08:07.885Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 89,
+                "resultDate": "22-01-2025",
+                "createdAt": "2025-01-22T08:07:57.730Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 70,
+                "resultDate": "23-01-2025",
+                "createdAt": "2025-01-23T08:08:58.111Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 55,
+                "resultDate": "24-01-2025",
+                "createdAt": "2025-01-24T08:08:06.501Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 13,
+                "resultDate": "25-01-2025",
+                "createdAt": "2025-01-25T08:11:56.258Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 85,
+                "resultDate": "26-01-2025",
+                "createdAt": "2025-01-26T08:08:59.927Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 45,
+                "resultDate": "27-01-2025",
+                "createdAt": "2025-01-27T08:07:14.887Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 48,
+                "resultDate": "28-01-2025",
+                "createdAt": "2025-01-28T08:06:53.588Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 6,
+                "resultDate": "29-01-2025",
+                "createdAt": "2025-01-29T08:07:15.077Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 40,
+                "resultDate": "30-01-2025",
+                "createdAt": "2025-01-30T08:05:42.608Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 55,
+                "resultDate": "01-02-2025",
+                "createdAt": "2025-02-01T08:07:32.922Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 91,
+                "resultDate": "02-02-2025",
+                "createdAt": "2025-02-02T08:07:53.686Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 71,
+                "resultDate": "03-02-2025",
+                "createdAt": "2025-02-03T08:04:37.655Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 45,
+                "resultDate": "04-02-2025",
+                "createdAt": "2025-02-04T08:08:36.699Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 39,
+                "resultDate": "05-02-2025",
+                "createdAt": "2025-02-05T08:07:48.004Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 2,
+                "resultDate": "06-02-2025",
+                "createdAt": "2025-02-06T08:10:00.167Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 53,
+                "resultDate": "07-02-2025",
+                "createdAt": "2025-02-07T08:12:07.321Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 21,
+                "resultDate": "08-02-2025",
+                "createdAt": "2025-02-08T08:12:36.098Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 16,
+                "resultDate": "09-02-2025",
+                "createdAt": "2025-02-09T08:11:35.567Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 94,
+                "resultDate": "10-02-2025",
+                "createdAt": "2025-02-10T08:14:31.800Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 7,
+                "resultDate": "11-02-2025",
+                "createdAt": "2025-02-11T08:11:43.863Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 33,
+                "resultDate": "12-02-2025",
+                "createdAt": "2025-02-12T08:11:43.449Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 81,
+                "resultDate": "13-02-2025",
+                "createdAt": "2025-02-13T08:15:47.565Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 14,
+                "resultDate": "14-02-2025",
+                "createdAt": "2025-02-14T08:11:07.690Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 36,
+                "resultDate": "15-02-2025",
+                "createdAt": "2025-02-15T08:12:00.836Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 86,
+                "resultDate": "16-02-2025",
+                "createdAt": "2025-02-16T08:14:30.157Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 19,
+                "resultDate": "17-02-2025",
+                "createdAt": "2025-02-17T08:17:20.426Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 63,
+                "resultDate": "18-02-2025",
+                "createdAt": "2025-02-18T08:17:39.929Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 71,
+                "resultDate": "19-02-2025",
+                "createdAt": "2025-02-19T08:14:33.852Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 78,
+                "resultDate": "20-02-2025",
+                "createdAt": "2025-02-20T08:15:28.768Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 52,
+                "resultDate": "21-02-2025",
+                "createdAt": "2025-02-21T08:15:33.201Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 92,
+                "resultDate": "22-02-2025",
+                "createdAt": "2025-02-22T08:10:42.130Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 89,
+                "resultDate": "23-02-2025",
+                "createdAt": "2025-02-23T08:09:54.020Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 21,
+                "resultDate": "24-02-2025",
+                "createdAt": "2025-02-24T08:14:50.895Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 20,
+                "resultDate": "25-02-2025",
+                "createdAt": "2025-02-25T08:12:16.179Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 38,
+                "resultDate": "26-02-2025",
+                "createdAt": "2025-02-26T08:15:01.809Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 16,
+                "resultDate": "27-02-2025",
+                "createdAt": "2025-02-27T08:10:43.943Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 34,
+                "resultDate": "01-03-2025",
+                "createdAt": "2025-03-01T08:09:57.015Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 50,
+                "resultDate": "02-03-2025",
+                "createdAt": "2025-03-02T08:08:53.149Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 33,
+                "resultDate": "03-03-2025",
+                "createdAt": "2025-03-03T08:15:32.167Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 52,
+                "resultDate": "04-03-2025",
+                "createdAt": "2025-03-04T08:18:23.349Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 9,
+                "resultDate": "05-03-2025",
+                "createdAt": "2025-03-05T08:11:00.433Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 12,
+                "resultDate": "06-03-2025",
+                "createdAt": "2025-03-06T08:15:33.456Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 29,
+                "resultDate": "07-03-2025",
+                "createdAt": "2025-03-07T08:11:42.050Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 76,
+                "resultDate": "08-03-2025",
+                "createdAt": "2025-03-08T08:13:00.163Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 94,
+                "resultDate": "09-03-2025",
+                "createdAt": "2025-03-09T08:15:59.119Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 28,
+                "resultDate": "10-03-2025",
+                "createdAt": "2025-03-10T08:14:06.524Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 6,
+                "resultDate": "11-03-2025",
+                "createdAt": "2025-03-11T08:17:20.782Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 70,
+                "resultDate": "12-03-2025",
+                "createdAt": "2025-03-12T08:15:00.310Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 43,
+                "resultDate": "13-03-2025",
+                "createdAt": "2025-03-13T08:10:37.718Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 81,
+                "resultDate": "14-03-2025",
+                "createdAt": "2025-03-14T08:15:11.404Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 77,
+                "resultDate": "15-03-2025",
+                "createdAt": "2025-03-15T08:15:48.453Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 19,
+                "resultDate": "16-03-2025",
+                "createdAt": "2025-03-16T08:13:40.655Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 14,
+                "resultDate": "17-03-2025",
+                "createdAt": "2025-03-17T08:14:56.400Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 38,
+                "resultDate": "18-03-2025",
+                "createdAt": "2025-03-18T08:09:48.096Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 42,
+                "resultDate": "19-03-2025",
+                "createdAt": "2025-03-19T08:13:21.087Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 99,
+                "resultDate": "20-03-2025",
+                "createdAt": "2025-03-20T08:11:09.804Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 36,
+                "resultDate": "21-03-2025",
+                "createdAt": "2025-03-21T08:12:48.278Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 91,
+                "resultDate": "22-03-2025",
+                "createdAt": "2025-03-22T08:14:57.172Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 49,
+                "resultDate": "23-03-2025",
+                "createdAt": "2025-03-23T08:16:05.982Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 30,
+                "resultDate": "24-03-2025",
+                "createdAt": "2025-03-24T08:10:59.240Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 44,
+                "resultDate": "25-03-2025",
+                "createdAt": "2025-03-25T08:25:23.306Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 16,
+                "resultDate": "26-03-2025",
+                "createdAt": "2025-03-26T08:11:47.116Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 72,
+                "resultDate": "27-03-2025",
+                "createdAt": "2025-03-27T08:12:20.729Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 34,
+                "resultDate": "28-03-2025",
+                "createdAt": "2025-03-28T08:15:03.767Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 7,
+                "resultDate": "29-03-2025",
+                "createdAt": "2025-03-29T08:14:17.299Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 28,
+                "resultDate": "30-03-2025",
+                "createdAt": "2025-03-30T08:12:27.480Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 98,
+                "resultDate": "01-04-2025",
+                "createdAt": "2025-04-01T08:12:30.684Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 97,
+                "resultDate": "02-04-2025",
+                "createdAt": "2025-04-02T08:18:42.876Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 43,
+                "resultDate": "03-04-2025",
+                "createdAt": "2025-04-03T08:13:50.439Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 41,
+                "resultDate": "04-04-2025",
+                "createdAt": "2025-04-04T08:12:57.613Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 6,
+                "resultDate": "05-04-2025",
+                "createdAt": "2025-04-05T08:12:12.553Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 18,
+                "resultDate": "06-04-2025",
+                "createdAt": "2025-04-06T08:12:39.767Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 38,
+                "resultDate": "07-04-2025",
+                "createdAt": "2025-04-07T08:15:37.858Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 29,
+                "resultDate": "08-04-2025",
+                "createdAt": "2025-04-08T08:16:24.792Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 45,
+                "resultDate": "09-04-2025",
+                "createdAt": "2025-04-09T08:14:42.172Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 12,
+                "resultDate": "10-04-2025",
+                "createdAt": "2025-04-10T08:12:55.609Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 55,
+                "resultDate": "11-04-2025",
+                "createdAt": "2025-04-11T08:15:47.496Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 16,
+                "resultDate": "12-04-2025",
+                "createdAt": "2025-04-12T08:14:05.336Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 82,
+                "resultDate": "13-04-2025",
+                "createdAt": "2025-04-13T08:20:06.052Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 3,
+                "resultDate": "14-04-2025",
+                "createdAt": "2025-04-14T08:10:43.972Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 61,
+                "resultDate": "15-04-2025",
+                "createdAt": "2025-04-15T08:13:16.891Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 18,
+                "resultDate": "16-04-2025",
+                "createdAt": "2025-04-16T08:16:48.736Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 33,
+                "resultDate": "17-04-2025",
+                "createdAt": "2025-04-17T08:10:38.174Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 21,
+                "resultDate": "18-04-2025",
+                "createdAt": "2025-04-18T08:10:33.914Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 4,
+                "resultDate": "19-04-2025",
+                "createdAt": "2025-04-19T08:10:54.564Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 17,
+                "resultDate": "20-04-2025",
+                "createdAt": "2025-04-20T08:12:50.974Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 16,
+                "resultDate": "21-04-2025",
+                "createdAt": "2025-04-21T08:13:01.258Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 46,
+                "resultDate": "22-04-2025",
+                "createdAt": "2025-04-22T08:09:18.027Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 20,
+                "resultDate": "23-04-2025",
+                "createdAt": "2025-04-23T08:11:48.012Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 29,
+                "resultDate": "24-04-2025",
+                "createdAt": "2025-04-24T08:12:44.793Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 3,
+                "resultDate": "25-04-2025",
+                "createdAt": "2025-04-25T08:13:59.377Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 35,
+                "resultDate": "26-04-2025",
+                "createdAt": "2025-04-26T08:13:21.758Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 57,
+                "resultDate": "27-04-2025",
+                "createdAt": "2025-04-27T08:12:01.933Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 61,
+                "resultDate": "28-04-2025",
+                "createdAt": "2025-04-28T08:13:05.612Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 20,
+                "resultDate": "29-04-2025",
+                "createdAt": "2025-04-29T08:09:51.816Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 21,
+                "resultDate": "01-05-2025",
+                "createdAt": "2025-05-01T08:08:35.177Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 62,
+                "resultDate": "02-05-2025",
+                "createdAt": "2025-05-02T08:10:29.466Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 55,
+                "resultDate": "03-05-2025",
+                "createdAt": "2025-05-03T08:09:44.254Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 66,
+                "resultDate": "04-05-2025",
+                "createdAt": "2025-05-04T08:14:08.740Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 23,
+                "resultDate": "05-05-2025",
+                "createdAt": "2025-05-05T08:12:53.604Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 29,
+                "resultDate": "06-05-2025",
+                "createdAt": "2025-05-06T08:11:54.181Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 18,
+                "resultDate": "07-05-2025",
+                "createdAt": "2025-05-07T08:11:50.312Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 0,
+                "resultDate": "08-05-2025",
+                "createdAt": "2025-05-08T08:09:42.931Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 83,
+                "resultDate": "09-05-2025",
+                "createdAt": "2025-05-09T08:11:20.567Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 59,
+                "resultDate": "10-05-2025",
+                "createdAt": "2025-05-10T08:11:06.205Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 97,
+                "resultDate": "11-05-2025",
+                "createdAt": "2025-05-11T08:10:05.634Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 15,
+                "resultDate": "12-05-2025",
+                "createdAt": "2025-05-12T08:13:48.719Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 7,
+                "resultDate": "13-05-2025",
+                "createdAt": "2025-05-13T08:12:31.945Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 91,
+                "resultDate": "14-05-2025",
+                "createdAt": "2025-05-14T08:11:37.192Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 31,
+                "resultDate": "15-05-2025",
+                "createdAt": "2025-05-15T08:11:57.104Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 2,
+                "resultDate": "16-05-2025",
+                "createdAt": "2025-05-16T08:12:27.230Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 93,
+                "resultDate": "17-05-2025",
+                "createdAt": "2025-05-17T08:13:53.870Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 22,
+                "resultDate": "18-05-2025",
+                "createdAt": "2025-05-18T08:12:50.710Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 58,
+                "resultDate": "19-05-2025",
+                "createdAt": "2025-05-19T08:16:30.447Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 30,
+                "resultDate": "20-05-2025",
+                "createdAt": "2025-05-20T08:10:28.259Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 6,
+                "resultDate": "21-05-2025",
+                "createdAt": "2025-05-21T08:12:53.299Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 46,
+                "resultDate": "22-05-2025",
+                "createdAt": "2025-05-22T08:13:26.890Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 85,
+                "resultDate": "23-05-2025",
+                "createdAt": "2025-05-23T08:12:45.520Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 18,
+                "resultDate": "24-05-2025",
+                "createdAt": "2025-05-24T08:13:05.530Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 38,
+                "resultDate": "25-05-2025",
+                "createdAt": "2025-05-25T08:11:15.310Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 57,
+                "resultDate": "26-05-2025",
+                "createdAt": "2025-05-26T08:10:56.870Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 14,
+                "resultDate": "27-05-2025",
+                "createdAt": "2025-05-27T08:14:29.118Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 2,
+                "resultDate": "28-05-2025",
+                "createdAt": "2025-05-28T08:11:26.704Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 98,
+                "resultDate": "29-05-2025",
+                "createdAt": "2025-05-29T08:10:58.608Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 90,
+                "resultDate": "30-05-2025",
+                "createdAt": "2025-05-30T08:11:46.342Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 32,
+                "resultDate": "01-06-2025",
+                "createdAt": "2025-06-01T08:10:40.109Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 83,
+                "resultDate": "02-06-2025",
+                "createdAt": "2025-06-02T08:12:52.694Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 52,
+                "resultDate": "03-06-2025",
+                "createdAt": "2025-06-03T08:10:53.019Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 73,
+                "resultDate": "04-06-2025",
+                "createdAt": "2025-06-04T08:11:21.201Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 61,
+                "resultDate": "05-06-2025",
+                "createdAt": "2025-06-05T08:08:16.621Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 85,
+                "resultDate": "06-06-2025",
+                "createdAt": "2025-06-06T08:08:52.136Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 82,
+                "resultDate": "07-06-2025",
+                "createdAt": "2025-06-07T08:14:27.504Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 98,
+                "resultDate": "08-06-2025",
+                "createdAt": "2025-06-08T08:09:11.855Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 31,
+                "resultDate": "09-06-2025",
+                "createdAt": "2025-06-09T08:10:44.553Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 92,
+                "resultDate": "10-06-2025",
+                "createdAt": "2025-06-10T08:10:55.770Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 57,
+                "resultDate": "11-06-2025",
+                "createdAt": "2025-06-11T08:10:08.791Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 80,
+                "resultDate": "12-06-2025",
+                "createdAt": "2025-06-12T08:09:16.958Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 24,
+                "resultDate": "13-06-2025",
+                "createdAt": "2025-06-13T08:09:13.008Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 8,
+                "resultDate": "14-06-2025",
+                "createdAt": "2025-06-14T08:08:28.438Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 68,
+                "resultDate": "15-06-2025",
+                "createdAt": "2025-06-15T08:46:06.985Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 82,
+                "resultDate": "16-06-2025",
+                "createdAt": "2025-06-16T08:10:31.221Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 70,
+                "resultDate": "17-06-2025",
+                "createdAt": "2025-06-17T08:12:39.873Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 72,
+                "resultDate": "18-06-2025",
+                "createdAt": "2025-06-18T08:10:39.804Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 88,
+                "resultDate": "19-06-2025",
+                "createdAt": "2025-06-19T08:11:42.302Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 41,
+                "resultDate": "20-06-2025",
+                "createdAt": "2025-06-20T08:08:08.766Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 4,
+                "resultDate": "21-06-2025",
+                "createdAt": "2025-06-21T08:10:56.980Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 41,
+                "resultDate": "22-06-2025",
+                "createdAt": "2025-06-22T08:10:40.435Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 13,
+                "resultDate": "23-06-2025",
+                "createdAt": "2025-06-23T08:14:18.971Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 77,
+                "resultDate": "24-06-2025",
+                "createdAt": "2025-06-24T08:10:20.720Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 62,
+                "resultDate": "25-06-2025",
+                "createdAt": "2025-06-25T08:12:40.186Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 74,
+                "resultDate": "26-06-2025",
+                "createdAt": "2025-06-26T08:09:12.729Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 86,
+                "resultDate": "27-06-2025",
+                "createdAt": "2025-06-27T08:09:20.635Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 75,
+                "resultDate": "28-06-2025",
+                "createdAt": "2025-06-28T08:09:53.298Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 96,
+                "resultDate": "29-06-2025",
+                "createdAt": "2025-06-29T08:11:56.584Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 59,
+                "resultDate": "01-07-2025",
+                "createdAt": "2025-07-01T08:12:58.120Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 19,
+                "resultDate": "02-07-2025",
+                "createdAt": "2025-07-02T08:07:41.374Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 8,
+                "resultDate": "03-07-2025",
+                "createdAt": "2025-07-03T08:12:41.967Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 41,
+                "resultDate": "04-07-2025",
+                "createdAt": "2025-07-04T08:09:39.287Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 98,
+                "resultDate": "05-07-2025",
+                "createdAt": "2025-07-05T08:10:39.178Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 17,
+                "resultDate": "06-07-2025",
+                "createdAt": "2025-07-06T08:13:30.102Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 84,
+                "resultDate": "07-07-2025",
+                "createdAt": "2025-07-07T08:12:45.926Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 17,
+                "resultDate": "08-07-2025",
+                "createdAt": "2025-07-08T08:08:11.779Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 76,
+                "resultDate": "09-07-2025",
+                "createdAt": "2025-07-09T08:13:10.473Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 19,
+                "resultDate": "10-07-2025",
+                "createdAt": "2025-07-10T08:13:40.832Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 35,
+                "resultDate": "11-07-2025",
+                "createdAt": "2025-07-11T08:13:37.919Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 2,
+                "resultDate": "12-07-2025",
+                "createdAt": "2025-07-12T08:10:17.392Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 42,
+                "resultDate": "13-07-2025",
+                "createdAt": "2025-07-13T08:10:36.006Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 28,
+                "resultDate": "14-07-2025",
+                "createdAt": "2025-07-14T08:13:55.630Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 36,
+                "resultDate": "15-07-2025",
+                "createdAt": "2025-07-15T08:13:57.958Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 48,
+                "resultDate": "16-07-2025",
+                "createdAt": "2025-07-16T08:17:44.369Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 43,
+                "resultDate": "17-07-2025",
+                "createdAt": "2025-07-17T08:13:21.694Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 95,
+                "resultDate": "18-07-2025",
+                "createdAt": "2025-07-18T08:15:51.419Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 37,
+                "resultDate": "19-07-2025",
+                "createdAt": "2025-07-19T08:12:06.247Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 1,
+                "resultDate": "20-07-2025",
+                "createdAt": "2025-07-20T08:14:46.027Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 76,
+                "resultDate": "21-07-2025",
+                "createdAt": "2025-07-21T08:14:37.977Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 85,
+                "resultDate": "22-07-2025",
+                "createdAt": "2025-07-22T08:11:29.586Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 17,
+                "resultDate": "23-07-2025",
+                "createdAt": "2025-07-23T08:15:31.414Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 92,
+                "resultDate": "24-07-2025",
+                "createdAt": "2025-07-24T08:11:30.646Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 66,
+                "resultDate": "25-07-2025",
+                "createdAt": "2025-07-25T08:13:07.505Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 20,
+                "resultDate": "26-07-2025",
+                "createdAt": "2025-07-26T08:14:34.278Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 78,
+                "resultDate": "27-07-2025",
+                "createdAt": "2025-07-27T08:08:06.142Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 78,
+                "resultDate": "28-07-2025",
+                "createdAt": "2025-07-28T08:16:27.315Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 84,
+                "resultDate": "29-07-2025",
+                "createdAt": "2025-07-29T08:13:57.301Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 69,
+                "resultDate": "30-07-2025",
+                "createdAt": "2025-07-30T08:08:45.611Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 93,
+                "resultDate": "01-08-2025",
+                "createdAt": "2025-08-01T08:10:15.736Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 74,
+                "resultDate": "02-08-2025",
+                "createdAt": "2025-08-02T08:09:13.378Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 71,
+                "resultDate": "03-08-2025",
+                "createdAt": "2025-08-03T08:11:01.311Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 96,
+                "resultDate": "04-08-2025",
+                "createdAt": "2025-08-04T08:16:43.842Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 53,
+                "resultDate": "05-08-2025",
+                "createdAt": "2025-08-05T08:07:40.332Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 2,
+                "resultDate": "06-08-2025",
+                "createdAt": "2025-08-06T08:12:34.608Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 85,
+                "resultDate": "07-08-2025",
+                "createdAt": "2025-08-07T08:11:22.132Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 94,
+                "resultDate": "08-08-2025",
+                "createdAt": "2025-08-08T08:09:51.912Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 84,
+                "resultDate": "09-08-2025",
+                "createdAt": "2025-08-09T08:12:10.841Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 1,
+                "resultDate": "10-08-2025",
+                "createdAt": "2025-08-10T08:25:23.741Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 69,
+                "resultDate": "11-08-2025",
+                "createdAt": "2025-08-11T08:09:23.607Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 83,
+                "resultDate": "12-08-2025",
+                "createdAt": "2025-08-12T08:27:50.494Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 13,
+                "resultDate": "13-08-2025",
+                "createdAt": "2025-08-13T08:10:03.397Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 93,
+                "resultDate": "14-08-2025",
+                "createdAt": "2025-08-14T08:09:58.086Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 98,
+                "resultDate": "15-08-2025",
+                "createdAt": "2025-08-15T08:13:59.739Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 40,
+                "resultDate": "16-08-2025",
+                "createdAt": "2025-08-16T08:14:03.845Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 73,
+                "resultDate": "17-08-2025",
+                "createdAt": "2025-08-17T08:15:07.799Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 6,
+                "resultDate": "18-08-2025",
+                "createdAt": "2025-08-18T08:09:18.715Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 86,
+                "resultDate": "19-08-2025",
+                "createdAt": "2025-08-19T08:12:06.528Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 11,
+                "resultDate": "20-08-2025",
+                "createdAt": "2025-08-20T08:12:50.896Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 78,
+                "resultDate": "21-08-2025",
+                "createdAt": "2025-08-21T08:12:57.209Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 72,
+                "resultDate": "22-08-2025",
+                "createdAt": "2025-08-22T08:13:35.818Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 81,
+                "resultDate": "23-08-2025",
+                "createdAt": "2025-08-23T08:12:00.232Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 32,
+                "resultDate": "24-08-2025",
+                "createdAt": "2025-08-24T08:11:07.780Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 31,
+                "resultDate": "25-08-2025",
+                "createdAt": "2025-08-25T08:14:11.816Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 85,
+                "resultDate": "26-08-2025",
+                "createdAt": "2025-08-26T08:11:36.904Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 48,
+                "resultDate": "27-08-2025",
+                "createdAt": "2025-08-27T08:10:16.432Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 16,
+                "resultDate": "28-08-2025",
+                "createdAt": "2025-08-28T08:11:14.599Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 71,
+                "resultDate": "29-08-2025",
+                "createdAt": "2025-08-29T08:13:53.278Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 1,
+                "resultDate": "30-08-2025",
+                "createdAt": "2025-08-30T08:11:22.167Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 18,
+                "resultDate": "01-09-2025",
+                "createdAt": "2025-09-01T08:09:42.512Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 39,
+                "resultDate": "02-09-2025",
+                "createdAt": "2025-09-02T08:12:38.457Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 68,
+                "resultDate": "03-09-2025",
+                "createdAt": "2025-09-03T08:13:49.444Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 92,
+                "resultDate": "04-09-2025",
+                "createdAt": "2025-09-04T08:11:05.930Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 63,
+                "resultDate": "05-09-2025",
+                "createdAt": "2025-09-05T08:11:33.140Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 3,
+                "resultDate": "06-09-2025",
+                "createdAt": "2025-09-06T08:11:52.469Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 25,
+                "resultDate": "07-09-2025",
+                "createdAt": "2025-09-07T08:09:57.407Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 86,
+                "resultDate": "08-09-2025",
+                "createdAt": "2025-09-08T08:12:42.173Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 38,
+                "resultDate": "09-09-2025",
+                "createdAt": "2025-09-09T08:10:59.441Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 4,
+                "resultDate": "10-09-2025",
+                "createdAt": "2025-09-10T08:13:52.108Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 16,
+                "resultDate": "11-09-2025",
+                "createdAt": "2025-09-11T08:11:00.807Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 52,
+                "resultDate": "12-09-2025",
+                "createdAt": "2025-09-12T08:07:45.131Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 21,
+                "resultDate": "13-09-2025",
+                "createdAt": "2025-09-13T08:10:20.952Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 94,
+                "resultDate": "14-09-2025",
+                "createdAt": "2025-09-14T08:09:45.628Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 80,
+                "resultDate": "15-09-2025",
+                "createdAt": "2025-09-15T08:11:35.464Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 24,
+                "resultDate": "16-09-2025",
+                "createdAt": "2025-09-16T08:13:21.870Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 91,
+                "resultDate": "17-09-2025",
+                "createdAt": "2025-09-17T08:22:43.404Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 54,
+                "resultDate": "18-09-2025",
+                "createdAt": "2025-09-18T08:14:53.095Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 46,
+                "resultDate": "19-09-2025",
+                "createdAt": "2025-09-19T08:13:35.272Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 84,
+                "resultDate": "20-09-2025",
+                "createdAt": "2025-09-20T08:13:58.340Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 92,
+                "resultDate": "21-09-2025",
+                "createdAt": "2025-09-21T08:10:17.601Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 35,
+                "resultDate": "22-09-2025",
+                "createdAt": "2025-09-22T08:11:08.103Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 82,
+                "resultDate": "23-09-2025",
+                "createdAt": "2025-09-23T08:10:03.311Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 40,
+                "resultDate": "24-09-2025",
+                "createdAt": "2025-09-24T08:09:35.934Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 52,
+                "resultDate": "25-09-2025",
+                "createdAt": "2025-09-25T08:14:20.565Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 18,
+                "resultDate": "26-09-2025",
+                "createdAt": "2025-09-26T08:17:48.722Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 59,
+                "resultDate": "27-09-2025",
+                "createdAt": "2025-09-27T08:12:27.422Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 50,
+                "resultDate": "28-09-2025",
+                "createdAt": "2025-09-28T08:06:30.975Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 6,
+                "resultDate": "29-09-2025",
+                "createdAt": "2025-09-29T08:09:47.962Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 26,
+                "resultDate": "01-10-2025",
+                "createdAt": "2025-10-01T08:13:50.464Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 11,
+                "resultDate": "02-10-2025",
+                "createdAt": "2025-10-02T08:15:41.728Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 89,
+                "resultDate": "03-10-2025",
+                "createdAt": "2025-10-03T08:09:44.574Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 73,
+                "resultDate": "04-10-2025",
+                "createdAt": "2025-10-04T08:08:46.927Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 97,
+                "resultDate": "05-10-2025",
+                "createdAt": "2025-10-05T08:11:19.955Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 1,
+                "resultDate": "06-10-2025",
+                "createdAt": "2025-10-06T08:13:22.108Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 75,
+                "resultDate": "07-10-2025",
+                "createdAt": "2025-10-07T08:11:04.031Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 67,
+                "resultDate": "08-10-2025",
+                "createdAt": "2025-10-08T08:09:39.668Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 60,
+                "resultDate": "09-10-2025",
+                "createdAt": "2025-10-09T08:10:26.139Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 88,
+                "resultDate": "10-10-2025",
+                "createdAt": "2025-10-10T08:09:37.074Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 92,
+                "resultDate": "11-10-2025",
+                "createdAt": "2025-10-11T08:12:49.391Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 11,
+                "resultDate": "12-10-2025",
+                "createdAt": "2025-10-12T08:15:37.714Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 31,
+                "resultDate": "13-10-2025",
+                "createdAt": "2025-10-13T08:14:52.028Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 38,
+                "resultDate": "14-10-2025",
+                "createdAt": "2025-10-14T08:10:48.094Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 16,
+                "resultDate": "15-10-2025",
+                "createdAt": "2025-10-15T08:12:01.117Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 76,
+                "resultDate": "16-10-2025",
+                "createdAt": "2025-10-16T08:12:07.460Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 35,
+                "resultDate": "17-10-2025",
+                "createdAt": "2025-10-17T08:14:24.092Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 2,
+                "resultDate": "18-10-2025",
+                "createdAt": "2025-10-18T08:12:32.537Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 70,
+                "resultDate": "19-10-2025",
+                "createdAt": "2025-10-19T08:14:08.734Z"
+            },
+            {
+                "gameName": "sadar bazar",
+                "result": 49,
+                "resultDate": "20-10-2025",
+                "createdAt": "2025-10-20T13:44:57.675Z"
+            }
+        ],
+        "page": {
+            "_id": "657d612add5746f86aad4800",
+            "page": "sadar-bazar",
+            "metaTitle": "LATEST SADAR BAZAR SATTA KING AUGUST 2024",
+            "metaDescription": "FREE & REAL-TIME SADAR BAZAR SATTA KING RESULT FOR AUGUST 2024 ",
+            "metaKeywords": "sadar bazar result , sadar bazar satta king 2024, sadar bazar play bazar , sadar bazar satta bazar , sadar bazar satta com , today sadar bazar satta result 2024 , sadar bazar satta express result , free sadar bazar satta leak , sadar bazar satta king 2024, online satta king website, black satta leak sadar bazar satta",
+            "content": "<h2 class=\"ql-align-center\"><strong>WHAT IS SADAR BAZAR SATTA</strong></h2><p class=\"ql-align-center\">SADAR BAZAR SATTA IS A FAMOUS GAME IN THE WORLD OF SATTA KING . THE TERM \"SADAR BAZAR\" MEANS A NAME OF MARKET WHICH IS LOCATED IN DELHI (INDIA) . IT HAS TO BE SAID THAT THIS GAME STARTED FROM THE MARKET WHICH IS LOCATED IN CITY DELHI . SATTA ENTHUAST PEOPLE BET ON THE NUMBER FROM 0 TO 99 AND WAIT FOR NEXT DAY OF ANNOUCEMENT OF RESULT WHICH IS ANNOUNCED BY OWNER OF GAME WHICH IS UNKNOWN. IF PLAYER GUESS THE SAME NUMBER WHICH IS ANNOUNCED AND HE WILL GET UPTO 100 TIMES OF BET HE HAD PLACED. WHILE IT SEEMS ATTRACTIVE AS PER REWARD BUT KEEP IN MIND THAT IT IS ALSO WAY OF LOOSING MONEY AND CAN MAKE YOU ADDICTION OF GAMBLING. SO PLEASE PLAY WISELY.</p><h2 class=\"ql-align-center\"><strong>HOW TO CHECK SADAR BAZAR SATTA</strong></h2><p class=\"ql-align-center\">SADAR BAZAR GAMES IS AVAILABLE ON MANY PLATFORMS ON WEB BUT IMPORTANT PART IS WHO IS UPDATING RESULT AS SOON AS POSSIBLE . HERE A7 SATTA KING UPDATES SADAR BAZAR SATTA KING ON REAL TIME .</p><p class=\"ql-align-center\"><br></p>",
+            "indexPage": true,
+            "slug": "sadar-bazar",
+            "createdAt": "2023-12-16T08:34:50.789Z",
+            "updatedAt": "2024-12-17T04:25:53.215Z",
+            "__v": 0,
+            "faqHeading": "",
+            "faqs": [],
+            "redirectUrl": ""
+        }
+    },
+    "__N_SSG": true
+}

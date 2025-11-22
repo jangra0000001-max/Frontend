@@ -1,10 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getDatabase, COLLECTIONS } from '@/lib/mongodb'
 
+const INDIA_TIMEZONE = 'Asia/Kolkata'
+
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: INDIA_TIMEZONE,
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+})
+
+function formatDate(date = new Date()) {
+  return dateFormatter.format(date)
+}
+
 // GET /api/result-sections - Get result sections (Part 1 and Part 2)
 export async function GET() {
   try {
     const db = await getDatabase()
+    const today = formatDate()
     
     // Get result sections settings
     let sections = await db.collection(COLLECTIONS.RESULT_SECTIONS)
@@ -43,8 +57,13 @@ export async function GET() {
       
       if (ids.length > 0) {
         part1Results = await db.collection(COLLECTIONS.RESULTS)
-          .find({ _id: { $in: ids } })
+          .find({ _id: { $in: ids }, status: 'Published' })
           .toArray()
+
+        const todaysResults = part1Results.filter(result => result.date === today)
+        if (todaysResults.length > 0) {
+          part1Results = todaysResults
+        }
         
         // Sort by the order in part1 array
         const orderMap = new Map(sections.part1.map((id: string, index: number) => [id, index]))
@@ -66,8 +85,13 @@ export async function GET() {
       
       if (ids.length > 0) {
         part2Results = await db.collection(COLLECTIONS.RESULTS)
-          .find({ _id: { $in: ids } })
+          .find({ _id: { $in: ids }, status: 'Published' })
           .toArray()
+
+        const todaysResults = part2Results.filter(result => result.date === today)
+        if (todaysResults.length > 0) {
+          part2Results = todaysResults
+        }
         
         // Sort by the order in part2 array
         const orderMap = new Map(sections.part2.map((id: string, index: number) => [id, index]))
