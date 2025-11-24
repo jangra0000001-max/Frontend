@@ -54,12 +54,21 @@ export default function AdminResults() {
 
   const [results, setResults] = useState<any[]>([])
   const [filteredResults, setFilteredResults] = useState<any[]>([])
-  const [filterDateInput, setFilterDateInput] = useState("")
   const [loading, setLoading] = useState(true)
   const [gameOptions, setGameOptions] = useState<string[]>([])
   const [newGameName, setNewGameName] = useState("")
   const [showAddGame, setShowAddGame] = useState(false)
   const [addingGame, setAddingGame] = useState(false)
+  const [gameTimes, setGameTimes] = useState<Map<string, string>>(new Map())
+  const [editingTimes, setEditingTimes] = useState<Map<string, string>>(new Map())
+  const [savingTimes, setSavingTimes] = useState(false)
+
+  // Helper function to get yesterday's date in display format
+  const getYesterdayDisplayDate = () => {
+    const yesterday = new Date()
+    yesterday.setDate(yesterday.getDate() - 1)
+    return getISTDisplayDate(yesterday)
+  }
 
   // Fetch results and games from API on mount
   useEffect(() => {
@@ -67,19 +76,75 @@ export default function AdminResults() {
     fetchGames()
   }, [])
 
-useEffect(() => {
-  if (!filterDateInput) {
-    setFilteredResults(results)
-    return
-  }
+  // Fetch game times after games are loaded
+  useEffect(() => {
+    if (gameOptions.length > 0) {
+      fetchGameTimes()
+    }
+  }, [gameOptions.length])
 
-  const formattedDate = parseInputDateToISTDisplay(filterDateInput)
-  if (formattedDate) {
-    setFilteredResults(results.filter((result) => result.date === formattedDate))
-  } else {
-    setFilteredResults(results)
-  }
-}, [filterDateInput, results])
+  // Process results to show only yesterday and today, grouped by game
+  useEffect(() => {
+    if (results.length === 0) {
+      setFilteredResults([])
+      return
+    }
+
+    const todayDisplay = getISTDisplayDate()
+    const yesterdayDisplay = getYesterdayDisplayDate()
+
+    // Filter to only yesterday and today's results
+    const recentResults = results.filter((result) => 
+      result.date === todayDisplay || result.date === yesterdayDisplay
+    )
+
+    // Group by game and aggregate yesterday/today results
+    const gameMap = new Map<string, any>()
+
+    recentResults.forEach((result) => {
+      const game = result.game
+      
+      if (!gameMap.has(game)) {
+        gameMap.set(game, {
+          game,
+          yesterdayResult: null,
+          todayResult: null,
+          yesterdayTime: null,
+          todayTime: null,
+          yesterdayDate: null,
+          todayDate: null,
+          yesterdayId: null,
+          todayId: null,
+          yesterdayStatus: null,
+          todayStatus: null,
+        })
+      }
+
+      const gameData = gameMap.get(game)!
+      const resultId = result._id || result.id
+
+      if (result.date === yesterdayDisplay) {
+        gameData.yesterdayResult = result.todayResult || result.yesterdayResult || "N/A"
+        gameData.yesterdayTime = result.time
+        gameData.yesterdayDate = result.date
+        gameData.yesterdayId = resultId
+        gameData.yesterdayStatus = result.status
+      } else if (result.date === todayDisplay) {
+        gameData.todayResult = result.todayResult || "WAITING..."
+        gameData.todayTime = result.time
+        gameData.todayDate = result.date
+        gameData.todayId = resultId
+        gameData.todayStatus = result.status
+      }
+    })
+
+    // Convert map to array and sort by game name
+    const aggregatedResults = Array.from(gameMap.values()).sort((a, b) => 
+      a.game.localeCompare(b.game)
+    )
+
+    setFilteredResults(aggregatedResults)
+  }, [results])
 
   const fetchGames = async () => {
     try {
@@ -96,6 +161,150 @@ useEffect(() => {
         "FARIDABAD", "ALWAR", "GAZIABAD", "DWARKA", "GALI", "DISAWAR", 
         "GHAZIABAD", "DELHI BAZAAR", "TAJ", "NEW DELHI"
       ])
+    }
+  }
+
+  // Default times for common locations
+  const getDefaultTimes = () => {
+    const defaults: Record<string, string> = {
+      "SADAR BAZAR": "1:40 PM",
+      "GWALIOR": "2:40 PM",
+      "DELHI MATKA": "3:40 PM",
+      "SHRI GANESH": "4:40 PM",
+      "AGRA": "5:30 PM",
+      "FARIDABAD": "6:10 PM",
+      "ALWAR": "7:30 PM",
+      "GAZIABAD": "9:50 PM",
+      "DWARKA": "10:30 PM",
+      "GALI": "11:40 PM",
+      "DISAWAR": "1:40 PM",
+      "GHAZIABAD": "2:40 PM",
+      "DELHI BAZAAR": "3:15 PM",
+      "DELHI BAZZAR": "3:15 PM",
+      "TAJ": "4:40 PM",
+      "NEW DELHI": "5:30 PM",
+      "DEEPU": "6:10 PM",
+      "GWALIOUR": "2:40 PM",
+      "SADAR BAZZAR": "1:40 PM",
+    }
+    return defaults
+  }
+
+  const fetchGameTimes = async () => {
+    try {
+      const response = await fetch('/api/game-times')
+      const result = await response.json()
+      const defaults = getDefaultTimes()
+      const timesMap = new Map<string, string>()
+      
+      if (result.success && result.data.length > 0) {
+        // Use saved times from database
+        result.data.forEach((gt: any) => {
+          timesMap.set(gt.game, gt.time)
+        })
+      }
+      
+      // Fill in defaults for games that don't have saved times
+      gameOptions.forEach(game => {
+        if (!timesMap.has(game) && defaults[game]) {
+          timesMap.set(game, defaults[game])
+        } else if (!timesMap.has(game)) {
+          timesMap.set(game, "N/A")
+        }
+      })
+      
+      setGameTimes(timesMap)
+      setEditingTimes(new Map(timesMap))
+    } catch (error) {
+      console.error('Error fetching game times:', error)
+      // On error, use defaults
+      const defaults = getDefaultTimes()
+      const timesMap = new Map<string, string>()
+      gameOptions.forEach(game => {
+        timesMap.set(game, defaults[game] || "N/A")
+      })
+      setGameTimes(timesMap)
+      setEditingTimes(new Map(timesMap))
+    }
+  }
+
+  const handleTimeChange = (game: string, time: string) => {
+    const newEditingTimes = new Map(editingTimes)
+    newEditingTimes.set(game, time)
+    setEditingTimes(newEditingTimes)
+  }
+
+  const handleSaveAllTimes = async () => {
+    try {
+      setSavingTimes(true)
+      const gameTimesArray = Array.from(editingTimes.entries())
+        .filter(([game, time]) => time !== "N/A")
+        .map(([game, time]) => ({
+          game,
+          time
+        }))
+
+      const response = await fetch('/api/game-times', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ gameTimes: gameTimesArray })
+      })
+
+      const result = await response.json()
+      if (result.success) {
+        setGameTimes(new Map(editingTimes))
+        alert('✅ All game times saved successfully!')
+      } else {
+        alert(`❌ Error: ${result.error}`)
+      }
+    } catch (error) {
+      console.error('Error saving game times:', error)
+      alert('❌ Failed to save game times')
+    } finally {
+      setSavingTimes(false)
+    }
+  }
+
+  const handleInitializeDefaults = async () => {
+    if (confirm('This will set default times for all locations. Continue?')) {
+      const defaults = getDefaultTimes()
+      const newTimes = new Map<string, string>()
+      
+      gameOptions.forEach(game => {
+        newTimes.set(game, defaults[game] || "N/A")
+      })
+      
+      setEditingTimes(newTimes)
+      
+      // Auto-save
+      const gameTimesArray = Array.from(newTimes.entries())
+        .filter(([game, time]) => time !== "N/A")
+        .map(([game, time]) => ({
+          game,
+          time
+        }))
+
+      try {
+        setSavingTimes(true)
+        const response = await fetch('/api/game-times', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gameTimes: gameTimesArray })
+        })
+
+        const result = await response.json()
+        if (result.success) {
+          setGameTimes(newTimes)
+          alert('✅ Default times initialized successfully!')
+        } else {
+          alert(`❌ Error: ${result.error}`)
+        }
+      } catch (error) {
+        console.error('Error initializing defaults:', error)
+        alert('❌ Failed to initialize defaults')
+      } finally {
+        setSavingTimes(false)
+      }
     }
   }
 
@@ -296,8 +505,6 @@ useEffect(() => {
     return `${year}-${month}-${day}`;
   }
 
-  const isFilteringByDate = Boolean(filterDateInput)
-
   return (
     <div>
       <div style={{ marginBottom: "32px" }}>
@@ -307,6 +514,338 @@ useEffect(() => {
         <p style={{ color: "#6b7280", fontSize: "16px" }}>
           Add new results and manage existing ones. All changes will be reflected on the main website immediately.
         </p>
+      </div>
+
+      {/* Game Times Management Section */}
+      <div
+        className="admin-form-container"
+        style={{
+          backgroundColor: "#fff",
+          padding: "28px",
+          borderRadius: "16px",
+          border: "3px solid #007BFF",
+          boxShadow: "0 8px 16px rgba(0,123,255,0.15)",
+          marginBottom: "32px",
+          background: "linear-gradient(to bottom, #ffffff 0%, #f8faff 100%)",
+        }}
+      >
+        <div style={{ 
+          display: "flex", 
+          justifyContent: "space-between", 
+          alignItems: "flex-start", 
+          marginBottom: "24px", 
+          flexWrap: "wrap", 
+          gap: "16px",
+          paddingBottom: "20px",
+          borderBottom: "2px solid #e5e7eb"
+        }}>
+          <div>
+            <h2 style={{ 
+              fontSize: "24px", 
+              fontWeight: "bold", 
+              color: "#000",
+              marginBottom: "8px",
+              display: "flex",
+              alignItems: "center",
+              gap: "10px"
+            }}>
+              <span style={{ fontSize: "28px" }}>⏰</span>
+              Manage Location Times
+            </h2>
+            <p style={{ color: "#6b7280", fontSize: "14px", margin: 0, lineHeight: "1.5" }}>
+              Set default times for each location. These times will be used when creating new results and for daily cron jobs.
+            </p>
+          </div>
+          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+            <button
+              onClick={handleInitializeDefaults}
+              disabled={savingTimes}
+              style={{
+                backgroundColor: savingTimes ? "#9ca3af" : "#10b981",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                padding: "12px 20px",
+                fontSize: "14px",
+                fontWeight: "bold",
+                cursor: savingTimes ? "not-allowed" : "pointer",
+                opacity: savingTimes ? 0.7 : 1,
+                whiteSpace: "nowrap",
+                boxShadow: savingTimes ? "none" : "0 4px 12px rgba(16,185,129,0.3)",
+                transition: "all 0.2s ease",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px"
+              }}
+            >
+              <span>⚡</span>
+              Set Defaults
+            </button>
+            <button
+              onClick={handleSaveAllTimes}
+              disabled={savingTimes}
+              style={{
+                backgroundColor: savingTimes ? "#9ca3af" : "#007BFF",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                padding: "12px 24px",
+                fontSize: "15px",
+                fontWeight: "bold",
+                cursor: savingTimes ? "not-allowed" : "pointer",
+                opacity: savingTimes ? 0.7 : 1,
+                whiteSpace: "nowrap",
+                boxShadow: savingTimes ? "none" : "0 4px 12px rgba(0,123,255,0.3)",
+                transition: "all 0.2s ease",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px"
+              }}
+              onMouseEnter={(e) => {
+                if (!savingTimes) {
+                  e.currentTarget.style.transform = "translateY(-2px)"
+                  e.currentTarget.style.boxShadow = "0 6px 16px rgba(0,123,255,0.4)"
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!savingTimes) {
+                  e.currentTarget.style.transform = "translateY(0)"
+                  e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,123,255,0.3)"
+                }
+              }}
+            >
+              {savingTimes ? (
+                <>
+                  <span className="spinner" style={{ display: "inline-block", width: "16px", height: "16px", border: "2px solid #fff", borderTopColor: "transparent", borderRadius: "50%", animation: "spin 0.6s linear infinite" }}></span>
+                  Saving...
+                </>
+              ) : (
+                <>
+                  <span>💾</span>
+                  Save All Times
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+        
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
+            gap: "16px",
+            maxHeight: "600px",
+            overflowY: "auto",
+            padding: "8px",
+            paddingRight: "12px",
+          }}
+        >
+          {gameOptions.map((game, index) => {
+            const currentTime = editingTimes.get(game) || gameTimes.get(game) || "N/A"
+            const hasTime = currentTime !== "N/A"
+            return (
+              <div
+                key={game}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "10px",
+                  padding: "16px",
+                  backgroundColor: hasTime ? "#f0f9ff" : "#fafafa",
+                  borderRadius: "12px",
+                  border: hasTime ? "2px solid #007BFF" : "2px solid #e5e7eb",
+                  boxShadow: hasTime ? "0 2px 8px rgba(0,123,255,0.1)" : "0 1px 3px rgba(0,0,0,0.05)",
+                  transition: "all 0.2s ease",
+                  position: "relative",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = "translateY(-2px)"
+                  e.currentTarget.style.boxShadow = hasTime ? "0 4px 12px rgba(0,123,255,0.2)" : "0 2px 6px rgba(0,0,0,0.1)"
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = "translateY(0)"
+                  e.currentTarget.style.boxShadow = hasTime ? "0 2px 8px rgba(0,123,255,0.1)" : "0 1px 3px rgba(0,0,0,0.05)"
+                }}
+              >
+                <div style={{ 
+                  display: "flex", 
+                  alignItems: "center", 
+                  justifyContent: "space-between",
+                  marginBottom: "4px"
+                }}>
+                  <div style={{ 
+                    fontSize: "15px", 
+                    fontWeight: "bold", 
+                    color: "#000",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px"
+                  }}>
+                    <span style={{ 
+                      fontSize: "12px", 
+                      color: "#6b7280",
+                      backgroundColor: "#e5e7eb",
+                      padding: "2px 8px",
+                      borderRadius: "12px",
+                      fontWeight: "600"
+                    }}>
+                      #{index + 1}
+                    </span>
+                    {game}
+                  </div>
+                  {hasTime && (
+                    <span style={{
+                      fontSize: "18px",
+                      lineHeight: "1"
+                    }}>⏰</span>
+                  )}
+                </div>
+                
+                <div style={{ 
+                  display: "flex", 
+                  gap: "10px", 
+                  alignItems: "stretch",
+                  flexWrap: "wrap"
+                }}>
+                  <div style={{ flex: "1", minWidth: "140px" }}>
+                    <label style={{
+                      display: "block",
+                      fontSize: "11px",
+                      fontWeight: "600",
+                      color: "#6b7280",
+                      marginBottom: "4px",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.5px"
+                    }}>
+                      Time Picker
+                    </label>
+                    <input
+                      type="time"
+                      value={currentTime === "N/A" ? "" : formatTimeForInput(currentTime)}
+                      onChange={(e) => {
+                        const timeValue = e.target.value
+                        if (timeValue) {
+                          const [hours, minutes] = timeValue.split(':')
+                          const hour = parseInt(hours)
+                          const ampm = hour >= 12 ? 'PM' : 'AM'
+                          const displayHour = hour % 12 || 12
+                          const formattedTime = `${displayHour}:${minutes} ${ampm}`
+                          handleTimeChange(game, formattedTime)
+                        } else {
+                          handleTimeChange(game, "N/A")
+                        }
+                      }}
+                      style={{
+                        width: "100%",
+                        padding: "10px 12px",
+                        border: hasTime ? "2px solid #007BFF" : "2px solid #d1d5db",
+                        borderRadius: "8px",
+                        fontSize: "14px",
+                        fontWeight: "600",
+                        backgroundColor: "#fff",
+                        color: "#000",
+                        transition: "all 0.2s ease",
+                      }}
+                      onFocus={(e) => {
+                        e.currentTarget.style.borderColor = "#007BFF"
+                        e.currentTarget.style.boxShadow = "0 0 0 3px rgba(0,123,255,0.1)"
+                      }}
+                      onBlur={(e) => {
+                        e.currentTarget.style.boxShadow = "none"
+                      }}
+                    />
+                  </div>
+                  
+                  <div style={{ flex: "1", minWidth: "160px" }}>
+                    <label style={{
+                      display: "block",
+                      fontSize: "11px",
+                      fontWeight: "600",
+                      color: "#6b7280",
+                      marginBottom: "4px",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.5px"
+                    }}>
+                      Quick Select
+                    </label>
+                    <select
+                      value={currentTime}
+                      onChange={(e) => handleTimeChange(game, e.target.value)}
+                      style={{
+                        width: "100%",
+                        padding: "10px 12px",
+                        border: hasTime ? "2px solid #007BFF" : "2px solid #d1d5db",
+                        borderRadius: "8px",
+                        fontSize: "14px",
+                        fontWeight: "600",
+                        backgroundColor: "#fff",
+                        color: currentTime === "N/A" ? "#9ca3af" : "#000",
+                        cursor: "pointer",
+                        transition: "all 0.2s ease",
+                      }}
+                      onFocus={(e) => {
+                        e.currentTarget.style.borderColor = "#007BFF"
+                        e.currentTarget.style.boxShadow = "0 0 0 3px rgba(0,123,255,0.1)"
+                      }}
+                      onBlur={(e) => {
+                        e.currentTarget.style.boxShadow = "none"
+                      }}
+                    >
+                      <option value="N/A" style={{ color: "#9ca3af" }}>Select Time</option>
+                      <option value="1:40 PM">1:40 PM</option>
+                      <option value="2:40 PM">2:40 PM</option>
+                      <option value="3:40 PM">3:40 PM</option>
+                      <option value="4:40 PM">4:40 PM</option>
+                      <option value="5:30 PM">5:30 PM</option>
+                      <option value="6:10 PM">6:10 PM</option>
+                      <option value="7:30 PM">7:30 PM</option>
+                      <option value="9:50 PM">9:50 PM</option>
+                      <option value="10:30 PM">10:30 PM</option>
+                      <option value="11:40 PM">11:40 PM</option>
+                    </select>
+                  </div>
+                </div>
+                
+                {hasTime && (
+                  <div style={{
+                    fontSize: "12px",
+                    color: "#007BFF",
+                    fontWeight: "600",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "4px",
+                    marginTop: "4px"
+                  }}>
+                    <span>✓</span>
+                    Time set: {currentTime}
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </div>
+        
+        <style dangerouslySetInnerHTML={{
+          __html: `
+            @keyframes spin {
+              to { transform: rotate(360deg); }
+            }
+            .admin-form-container::-webkit-scrollbar {
+              width: 8px;
+            }
+            .admin-form-container::-webkit-scrollbar-track {
+              background: #f1f1f1;
+              border-radius: 10px;
+            }
+            .admin-form-container::-webkit-scrollbar-thumb {
+              background: #007BFF;
+              border-radius: 10px;
+            }
+            .admin-form-container::-webkit-scrollbar-thumb:hover {
+              background: #0056b3;
+            }
+          `
+        }} />
       </div>
 
       {/* Add New Result Form */}
@@ -465,7 +1004,27 @@ useEffect(() => {
               <div style={{ display: "flex", gap: "8px", alignItems: "stretch", flexWrap: "wrap" }}>
                 <select
                   value={newResult.game}
-                  onChange={(e) => setNewResult({ ...newResult, game: e.target.value })}
+                  onChange={(e) => {
+                    const selectedGame = e.target.value
+                    const gameTime = gameTimes.get(selectedGame) || ""
+                    setNewResult({ 
+                      ...newResult, 
+                      game: selectedGame,
+                      time: gameTime
+                    })
+                    if (gameTime) {
+                      const match = gameTime.match(/(\d+):(\d+)\s*(AM|PM)/i)
+                      if (match) {
+                        let hours = parseInt(match[1])
+                        const minutes = match[2]
+                        const ampm = match[3].toUpperCase()
+                        if (ampm === 'PM' && hours !== 12) hours += 12
+                        if (ampm === 'AM' && hours === 12) hours = 0
+                        const time24 = `${hours.toString().padStart(2, '0')}:${minutes}`
+                        setTimeInputValue(time24)
+                      }
+                    }
+                  }}
                   style={{
                     flex: "1 1 150px",
                     minWidth: "120px",
@@ -758,7 +1317,7 @@ useEffect(() => {
         }}
       >
         <h2 style={{ fontSize: "20px", fontWeight: "bold", color: "#000", marginBottom: "16px" }}>
-          📊 All Published Results
+          📊 Results (Yesterday & Today Only)
         </h2>
 
         <div
@@ -770,51 +1329,8 @@ useEffect(() => {
             marginBottom: "20px",
           }}
         >
-          <div style={{ fontSize: "14px", fontWeight: "bold", color: "#111827" }}>
-            Filter by Date (IST)
-          </div>
-          <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
-            <input
-              type="date"
-              value={filterDateInput}
-              max={getISTInputDate()}
-              onChange={(e) => setFilterDateInput(e.target.value)}
-              style={{
-                padding: "8px 12px",
-                border: "2px solid #FFD700",
-                borderRadius: "6px",
-                fontSize: "14px",
-                fontWeight: "bold",
-                height: "38px",
-                boxSizing: "border-box",
-                lineHeight: "1.5",
-                minWidth: "160px",
-              }}
-            />
-            {isFilteringByDate && (
-              <button
-                type="button"
-                onClick={() => setFilterDateInput("")}
-                style={{
-                  padding: "8px 12px",
-                  backgroundColor: "#6B7280",
-                  color: "#FFF",
-                  border: "2px solid #6B7280",
-                  borderRadius: "6px",
-                  fontSize: "12px",
-                  fontWeight: "bold",
-                  cursor: "pointer",
-                  height: "38px",
-                  boxSizing: "border-box",
-                }}
-              >
-                ✖️ Clear
-              </button>
-            )}
-          </div>
           <div
             style={{
-              marginLeft: "auto",
               fontSize: "14px",
               color: "#374151",
               fontWeight: 500,
@@ -823,12 +1339,7 @@ useEffect(() => {
               gap: "6px",
             }}
           >
-            Showing {filteredResults.length} / {results.length} results
-            {isFilteringByDate && filteredResults.length > 0 && (
-              <span style={{ color: "#2563EB", fontWeight: 600 }}>
-                {parseInputDateToISTDisplay(filterDateInput)}
-              </span>
-            )}
+            Showing {filteredResults.length} location{filteredResults.length !== 1 ? 's' : ''} (Yesterday & Today only)
           </div>
         </div>
 
@@ -844,15 +1355,18 @@ useEffect(() => {
             </div>
           ) : filteredResults.length === 0 ? (
             <div style={{ textAlign: "center", padding: "40px", fontSize: "16px", fontWeight: "bold", color: "#666" }}>
-              📅 No results for the selected date.
+              📅 No results for yesterday or today.
             </div>
           ) : (
             <div style={{ display: "grid", gap: "16px" }}>
               {filteredResults.map((result, index) => {
-                const resultId = result._id || result.id
+                const resultId = result.todayId || result.yesterdayId
+                const displayTime = result.todayTime || result.yesterdayTime || "N/A"
+                const displayStatus = result.todayStatus || result.yesterdayStatus || "N/A"
+                
                 return (
                   <div
-                    key={resultId}
+                    key={`${result.game}-${index}`}
                     style={{
                       backgroundColor: "#f8fafc",
                       border: "2px solid #FFD700",
@@ -867,7 +1381,7 @@ useEffect(() => {
                           {result.game}
                         </h3>
                         <div style={{ fontSize: "12px", color: "#666" }}>
-                          {result.date} • {result.time}
+                          {displayTime}
                         </div>
                       </div>
                       <span
@@ -881,7 +1395,7 @@ useEffect(() => {
                           whiteSpace: "nowrap",
                         }}
                       >
-                        {result.status}
+                        {displayStatus}
                       </span>
                     </div>
 
@@ -906,55 +1420,57 @@ useEffect(() => {
                         <div style={{ 
                           fontSize: "24px", 
                           fontWeight: "bold", 
-                          color: result.todayResult === "WAITING..." ? "#FFA500" : "#FF0000" 
+                          color: result.todayResult === "WAITING..." || !result.todayResult ? "#FFA500" : "#FF0000" 
                         }}>
-                          {result.todayResult}
+                          {result.todayResult || "N/A"}
                         </div>
                       </div>
                     </div>
 
-                    <div style={{ display: "flex", gap: "8px", justifyContent: "stretch" }}>
-                      <button
-                        onClick={() => handleEdit(resultId)}
-                        style={{
-                          flex: 1,
-                          backgroundColor: "#007BFF",
-                          color: "#FFF",
-                          border: "none",
-                          padding: "12px",
-                          borderRadius: "8px",
-                          fontSize: "14px",
-                          fontWeight: "bold",
-                          cursor: "pointer",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          gap: "6px",
-                        }}
-                      >
-                        ✏️ Edit
-                      </button>
-                      <button
-                        onClick={() => handleDelete(resultId)}
-                        style={{
-                          flex: 1,
-                          backgroundColor: "#FF0000",
-                          color: "#FFF",
-                          border: "none",
-                          padding: "12px",
-                          borderRadius: "8px",
-                          fontSize: "14px",
-                          fontWeight: "bold",
-                          cursor: "pointer",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          gap: "6px",
-                        }}
-                      >
-                        🗑️ Delete
-                      </button>
-                    </div>
+                    {resultId && (
+                      <div style={{ display: "flex", gap: "8px", justifyContent: "stretch" }}>
+                        <button
+                          onClick={() => handleEdit(resultId)}
+                          style={{
+                            flex: 1,
+                            backgroundColor: "#007BFF",
+                            color: "#FFF",
+                            border: "none",
+                            padding: "12px",
+                            borderRadius: "8px",
+                            fontSize: "14px",
+                            fontWeight: "bold",
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: "6px",
+                          }}
+                        >
+                          ✏️ Edit
+                        </button>
+                        <button
+                          onClick={() => handleDelete(resultId)}
+                          style={{
+                            flex: 1,
+                            backgroundColor: "#FF0000",
+                            color: "#FFF",
+                            border: "none",
+                            padding: "12px",
+                            borderRadius: "8px",
+                            fontSize: "14px",
+                            fontWeight: "bold",
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: "6px",
+                          }}
+                        >
+                          🗑️ Delete
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )
               })}
@@ -1025,18 +1541,6 @@ useEffect(() => {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  Date
-                </th>
-                <th
-                  style={{
-                    padding: "12px 8px",
-                    textAlign: "center",
-                    border: "2px solid #000",
-                    fontWeight: "bold",
-                    fontSize: "14px",
-                    whiteSpace: "nowrap",
-                  }}
-                >
                   Status
                 </th>
                 <th
@@ -1056,27 +1560,31 @@ useEffect(() => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={7} style={{ padding: "24px", textAlign: "center" }}>
+                  <td colSpan={6} style={{ padding: "24px", textAlign: "center" }}>
                     <div style={{ fontSize: "16px", fontWeight: "bold" }}>Loading results...</div>
                   </td>
                 </tr>
               ) : results.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ padding: "24px", textAlign: "center" }}>
+                  <td colSpan={6} style={{ padding: "24px", textAlign: "center" }}>
                     <div style={{ fontSize: "16px", fontWeight: "bold" }}>No results found</div>
                   </td>
                 </tr>
               ) : filteredResults.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ padding: "24px", textAlign: "center" }}>
-                    <div style={{ fontSize: "16px", fontWeight: "bold" }}>No results for the selected date</div>
+                  <td colSpan={6} style={{ padding: "24px", textAlign: "center" }}>
+                    <div style={{ fontSize: "16px", fontWeight: "bold" }}>No results for yesterday or today</div>
                   </td>
                 </tr>
               ) : (
                 filteredResults.map((result, index) => {
-                  const resultId = result._id || result.id
+                  // Use today's ID for edit/delete, or yesterday's if today doesn't exist
+                  const resultId = result.todayId || result.yesterdayId
+                  const displayTime = result.todayTime || result.yesterdayTime || "N/A"
+                  const displayStatus = result.todayStatus || result.yesterdayStatus || "N/A"
+                  
                   return (
-                <tr key={resultId} style={{ backgroundColor: index % 2 === 0 ? "#FFF" : "#F9F9F9" }}>
+                <tr key={`${result.game}-${index}`} style={{ backgroundColor: index % 2 === 0 ? "#FFF" : "#F9F9F9" }}>
                   <td
                     style={{
                       padding: "12px 8px",
@@ -1097,7 +1605,7 @@ useEffect(() => {
                       color: "#FF0000",
                     }}
                   >
-                    {result.yesterdayResult}
+                    {result.yesterdayResult || "N/A"}
                   </td>
                   <td
                     style={{
@@ -1106,10 +1614,10 @@ useEffect(() => {
                       textAlign: "center",
                       fontSize: "18px",
                       fontWeight: "bold",
-                      color: result.todayResult === "WAITING..." ? "#FFA500" : "#FF0000",
+                      color: result.todayResult === "WAITING..." || !result.todayResult ? "#FFA500" : "#FF0000",
                     }}
                   >
-                    {result.todayResult}
+                    {result.todayResult || "N/A"}
                   </td>
                   <td
                     style={{
@@ -1120,18 +1628,7 @@ useEffect(() => {
                       fontSize: "14px",
                     }}
                   >
-                    {result.time}
-                  </td>
-                  <td
-                    style={{
-                      padding: "12px 8px",
-                      border: "1px solid #000",
-                      textAlign: "center",
-                      fontWeight: "bold",
-                      fontSize: "14px",
-                    }}
-                  >
-                    {result.date}
+                    {displayTime}
                   </td>
                   <td style={{ padding: "12px 8px", border: "1px solid #000", textAlign: "center" }}>
                     <span
@@ -1144,43 +1641,47 @@ useEffect(() => {
                         fontWeight: "bold",
                       }}
                     >
-                      {result.status}
+                      {displayStatus}
                     </span>
                   </td>
                   <td style={{ padding: "12px 8px", border: "1px solid #000", textAlign: "center" }}>
                     <div style={{ display: "flex", gap: "6px", justifyContent: "center", flexWrap: "wrap" }}>
-                      <button
-                        onClick={() => handleEdit(resultId)}
-                        style={{
-                          backgroundColor: "#007BFF",
-                          color: "#FFF",
-                          border: "none",
-                          padding: "6px 10px",
-                          borderRadius: "4px",
-                          fontSize: "11px",
-                          fontWeight: "bold",
-                          cursor: "pointer",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        ✏️ Edit
-                      </button>
-                      <button
-                        onClick={() => handleDelete(resultId)}
-                        style={{
-                          backgroundColor: "#FF0000",
-                          color: "#FFF",
-                          border: "none",
-                          padding: "6px 10px",
-                          borderRadius: "4px",
-                          fontSize: "11px",
-                          fontWeight: "bold",
-                          cursor: "pointer",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        🗑️ Delete
-                      </button>
+                      {resultId && (
+                        <>
+                          <button
+                            onClick={() => handleEdit(resultId)}
+                            style={{
+                              backgroundColor: "#007BFF",
+                              color: "#FFF",
+                              border: "none",
+                              padding: "6px 10px",
+                              borderRadius: "4px",
+                              fontSize: "11px",
+                              fontWeight: "bold",
+                              cursor: "pointer",
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            ✏️ Edit
+                          </button>
+                          <button
+                            onClick={() => handleDelete(resultId)}
+                            style={{
+                              backgroundColor: "#FF0000",
+                              color: "#FFF",
+                              border: "none",
+                              padding: "6px 10px",
+                              borderRadius: "4px",
+                              fontSize: "11px",
+                              fontWeight: "bold",
+                              cursor: "pointer",
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            🗑️ Delete
+                          </button>
+                        </>
+                      )}
                     </div>
                   </td>
                 </tr>

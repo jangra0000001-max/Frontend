@@ -1,7 +1,5 @@
 "use client"
 import { useState, useMemo } from "react";
-
-// Import JSON data files
 import sadarBazarData from "./sadar-bazar.json";
 import gwaliorData from "./gwalior.json";
 import delhiMatkaData from "./delhi-matka.json";

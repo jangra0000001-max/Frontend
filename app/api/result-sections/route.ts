@@ -56,22 +56,66 @@ export async function GET() {
         .map((id: string) => new ObjectId(id))
       
       if (ids.length > 0) {
-        part1Results = await db.collection(COLLECTIONS.RESULTS)
+        // First, get the game names from the stored IDs (to know which games to fetch)
+        const storedResults = await db.collection(COLLECTIONS.RESULTS)
           .find({ _id: { $in: ids }, status: 'Published' })
           .toArray()
 
-        const todaysResults = part1Results.filter(result => result.date === today)
-        if (todaysResults.length > 0) {
-          part1Results = todaysResults
-        }
-        
-        // Sort by the order in part1 array
-        const orderMap = new Map(sections.part1.map((id: string, index: number) => [id, index]))
-        part1Results.sort((a, b) => {
-          const aOrder = orderMap.get(a._id.toString()) ?? Infinity
-          const bOrder = orderMap.get(b._id.toString()) ?? Infinity
-          return aOrder - bOrder
+        // Create maps: game -> order index, game -> original ID
+        const gameMap = new Map<string, number>() // game -> order index
+        const gameToOriginalId = new Map<string, string>() // game -> original ID from sections
+        storedResults.forEach((result, idx) => {
+          const originalId = result._id.toString()
+          const originalIndex = sections.part1.findIndex((id: string) => id === originalId)
+          if (originalIndex !== -1 && result.game) {
+            gameMap.set(result.game, originalIndex)
+            gameToOriginalId.set(result.game, originalId)
+          }
         })
+
+        // Now fetch today's results for these games
+        const gameNames = Array.from(gameMap.keys())
+        if (gameNames.length > 0) {
+          const todaysResults = await db.collection(COLLECTIONS.RESULTS)
+            .find({ 
+              game: { $in: gameNames }, 
+              date: today,
+              status: 'Published' 
+            })
+            .toArray()
+
+          // Create a map of today's results by game name
+          const todaysResultsMap = new Map<string, any>()
+          todaysResults.forEach(result => {
+            todaysResultsMap.set(result.game, result)
+          })
+
+          // Build results array maintaining order, with null for games without today's data
+          part1Results = gameNames.map(gameName => {
+            const todayResult = todaysResultsMap.get(gameName)
+            if (todayResult) {
+              return todayResult
+            }
+            // Return null/empty structure for games without today's data, but preserve original ID
+            return {
+              _id: gameToOriginalId.get(gameName) || null,
+              game: gameName,
+              yesterdayResult: null,
+              todayResult: null,
+              time: null,
+              date: today,
+              status: null,
+              isEmpty: true
+            }
+          })
+
+          // Sort by the original order
+          part1Results.sort((a, b) => {
+            const aOrder = gameMap.get(a.game) ?? Infinity
+            const bOrder = gameMap.get(b.game) ?? Infinity
+            return aOrder - bOrder
+          })
+        }
       }
     }
 
@@ -84,22 +128,66 @@ export async function GET() {
         .map((id: string) => new ObjectId(id))
       
       if (ids.length > 0) {
-        part2Results = await db.collection(COLLECTIONS.RESULTS)
+        // First, get the game names from the stored IDs (to know which games to fetch)
+        const storedResults = await db.collection(COLLECTIONS.RESULTS)
           .find({ _id: { $in: ids }, status: 'Published' })
           .toArray()
 
-        const todaysResults = part2Results.filter(result => result.date === today)
-        if (todaysResults.length > 0) {
-          part2Results = todaysResults
-        }
-        
-        // Sort by the order in part2 array
-        const orderMap = new Map(sections.part2.map((id: string, index: number) => [id, index]))
-        part2Results.sort((a, b) => {
-          const aOrder = orderMap.get(a._id.toString()) ?? Infinity
-          const bOrder = orderMap.get(b._id.toString()) ?? Infinity
-          return aOrder - bOrder
+        // Create maps: game -> order index, game -> original ID
+        const gameMap = new Map<string, number>() // game -> order index
+        const gameToOriginalId = new Map<string, string>() // game -> original ID from sections
+        storedResults.forEach((result, idx) => {
+          const originalId = result._id.toString()
+          const originalIndex = sections.part2.findIndex((id: string) => id === originalId)
+          if (originalIndex !== -1 && result.game) {
+            gameMap.set(result.game, originalIndex)
+            gameToOriginalId.set(result.game, originalId)
+          }
         })
+
+        // Now fetch today's results for these games
+        const gameNames = Array.from(gameMap.keys())
+        if (gameNames.length > 0) {
+          const todaysResults = await db.collection(COLLECTIONS.RESULTS)
+            .find({ 
+              game: { $in: gameNames }, 
+              date: today,
+              status: 'Published' 
+            })
+            .toArray()
+
+          // Create a map of today's results by game name
+          const todaysResultsMap = new Map<string, any>()
+          todaysResults.forEach(result => {
+            todaysResultsMap.set(result.game, result)
+          })
+
+          // Build results array maintaining order, with null for games without today's data
+          part2Results = gameNames.map(gameName => {
+            const todayResult = todaysResultsMap.get(gameName)
+            if (todayResult) {
+              return todayResult
+            }
+            // Return null/empty structure for games without today's data, but preserve original ID
+            return {
+              _id: gameToOriginalId.get(gameName) || null,
+              game: gameName,
+              yesterdayResult: null,
+              todayResult: null,
+              time: null,
+              date: today,
+              status: null,
+              isEmpty: true
+            }
+          })
+
+          // Sort by the original order
+          part2Results.sort((a, b) => {
+            const aOrder = gameMap.get(a.game) ?? Infinity
+            const bOrder = gameMap.get(b.game) ?? Infinity
+            return aOrder - bOrder
+          })
+        }
       }
     }
 

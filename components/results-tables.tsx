@@ -116,9 +116,9 @@ export default function ResultsPage({ data }: ResultsTablesProps) {
   // Convert database results to table format
   const convertToTableData = (results: any[]) => {
     return results.map(result => ({
-      name: result.game,
-      time: result.time,
-      yesterday: result.yesterdayResult,
+      name: result.game || "N/A",
+      time: result.time || "N/A",
+      yesterday: result.yesterdayResult || "N/A",
       today: result.todayResult || "WAIT-YELLOW"
     }))
   }

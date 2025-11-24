@@ -341,10 +341,10 @@ export default function AdminResultSections() {
                   <div style={{ flex: "1 1 100%", minWidth: "200px" }}>
                     <div className="admin-result-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px", fontSize: "14px" }}>
                       <div>
-                        <strong>#{index + 1}</strong> {result.game}
+                        <strong>#{index + 1}</strong> {result.game || 'N/A'}
                       </div>
-                      <div>Date: {result.date}</div>
-                      <div>Time: {result.time}</div>
+                      <div>Date: {result.date || 'N/A'}</div>
+                      <div>Time: {result.time || 'N/A'}</div>
                       <div>Result: {result.todayResult || 'WAITING'}</div>
                     </div>
                   </div>
