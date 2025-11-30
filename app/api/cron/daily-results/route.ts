@@ -13,7 +13,6 @@ const dateFormatter = new Intl.DateTimeFormat('en-GB', {
 function formatDate(date = new Date()) {
   return dateFormatter.format(date)
 }
-
 export async function GET(request: NextRequest) {
   try {
     const authHeader = request.headers.get('authorization')
