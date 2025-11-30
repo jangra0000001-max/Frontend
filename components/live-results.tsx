@@ -14,6 +14,7 @@ interface LiveResultsProps {
 export default function SattaStyleResults({ data }: LiveResultsProps) {
   const [currentDate, setCurrentDateTime] = useState("");
   const [highlightedResults, setHighlightedResults] = useState<any[]>([]);
+  const [topnotchResult, setTopnotchResult] = useState<any>(null);
 
   useEffect(() => {
     const updateDateTime = () => {
@@ -44,8 +45,16 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
     try {
       const response = await fetch('/api/highlights');
       const result = await response.json();
-      if (result.success && result.data.results && result.data.results.length > 0) {
-        setHighlightedResults(result.data.results);
+      if (result.success) {
+        if (result.data.results && result.data.results.length > 0) {
+          setHighlightedResults(result.data.results);
+        }
+        // Set topnotch result if available
+        if (result.data.topnotch) {
+          setTopnotchResult(result.data.topnotch);
+        } else {
+          setTopnotchResult(null);
+        }
       }
     } catch (error) {
       console.error('Error fetching highlights:', error);
@@ -79,6 +88,25 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
             <div className="text-gray-400">No results to display</div>
           )}
         </div>
+
+        {/* Topnotch Result - Show today and yesterday result */}
+        {topnotchResult && (
+          <div className="bg-yellow-400 text-black py-2.5 min-w-[300px] mb-6">
+            <div className="font-bold text-[22px] mb-1.5 tracking-wide">
+              {topnotchResult.game}
+            </div>
+            <div className="text-sm my-1.5 mb-2.5">{topnotchResult.time || ''}</div>
+            <div className="text-[28px] mb-2.5">
+              <span className="text-green-600 font-bold mr-1.5">
+                {topnotchResult.yesterdayResult || '-'}
+              </span>
+              <span className="text-blue-600 mx-1.5">➡️</span>
+              <span className="text-sky-500 font-bold ml-1.5">
+                {topnotchResult.todayResult || '-'}
+              </span>
+            </div>
+          </div>
+        )}
 
         {/* Bottom Result Banner - Show latest result */}
         {data?.latestResults?.[0] && (

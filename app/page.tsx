@@ -150,7 +150,7 @@ export default function Home() {
       setLoadingStates(prev => ({ ...prev, schedules: false }))
     }
 
-    // 5. Fetch yearCharts last (lowest priority - largest data)
+    // 5. Fetch gamesWithYears only (for dropdowns - lightweight)
     try {
       const chartsRes = await fetch('/api/latest-yearcharts')
       const chartsData = await chartsRes.json()
@@ -162,13 +162,13 @@ export default function Home() {
           socialLinks: prev?.socialLinks || [],
           settings: prev?.settings || {},
           schedules: prev?.schedules || [],
-          yearCharts: chartsData.data.yearCharts,
-          gamesWithYears: chartsData.data.gamesWithYears,
+          yearCharts: [],
+          gamesWithYears: chartsData.data.gamesWithYears || {},
           stats: prev?.stats || {}
         }))
       }
     } catch (error) {
-      console.error('Error fetching year charts:', error)
+      console.error('Error fetching games with years:', error)
     } finally {
       setLoadingStates(prev => ({ ...prev, yearCharts: false }))
     }

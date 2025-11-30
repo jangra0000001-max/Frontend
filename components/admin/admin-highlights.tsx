@@ -17,6 +17,8 @@ export default function AdminHighlights() {
   const [allResults, setAllResults] = useState<Result[]>([])
   const [highlightedResults, setHighlightedResults] = useState<Result[]>([])
   const [selectedIds, setSelectedIds] = useState<string[]>(['', ''])
+  const [topnotchId, setTopnotchId] = useState<string>('')
+  const [topnotchResult, setTopnotchResult] = useState<Result | null>(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
 
@@ -56,6 +58,13 @@ export default function AdminHighlights() {
             result.data.resultIds[1] || ''
           ])
         }
+        // Set topnotch ID and result
+        if (result.data.topnotchId) {
+          setTopnotchId(result.data.topnotchId)
+        }
+        if (result.data.topnotch) {
+          setTopnotchResult(result.data.topnotch)
+        }
       }
     } catch (error) {
       console.error('Error fetching highlights:', error)
@@ -77,7 +86,8 @@ export default function AdminHighlights() {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          resultIds: selectedIds
+          resultIds: selectedIds,
+          topnotchId: topnotchId || null
         })
       })
       const result = await response.json()
@@ -120,6 +130,16 @@ export default function AdminHighlights() {
     return allResults.find(r => (r._id || r.id) === id)
   }
 
+  const handleTopnotchChange = (value: string) => {
+    setTopnotchId(value)
+    if (value) {
+      const selectedResult = allResults.find(r => (r._id || r.id) === value)
+      setTopnotchResult(selectedResult || null)
+    } else {
+      setTopnotchResult(null)
+    }
+  }
+
   if (loading) {
     return (
       <div style={{ padding: "24px", textAlign: "center" }}>
@@ -135,7 +155,7 @@ export default function AdminHighlights() {
           ⭐ Highlight Results Management
         </h1>
         <p style={{ color: "#6b7280", fontSize: "16px" }}>
-          Select 2 results to display prominently in the live results section on the homepage.
+          Select 2 results to display prominently in the live results section, and optionally select a topnotch result to show today and yesterday results.
         </p>
       </div>
 
@@ -180,7 +200,10 @@ export default function AdminHighlights() {
             >
               <option value="">-- Select a result --</option>
               {allResults
-                .filter(r => !selectedIds[1] || (r._id || r.id) !== selectedIds[1])
+                .filter(r => {
+                  const id = r._id || r.id || '';
+                  return (!selectedIds[1] || id !== selectedIds[1]) && (!topnotchId || id !== topnotchId);
+                })
                 .map((result) => (
                   <option key={result._id || result.id} value={result._id || result.id}>
                     {result.game} - {result.date} - {result.time}
@@ -256,7 +279,10 @@ export default function AdminHighlights() {
             >
               <option value="">-- Select a result --</option>
               {allResults
-                .filter(r => !selectedIds[0] || (r._id || r.id) !== selectedIds[0])
+                .filter(r => {
+                  const id = r._id || r.id || '';
+                  return (!selectedIds[0] || id !== selectedIds[0]) && (!topnotchId || id !== topnotchId);
+                })
                 .map((result) => (
                   <option key={result._id || result.id} value={result._id || result.id}>
                     {result.game} - {result.date} - {result.time}
@@ -286,6 +312,88 @@ export default function AdminHighlights() {
                 </div>
                 <div>
                   <strong>Result:</strong> {getSelectedResult(1)?.todayResult || 'WAITING'}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Topnotch Result Slot */}
+        <div
+          style={{
+            backgroundColor: "#fff",
+            padding: "24px",
+            borderRadius: "12px",
+            border: "3px solid #10b981",
+            boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
+          }}
+        >
+          <h2 style={{ fontSize: "20px", fontWeight: "bold", color: "#000", marginBottom: "16px" }}>
+            🏆 Topnotch Result (Optional)
+          </h2>
+          <p style={{ color: "#6b7280", fontSize: "14px", marginBottom: "16px" }}>
+            Select a result to display in the topnotch section showing today and yesterday results below the highlighted games.
+          </p>
+
+          <div style={{ marginBottom: "16px" }}>
+            <label
+              style={{
+                display: "block",
+                fontSize: "14px",
+                fontWeight: "bold",
+                color: "#374151",
+                marginBottom: "8px",
+              }}
+            >
+              Select Topnotch Result
+            </label>
+            <select
+              value={topnotchId}
+              onChange={(e) => handleTopnotchChange(e.target.value)}
+              style={{
+                width: "100%",
+                padding: "12px",
+                border: "2px solid #10b981",
+                borderRadius: "6px",
+                fontSize: "14px",
+                fontWeight: "bold",
+              }}
+            >
+              <option value="">-- No topnotch result --</option>
+              {allResults
+                .filter(r => {
+                  const id = r._id || r.id || '';
+                  return !selectedIds.includes(id);
+                })
+                .map((result) => (
+                  <option key={result._id || result.id} value={result._id || result.id}>
+                    {result.game} - {result.date} - {result.time}
+                  </option>
+                ))}
+            </select>
+          </div>
+
+          {topnotchResult && (
+            <div
+              style={{
+                backgroundColor: "#f0fdf4",
+                padding: "16px",
+                borderRadius: "8px",
+                border: "2px solid #10b981",
+              }}
+            >
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "12px" }}>
+                <div>
+                  <strong>Game:</strong> {topnotchResult.game}
+                </div>
+                <div>
+                  <strong>Date:</strong> {topnotchResult.date}
+                </div>
+                <div>
+                  <strong>Time:</strong> {topnotchResult.time}
+                </div>
+                <div>
+                  <strong>Today Result:</strong> {topnotchResult.todayResult || 'WAITING'}
                 </div>
               </div>
             </div>
@@ -334,6 +442,32 @@ export default function AdminHighlights() {
                   </div>
                 )
               })}
+              
+              {/* Topnotch Preview */}
+              {topnotchResult && (
+                <div style={{ marginTop: "24px", padding: "16px", backgroundColor: "#fef3c7", borderRadius: "8px" }}>
+                  <div style={{ fontSize: "18px", fontWeight: "bold", marginBottom: "8px", color: "#000" }}>
+                    🏆 Topnotch Result Preview
+                  </div>
+                  <div style={{ backgroundColor: "#fbbf24", color: "#000", padding: "12px", borderRadius: "6px" }}>
+                    <div style={{ fontSize: "18px", fontWeight: "bold", marginBottom: "4px" }}>
+                      {topnotchResult.game}
+                    </div>
+                    <div style={{ fontSize: "12px", marginBottom: "8px" }}>
+                      {topnotchResult.time || ''}
+                    </div>
+                    <div style={{ fontSize: "22px", fontWeight: "bold" }}>
+                      <span style={{ color: "#16a34a", marginRight: "8px" }}>
+                        {topnotchResult.yesterdayResult || '-'}
+                      </span>
+                      <span style={{ margin: "0 8px" }}>➡️</span>
+                      <span style={{ color: "#0ea5e9", marginLeft: "8px" }}>
+                        {topnotchResult.todayResult || '-'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )}

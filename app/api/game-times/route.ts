@@ -1,18 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getDatabase, COLLECTIONS } from '@/lib/mongodb'
 
-// GET /api/game-times - Get all game times
 export async function GET() {
   try {
     const db = await getDatabase()
-    const gameTimes = await db.collection(COLLECTIONS.GAME_TIMES)
+    const gameTimes = await db
+      .collection(COLLECTIONS.GAME_TIMES)
       .find({})
       .sort({ game: 1 })
       .toArray()
 
     return NextResponse.json({ success: true, data: gameTimes })
-  } catch (error) {
-    console.error('Error fetching game times:', error)
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to fetch game times' },
       { status: 500 }
@@ -20,7 +19,6 @@ export async function GET() {
   }
 }
 
-// POST /api/game-times - Create or update game time
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
@@ -34,30 +32,29 @@ export async function POST(request: NextRequest) {
     }
 
     const db = await getDatabase()
-    
+    const normalizedGame = game.toUpperCase().trim()
+
     const gameTime = {
-      game: game.toUpperCase().trim(),
+      game: normalizedGame,
       time,
       updatedAt: new Date(),
     }
 
-    const result = await db.collection(COLLECTIONS.GAME_TIMES)
-      .updateOne(
-        { game: gameTime.game },
-        { 
-          $set: gameTime,
-          $setOnInsert: { createdAt: new Date() }
-        },
-        { upsert: true }
-      )
+    await db.collection(COLLECTIONS.GAME_TIMES).updateOne(
+      { game: normalizedGame },
+      {
+        $set: gameTime,
+        $setOnInsert: { createdAt: new Date() },
+      },
+      { upsert: true }
+    )
 
     return NextResponse.json({
       success: true,
       message: 'Game time saved successfully',
-      data: gameTime
+      data: gameTime,
     })
-  } catch (error) {
-    console.error('Error saving game time:', error)
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to save game time' },
       { status: 500 }
@@ -65,7 +62,6 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// PUT /api/game-times - Bulk update game times
 export async function PUT(request: NextRequest) {
   try {
     const body = await request.json()
@@ -82,19 +78,15 @@ export async function PUT(request: NextRequest) {
     const collection = db.collection(COLLECTIONS.GAME_TIMES)
     const now = new Date()
 
-    // Update all game times
     const updatePromises = gameTimes.map(({ game, time }) => {
       if (!game || !time) return null
-      
+      const formattedGame = game.toUpperCase().trim()
+
       return collection.updateOne(
-        { game: game.toUpperCase().trim() },
-        { 
-          $set: { 
-            game: game.toUpperCase().trim(),
-            time,
-            updatedAt: now
-          },
-          $setOnInsert: { createdAt: now }
+        { game: formattedGame },
+        {
+          $set: { game: formattedGame, time, updatedAt: now },
+          $setOnInsert: { createdAt: now },
         },
         { upsert: true }
       )
@@ -104,14 +96,12 @@ export async function PUT(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Game times updated successfully'
+      message: 'Game times updated successfully',
     })
-  } catch (error) {
-    console.error('Error updating game times:', error)
+  } catch {
     return NextResponse.json(
       { success: false, error: 'Failed to update game times' },
       { status: 500 }
     )
   }
 }
-

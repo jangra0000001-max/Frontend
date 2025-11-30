@@ -10,8 +10,23 @@ interface ResultsTablesProps {
   } | null
 }
 
-// Animated Lucide spinner for waiting state, with color based on type
-const WaitIndicator = ({ type }) => {
+interface WaitIndicatorProps {
+  type: "WAIT-YELLOW" | "WAIT-RED";
+}
+
+interface TableRow {
+  name: string;
+  time: string;
+  yesterday: string;
+  today: string;
+}
+
+interface TableComponentProps {
+  title: string;
+  data: TableRow[];
+}
+
+const WaitIndicator = ({ type }: WaitIndicatorProps) => {
   const color =
     type === "WAIT-YELLOW"
       ? "text-yellow-400"
@@ -34,13 +49,13 @@ const WaitIndicator = ({ type }) => {
   );
 };
 
-const renderResult = value => {
+const renderResult = (value: string) => {
   if (value === "WAIT-YELLOW" || value === "WAIT-RED")
-    return <WaitIndicator type={value} />;
+    return <WaitIndicator type={value as "WAIT-YELLOW" | "WAIT-RED"} />;
   return <span className="text-red-600 font-bold">{value}</span>;
 };
 
-const TableComponent = ({ title, data }) => (
+const TableComponent = ({ title, data }: TableComponentProps) => (
   <div className="max-w-7xl mx-auto my-10 px-2 sm:px-6 text-black">
     <h2 className="text-2xl md:text-3xl font-extrabold mb-4 text-center bg-yellow-300 border-2 border-black py-2 rounded-t-lg shadow">
       {title}
@@ -55,7 +70,7 @@ const TableComponent = ({ title, data }) => (
           </tr>
         </thead>
         <tbody>
-          {data.map((row, idx) => (
+          {data.map((row: TableRow, idx: number) => (
             <tr key={row.name} className={idx % 2 === 0 ? "bg-yellow-50" : "bg-white"}>
               <td className="border border-black text-left bg-yellow-200 font-bold px-2 py-2">
                 <div className="uppercase text-black text-sm sm:text-base">{row.name}</div>
@@ -70,23 +85,6 @@ const TableComponent = ({ title, data }) => (
     </div>
   </div>
 );
-
-// Default fallback data
-const defaultTableOneData = [
-  { name: "SADAR BAZAR", time: "1:40 PM", yesterday: "78", today: "78" },
-  { name: "GWALIOR", time: "2:40 PM", yesterday: "20", today: "38" },
-  { name: "DELHI MATKA", time: "3:40 PM", yesterday: "31", today: "21" },
-  { name: "SHRI GANESH", time: "4:40 PM", yesterday: "32", today: "53" },
-  { name: "AGRA", time: "5:30 PM", yesterday: "66", today: "16" },
-];
-
-const defaultTableTwoData = [
-  { name: "HR SATTA", time: "12:15 PM", yesterday: "84", today: "52" },
-  { name: "UJJALA SUPER", time: "12:30 PM", yesterday: "44", today: "WAIT-RED" },
-  { name: "UDAIPUR", time: "12:35 PM", yesterday: "35", today: "75" },
-  { name: "KAROL BAGH", time: "1:45 PM", yesterday: "55", today: "44" },
-  { name: "DELHI BAZAR", time: "3:15 PM", yesterday: "95", today: "58" },
-];
 
 export default function ResultsPage({ data }: ResultsTablesProps) {
   const [part1Results, setPart1Results] = useState<any[]>([])
@@ -115,26 +113,30 @@ export default function ResultsPage({ data }: ResultsTablesProps) {
 
   // Convert database results to table format
   const convertToTableData = (results: any[]) => {
-    return results.map(result => ({
-      name: result.game || "N/A",
-      time: result.time || "N/A",
-      yesterday: result.yesterdayResult || "N/A",
-      today: result.todayResult || "WAIT-YELLOW"
-    }))
+    return results.map(result => {
+      // Determine today's result display value
+      let todayValue = "WAIT-YELLOW"
+      if (result.todayResult) {
+        const trimmed = result.todayResult.trim()
+        if (trimmed && trimmed !== 'WAITING...' && trimmed !== '--' && trimmed !== 'N/A') {
+          todayValue = trimmed
+        } else if (trimmed === 'WAITING...') {
+          todayValue = "WAIT-YELLOW"
+        }
+      }
+
+      return {
+        name: result.game || "N/A",
+        time: result.time || "N/A",
+        yesterday: result.yesterdayResult || "N/A",
+        today: todayValue
+      }
+    })
   }
 
-  // Use managed sections if available, otherwise fallback to default data
-  const tableOneData = part1Results.length > 0
-    ? convertToTableData(part1Results)
-    : (data?.todaysResults?.length > 0 
-      ? convertToTableData(data.todaysResults.slice(0, 10))
-      : defaultTableOneData)
-
-  const tableTwoData = part2Results.length > 0
-    ? convertToTableData(part2Results)
-    : (data?.yesterdaysResults?.length > 0 
-      ? convertToTableData(data.yesterdaysResults.slice(0, 10))
-      : defaultTableTwoData)
+  // Use only API results - no fallbacks
+  const tableOneData = convertToTableData(part1Results)
+  const tableTwoData = convertToTableData(part2Results)
 
   if (loading) {
     return (
@@ -144,10 +146,23 @@ export default function ResultsPage({ data }: ResultsTablesProps) {
     )
   }
 
+  // Show empty state if no results
+  if (!loading && tableOneData.length === 0 && tableTwoData.length === 0) {
+    return (
+      <div className="min-h-screen bg-yellow-50 py-3 flex items-center justify-center">
+        <div className="text-xl font-bold text-gray-600">No results available. Please configure result sections in admin panel.</div>
+      </div>
+    )
+  }
+
   return (
     <div className="min-h-screen bg-yellow-50 py-3">
-      <TableComponent title="📊 आज के नतीजे - भाग 1" data={tableOneData} />
-      <TableComponent title="📊 आज के नतीजे - भाग 2" data={tableTwoData} />
+      {tableOneData.length > 0 && (
+        <TableComponent title="📊 आज के नतीजे - भाग 1" data={tableOneData} />
+      )}
+      {tableTwoData.length > 0 && (
+        <TableComponent title="📊 आज के नतीजे - भाग 2" data={tableTwoData} />
+      )}
     </div>
   );
 }
