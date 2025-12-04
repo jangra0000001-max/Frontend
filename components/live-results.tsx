@@ -39,6 +39,8 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
 
   useEffect(() => {
     fetchHighlights();
+    const interval = setInterval(fetchHighlights, 30000);
+    return () => clearInterval(interval);
   }, []);
 
   const fetchHighlights = async () => {
@@ -47,7 +49,7 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
       const result = await response.json();
       if (result.success) {
         if (result.data.results && result.data.results.length > 0) {
-          setHighlightedResults(result.data.results);
+        setHighlightedResults(result.data.results);
         }
         // Set topnotch result if available
         if (result.data.topnotch) {
@@ -75,15 +77,31 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
           हा भाई यहीं आती है सबसे पहले खबर रूको और देखो
         </div>
         <div className="my-6 mb-14">
-          {/* Show highlighted games waiting for results */}
-          {displayResults.map((result, index) => (
+          {/* Show highlighted games with results or waiting */}
+          {displayResults.map((result, index) => {
+            const resultValue = String(result.todayResult || '').trim();
+            const hasResult = resultValue && 
+              resultValue !== 'WAITING...' && 
+              resultValue !== '--' && 
+              resultValue !== 'N/A' &&
+              resultValue !== 'null' &&
+              resultValue !== 'undefined';
+            
+            return (
             <div key={result._id || result.id || index}>
               <div className="text-3xl font-bold mb-2 tracking-wider">{result.game}</div>
+                {hasResult ? (
+                  <div className="bg-green-600 text-white font-bold w-[70px] mx-auto rounded-xl text-lg mb-5 py-1.5">
+                    {resultValue}
+                  </div>
+                ) : (
               <div className="bg-red-600 text-white font-bold w-[70px] mx-auto rounded-xl text-lg mb-5 py-1.5">
                 WAIT
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
           {displayResults.length === 0 && (
             <div className="text-gray-400">No results to display</div>
           )}
@@ -98,11 +116,11 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
             <div className="text-sm my-1.5 mb-2.5">{topnotchResult.time || ''}</div>
             <div className="text-[28px] mb-2.5">
               <span className="text-green-600 font-bold mr-1.5">
-                {topnotchResult.yesterdayResult || '-'}
+                {topnotchResult.yesterdayResult || 'N/A'}
               </span>
               <span className="text-blue-600 mx-1.5">➡️</span>
               <span className="text-sky-500 font-bold ml-1.5">
-                {topnotchResult.todayResult || '-'}
+                {topnotchResult.todayResult || 'WAITING...'}
               </span>
             </div>
           </div>

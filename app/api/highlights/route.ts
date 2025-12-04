@@ -18,8 +18,7 @@ function getIndiaTime() {
 
 function buildDate(dateStr: string, timeStr: string) {
   if (!timeStr || timeStr === "N/A" || !timeStr.trim()) {
-    // If no valid time, return a date far in the future so it's considered "not yet scheduled"
-    return new Date(Date.now() + 365 * 24 * 60 * 60 * 1000); // 1 year in future
+    return new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
   }
   
   const dateParts = dateStr.includes('/') ? dateStr.split("/") : dateStr.split("-").reverse();
@@ -53,7 +52,9 @@ export async function GET() {
         data: { 
           _id: null, 
           type: 'main_highlights', 
-          resultIds: [], 
+          gameIds: [], 
+          topnotchGameId: null,
+          resultIds: [],
           topnotchId: null,
           results: [],
           topnotch: null
@@ -63,100 +64,268 @@ export async function GET() {
 
     const today = formatDateToDDMMYYYY(new Date())
     const yesterdayDate = formatDateToDDMMYYYY(new Date(Date.now() - 24 * 60 * 60 * 1000))
+    const nowIST = getIndiaTime()
 
     let results: any[] = []
     let topnotch: any = null
 
-    // Process highlighted results (first 2)
-    if (Array.isArray(highlights.resultIds) && highlights.resultIds.length > 0) {
-      const ids = highlights.resultIds.filter(Boolean).map((id: string) => new ObjectId(id))
+    const gameIds = highlights.gameIds || []
+    const legacyResultIds = highlights.resultIds || []
+
+    const gameTimes = await db.collection(COLLECTIONS.GAME_TIMES)
+      .find({})
+      .toArray()
+    const gameTimeMap = new Map<string, string>()
+    gameTimes.forEach((gt: any) => {
+      gameTimeMap.set(gt.game.toUpperCase().trim(), gt.time)
+    })
+
+    if (gameIds.length > 0) {
+      const validGameObjectIds = gameIds
+        .filter(Boolean)
+        .filter((id: string) => {
+          try {
+            new ObjectId(id)
+            return true
+          } catch {
+            return false
+          }
+        })
+        .map((id: string) => new ObjectId(id))
+
+      const games = validGameObjectIds.length > 0
+        ? await db.collection(COLLECTIONS.GAMES)
+            .find({ _id: { $in: validGameObjectIds } })
+            .toArray()
+        : []
+
+      const gameIdToNameMap = new Map<string, string>()
+      games.forEach(game => {
+        gameIdToNameMap.set(game._id.toString(), game.name)
+      })
+
+      const allTodayResults = await db.collection(COLLECTIONS.RESULTS)
+        .find({ 
+          date: today,
+          status: 'Published'
+        })
+        .toArray()
+
+      const allYesterdayResults = await db.collection(COLLECTIONS.RESULTS)
+        .find({ 
+          date: yesterdayDate,
+          status: 'Published'
+        })
+        .toArray()
+
+      const todayResultsMap = new Map<string, any>()
+      allTodayResults.forEach(r => {
+        if (r.game) {
+          const key = r.game.toLowerCase().trim()
+          const existing = todayResultsMap.get(key)
+          if (!existing || (r.createdAt && existing.createdAt && new Date(r.createdAt) > new Date(existing.createdAt))) {
+            todayResultsMap.set(key, r)
+          }
+        }
+      })
+
+      const yesterdayResultsMap = new Map<string, any>()
+      allYesterdayResults.forEach(r => {
+        if (r.game) {
+          const key = r.game.toLowerCase().trim()
+          const existing = yesterdayResultsMap.get(key)
+          if (!existing || (r.createdAt && existing.createdAt && new Date(r.createdAt) > new Date(existing.createdAt))) {
+            yesterdayResultsMap.set(key, r)
+          }
+        }
+      })
+
+      const allGameNamesInResults = new Set(allTodayResults.map(r => r.game?.toLowerCase().trim()).filter(Boolean))
+      const allGameNamesInYesterdayResults = new Set(allYesterdayResults.map(r => r.game?.toLowerCase().trim()).filter(Boolean))
+
+      results = gameIds.map((gameId: string) => {
+        let gameName = gameIdToNameMap.get(gameId) || 'UNKNOWN'
+        
+        if (gameName === 'UNKNOWN') {
+          console.warn(`Game not found for gameId: ${gameId} in highlights. Available games:`, Array.from(gameIdToNameMap.entries()))
+        }
+        
+        const gameNameLower = gameName.toLowerCase().trim()
+        
+        let todayResult = todayResultsMap.get(gameNameLower)
+        let yesterdayResult = yesterdayResultsMap.get(gameNameLower)
+        
+        if (!todayResult && gameName !== 'UNKNOWN') {
+          const matchedGameName = Array.from(allGameNamesInResults).find(name => 
+            name === gameNameLower || name.includes(gameNameLower) || gameNameLower.includes(name)
+          )
+          if (matchedGameName) {
+            todayResult = todayResultsMap.get(matchedGameName)
+            const actualGameName = allTodayResults.find(r => r.game?.toLowerCase().trim() === matchedGameName)?.game
+            if (actualGameName) {
+              gameName = actualGameName
+            }
+          }
+        }
+        
+        if (!yesterdayResult && gameName !== 'UNKNOWN') {
+          const matchedGameName = Array.from(allGameNamesInYesterdayResults).find(name => 
+            name === gameNameLower || name.includes(gameNameLower) || gameNameLower.includes(name)
+          )
+          if (matchedGameName) {
+            yesterdayResult = yesterdayResultsMap.get(matchedGameName)
+          }
+        }
+
+        let todayResultValue = 'WAITING...'
+        if (todayResult && todayResult.todayResult) {
+          const resultValue = String(todayResult.todayResult).trim()
+          if (resultValue && resultValue !== 'WAITING...' && resultValue !== '--' && resultValue !== 'N/A') {
+            todayResultValue = resultValue
+          }
+        }
+
+        let yesterdayResultValue = null
+        if (yesterdayResult && yesterdayResult.todayResult) {
+          const resultValue = String(yesterdayResult.todayResult).trim()
+          if (resultValue && resultValue !== 'WAITING...' && resultValue !== '--' && resultValue !== 'N/A') {
+            yesterdayResultValue = resultValue
+          }
+        } else if (todayResult && todayResult.yesterdayResult) {
+          const resultValue = String(todayResult.yesterdayResult).trim()
+          if (resultValue && resultValue !== 'WAITING...' && resultValue !== '--' && resultValue !== 'N/A') {
+            yesterdayResultValue = resultValue
+          }
+        }
+
+        const scheduledTime = gameTimeMap.get(gameName.toUpperCase().trim()) || null
+
+        return {
+          _id: gameId,
+          game: gameName,
+          todayResult: todayResultValue,
+          yesterdayResult: yesterdayResultValue,
+          time: todayResult?.time || scheduledTime || null,
+          date: todayResult?.date || today
+        }
+      })
+    } else if (legacyResultIds.length > 0) {
+      const ids = legacyResultIds.filter(Boolean).map((id: string) => new ObjectId(id))
       const rawResults = await db.collection(COLLECTIONS.RESULTS)
         .find({ _id: { $in: ids } })
         .toArray()
 
-      results = highlights.resultIds.map(id => {
+      results = legacyResultIds.map((id: string) => {
         const result = rawResults.find(r => r._id.toString() === id)
+        const gameName = result ? result.game : 'UNKNOWN'
+        const scheduledTime = gameName !== 'UNKNOWN' ? (gameTimeMap.get(gameName.toUpperCase().trim()) || null) : null
         const todayResult = result && result.date === today ? result.todayResult || 'WAITING...' : 'WAITING...'
         const yesterdayResult = result && result.date === yesterdayDate ? result.todayResult || null : null
         return {
           _id: id,
-          game: result ? result.game : 'UNKNOWN',
+          game: gameName,
           todayResult,
           yesterdayResult,
-          time: result?.time || null,
+          time: result?.time || scheduledTime || null,
           date: result?.date || null
         }
       })
     }
 
-    // Process topnotch result (3rd position)
-    if (highlights.topnotchId) {
+    const topnotchGameId = highlights.topnotchGameId || highlights.topnotchId
+    if (topnotchGameId) {
       try {
-        const topnotchObjectId = new ObjectId(highlights.topnotchId)
-        const topnotchResult = await db.collection(COLLECTIONS.RESULTS)
-          .findOne({ _id: topnotchObjectId })
+        let gameName: string | null = null
+        
+        try {
+          const gameObjectId = new ObjectId(topnotchGameId)
+          const game = await db.collection(COLLECTIONS.GAMES)
+            .findOne({ _id: gameObjectId })
+          if (game) {
+            gameName = game.name
+          }
+        } catch {
+        }
 
-        if (topnotchResult) {
-          const gameName = topnotchResult.game
-          const nowIST = getIndiaTime()
-          
-          // Fetch today's result for this game
-          const todayResultRecord = await db.collection(COLLECTIONS.RESULTS)
-            .findOne({ 
-              game: gameName,
+        if (!gameName) {
+          try {
+            const topnotchObjectId = new ObjectId(topnotchGameId)
+            const topnotchResult = await db.collection(COLLECTIONS.RESULTS)
+              .findOne({ _id: topnotchObjectId })
+            if (topnotchResult) {
+              gameName = topnotchResult.game
+            }
+          } catch {
+          }
+        }
+
+        if (gameName) {
+          const allTodayResults = await db.collection(COLLECTIONS.RESULTS)
+            .find({ 
               date: today,
               status: 'Published'
             })
+            .toArray()
           
-          // Fetch yesterday's result for this game
-          const yesterdayResultRecord = await db.collection(COLLECTIONS.RESULTS)
-            .findOne({ 
-              game: gameName,
+          const allYesterdayResults = await db.collection(COLLECTIONS.RESULTS)
+            .find({ 
               date: yesterdayDate,
               status: 'Published'
             })
+            .toArray()
 
-          // Determine today's result - only show if scheduled time has passed and result is valid
-          let todayResultValue = null
-          if (todayResultRecord) {
-            const scheduledTime = buildDate(todayResultRecord.date, todayResultRecord.time || '')
-            const hasTimePassed = scheduledTime <= nowIST
-            
-            // Only show result if:
-            // 1. Scheduled time has passed
-            // 2. Result exists and is not "WAITING..." or empty
-            // 3. Result is a valid value
-            if (hasTimePassed && todayResultRecord.todayResult) {
-              const resultValue = todayResultRecord.todayResult.trim()
-              if (resultValue && resultValue !== 'WAITING...' && resultValue !== '--' && resultValue !== 'N/A') {
-                todayResultValue = resultValue
+          const todayResultRecord = allTodayResults
+            .filter(r => r.game && r.game.toLowerCase() === gameName.toLowerCase())
+            .sort((a, b) => {
+              if (a.createdAt && b.createdAt) {
+                return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
               }
+              return 0
+            })[0]
+          
+          const yesterdayResultRecord = allYesterdayResults
+            .filter(r => r.game && r.game.toLowerCase() === gameName.toLowerCase())
+            .sort((a, b) => {
+              if (a.createdAt && b.createdAt) {
+                return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+              }
+              return 0
+            })[0]
+
+          let todayResultValue = null
+          if (todayResultRecord && todayResultRecord.todayResult) {
+            const resultValue = todayResultRecord.todayResult.trim()
+            if (resultValue && resultValue !== 'WAITING...' && resultValue !== '--' && resultValue !== 'N/A') {
+              todayResultValue = resultValue
             }
           }
 
-          // Determine yesterday's result - only show if it exists and is valid
           let yesterdayResultValue = null
           if (yesterdayResultRecord && yesterdayResultRecord.todayResult) {
             const resultValue = yesterdayResultRecord.todayResult.trim()
             if (resultValue && resultValue !== 'WAITING...' && resultValue !== '--' && resultValue !== 'N/A') {
               yesterdayResultValue = resultValue
             }
+          } else if (todayResultRecord && todayResultRecord.yesterdayResult) {
+            const resultValue = String(todayResultRecord.yesterdayResult).trim()
+            if (resultValue && resultValue !== 'WAITING...' && resultValue !== '--' && resultValue !== 'N/A') {
+              yesterdayResultValue = resultValue
+            }
           }
 
-          // Always create topnotch object with game name
-          // Show results if available, otherwise null (will display as '-' on frontend)
+          const scheduledTime = gameTimeMap.get(gameName.toUpperCase().trim()) || null
+
           topnotch = {
-            _id: highlights.topnotchId,
+            _id: topnotchGameId,
             game: gameName,
             todayResult: todayResultValue,
             yesterdayResult: yesterdayResultValue,
-            time: todayResultRecord?.time || topnotchResult.time || null,
+            time: todayResultRecord?.time || scheduledTime || null,
             date: today
           }
         }
       } catch (error) {
         console.error('Error fetching topnotch result:', error)
-        // Continue without topnotch if there's an error
       }
     }
 
@@ -165,6 +334,8 @@ export async function GET() {
       data: { 
         _id: highlights._id, 
         type: highlights.type, 
+        gameIds: highlights.gameIds || [],
+        topnotchGameId: highlights.topnotchGameId || null,
         resultIds: highlights.resultIds || [],
         topnotchId: highlights.topnotchId || null,
         results,
@@ -178,26 +349,68 @@ export async function GET() {
 
 export async function PUT(request: NextRequest) {
   try {
-    const { resultIds, topnotchId } = await request.json()
+    const { gameIds, topnotchGameId, resultIds, topnotchId } = await request.json()
 
-    if (!Array.isArray(resultIds) || resultIds.length !== 2) {
-      return NextResponse.json({ success: false, error: 'Must provide exactly 2 result IDs' }, { status: 400 })
-    }
+    let finalGameIds: string[] | null = null
+    let finalTopnotchGameId: string | null = null
 
-    if (resultIds.some((id: string) => !id || typeof id !== 'string')) {
-      return NextResponse.json({ success: false, error: 'Invalid result IDs' }, { status: 400 })
-    }
+    if (gameIds) {
+      if (!Array.isArray(gameIds) || gameIds.length !== 2) {
+        return NextResponse.json({ success: false, error: 'Must provide exactly 2 game IDs' }, { status: 400 })
+      }
 
-    // topnotchId is optional - can be null or a valid string
-    if (topnotchId !== null && topnotchId !== undefined && (typeof topnotchId !== 'string' || topnotchId.trim() === '')) {
-      return NextResponse.json({ success: false, error: 'Invalid topnotch ID' }, { status: 400 })
+      if (gameIds.some((id: string) => !id || typeof id !== 'string')) {
+        return NextResponse.json({ success: false, error: 'Invalid game IDs' }, { status: 400 })
+      }
+
+      finalGameIds = gameIds
+      finalTopnotchGameId = (topnotchGameId !== null && topnotchGameId !== undefined && typeof topnotchGameId === 'string' && topnotchGameId.trim() !== '') 
+        ? topnotchGameId 
+        : null
+    } else if (resultIds) {
+      if (!Array.isArray(resultIds) || resultIds.length !== 2) {
+        return NextResponse.json({ success: false, error: 'Must provide exactly 2 result IDs' }, { status: 400 })
+      }
+
+      const db = await getDatabase()
+      const resultObjectIds = resultIds.filter(Boolean).map((id: string) => new ObjectId(id))
+      const results = await db.collection(COLLECTIONS.RESULTS)
+        .find({ _id: { $in: resultObjectIds } })
+        .toArray()
+
+      const gameNames = results.map(r => r.game).filter(Boolean)
+      const games = await db.collection(COLLECTIONS.GAMES)
+        .find({ name: { $in: gameNames } })
+        .toArray()
+
+      const gameNameToId = new Map<string, string>()
+      games.forEach(g => gameNameToId.set(g.name, g._id.toString()))
+
+      finalGameIds = resultIds.map((resultId: string) => {
+        const result = results.find(r => r._id.toString() === resultId)
+        if (result && result.game) {
+          return gameNameToId.get(result.game) || ''
+        }
+        return ''
+      }).filter(Boolean)
+
+      if (topnotchId) {
+        const topnotchObjectId = new ObjectId(topnotchId)
+        const topnotchResult = await db.collection(COLLECTIONS.RESULTS)
+          .findOne({ _id: topnotchObjectId })
+        if (topnotchResult && topnotchResult.game) {
+          finalTopnotchGameId = gameNameToId.get(topnotchResult.game) || null
+        }
+      }
+    } else {
+      return NextResponse.json({ success: false, error: 'Must provide either gameIds or resultIds' }, { status: 400 })
     }
 
     const db = await getDatabase()
 
-    const updateData: any = { resultIds }
-    if (topnotchId !== undefined) {
-      updateData.topnotchId = topnotchId || null
+    const updateData: any = { 
+      gameIds: finalGameIds,
+      topnotchGameId: finalTopnotchGameId
     }
 
     await db.collection(COLLECTIONS.HIGHLIGHTS).updateOne(
@@ -207,7 +420,8 @@ export async function PUT(request: NextRequest) {
     )
 
     return NextResponse.json({ success: true, message: 'Highlights updated successfully' })
-  } catch {
+  } catch (error) {
+    console.error('Error updating highlights:', error)
     return NextResponse.json({ success: false, error: 'Failed to update highlights' }, { status: 500 })
   }
 }

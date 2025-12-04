@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { toast } from "sonner"
 
 interface Result {
   _id: string
@@ -13,129 +14,227 @@ interface Result {
   status: string
 }
 
+const INDIA_TIMEZONE = "Asia/Kolkata"
+
+function formatDateToDDMMYYYY(date: Date = new Date()) {
+  const d = new Date(date.toLocaleString("en-US", { timeZone: INDIA_TIMEZONE }))
+  const day = String(d.getDate()).padStart(2, '0')
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const year = d.getFullYear()
+  return `${day}/${month}/${year}`
+}
+
+interface GameOption {
+  _id: string
+  name: string
+  time: string | null
+}
+
 export default function AdminHighlights() {
-  const [allResults, setAllResults] = useState<Result[]>([])
+  const [gameOptions, setGameOptions] = useState<GameOption[]>([])
   const [highlightedResults, setHighlightedResults] = useState<Result[]>([])
-  const [selectedIds, setSelectedIds] = useState<string[]>(['', ''])
-  const [topnotchId, setTopnotchId] = useState<string>('')
+  const [selectedGameIds, setSelectedGameIds] = useState<string[]>(['', ''])
+  const [topnotchGameId, setTopnotchGameId] = useState<string>('')
   const [topnotchResult, setTopnotchResult] = useState<Result | null>(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    fetchAllResults()
-    fetchHighlights()
+    const loadData = async () => {
+      await fetchGames()
+      await fetchHighlights()
+    }
+    loadData()
   }, [])
 
-  const fetchAllResults = async () => {
+  const fetchGames = async () => {
     try {
-      const response = await fetch('/api/results')
+      const response = await fetch('/api/games')
       const result = await response.json()
       if (result.success) {
-        setAllResults(result.data)
+        // Store full game objects with _id, name, and time
+        const games = result.data.map((item: any) => {
+          if (typeof item === 'string') {
+            // Old format - create object with just name
+            return { _id: '', name: item, time: null }
+          }
+          return {
+            _id: item._id || '',
+            name: item.name || item,
+            time: item.time || null
+          }
+        })
+        setGameOptions(games)
       }
     } catch (error) {
-      console.error('Error fetching results:', error)
-      alert('Failed to fetch results')
+      console.error('Error fetching games:', error)
+      toast.error('Failed to fetch locations')
     }
   }
 
   const fetchHighlights = async () => {
     try {
       setLoading(true)
+      
+      // Ensure we have game options loaded
+      let currentGameOptions = gameOptions
+      if (currentGameOptions.length === 0) {
+        const gamesResponse = await fetch('/api/games')
+        const gamesData = await gamesResponse.json()
+        if (gamesData.success) {
+          const games = gamesData.data.map((item: any) => {
+            if (typeof item === 'string') {
+              return { _id: '', name: item, time: null }
+            }
+            return {
+              _id: item._id || '',
+              name: item.name || item,
+              time: item.time || null
+            }
+          })
+          currentGameOptions = games
+          setGameOptions(games)
+        }
+      }
+      
       const response = await fetch('/api/highlights')
       const result = await response.json()
       if (result.success) {
         if (result.data.results && result.data.results.length > 0) {
           setHighlightedResults(result.data.results)
-          const ids = result.data.results.map((r: Result) => r._id || r.id || '')
-          // Ensure we have exactly 2 slots
-          setSelectedIds([ids[0] || '', ids[1] || ''])
+          // Extract game names from results and find their IDs
+          const gameNames = result.data.results.map((r: Result) => r.game || '')
+          const gameIds: string[] = []
+          for (const gameName of gameNames) {
+            const game = currentGameOptions.find(g => g.name === gameName)
+            if (game && game._id) {
+              gameIds.push(game._id)
+            } else {
+              // If game not found, fetch games again to ensure we have it
+              const gamesResponse = await fetch('/api/games')
+              const gamesData = await gamesResponse.json()
+              if (gamesData.success) {
+                const foundGame = gamesData.data.find((g: any) => 
+                  (typeof g === 'string' ? g : g.name) === gameName
+                )
+                if (foundGame && typeof foundGame !== 'string' && foundGame._id) {
+                  gameIds.push(foundGame._id)
+                }
+              }
+            }
+          }
+          setSelectedGameIds([gameIds[0] || '', gameIds[1] || ''])
+        } else if (result.data.gameIds && result.data.gameIds.length > 0) {
+          // New format: using game IDs
+          setSelectedGameIds([result.data.gameIds[0] || '', result.data.gameIds[1] || ''])
         } else if (result.data.resultIds && result.data.resultIds.length > 0) {
-          // If we have IDs but results weren't fetched, use the IDs
-          setSelectedIds([
-            result.data.resultIds[0] || '',
-            result.data.resultIds[1] || ''
-          ])
+          // Legacy format: convert result IDs to game IDs
+          const resultsResponse = await fetch('/api/results')
+          const resultsData = await resultsResponse.json()
+          if (resultsData.success) {
+            const gameNames: string[] = []
+            for (const id of result.data.resultIds) {
+              const foundResult = resultsData.data.find((r: any) => 
+                (r._id || r.id) === id
+              )
+              if (foundResult) {
+                gameNames.push(foundResult.game)
+              }
+            }
+            // Find game IDs for these names
+            const gameIds: string[] = []
+            for (const gameName of gameNames) {
+              const game = currentGameOptions.find(g => g.name === gameName)
+              if (game && game._id) {
+                gameIds.push(game._id)
+              } else {
+                // Fetch games if not found
+                const gamesResponse = await fetch('/api/games')
+                const gamesData = await gamesResponse.json()
+                if (gamesData.success) {
+                  const foundGame = gamesData.data.find((g: any) => 
+                    (typeof g === 'string' ? g : g.name) === gameName
+                  )
+                  if (foundGame && typeof foundGame !== 'string' && foundGame._id) {
+                    gameIds.push(foundGame._id)
+                  }
+                }
+              }
+            }
+            setSelectedGameIds([gameIds[0] || '', gameIds[1] || ''])
+          }
         }
-        // Set topnotch ID and result
-        if (result.data.topnotchId) {
-          setTopnotchId(result.data.topnotchId)
-        }
+        // Set topnotch game ID and result
         if (result.data.topnotch) {
+          const topnotchGameName = result.data.topnotch.game || ''
+          const topnotchGame = currentGameOptions.find(g => g.name === topnotchGameName)
+          if (topnotchGame && topnotchGame._id) {
+            setTopnotchGameId(topnotchGame._id)
+          }
           setTopnotchResult(result.data.topnotch)
+        } else if (result.data.topnotchGameId) {
+          setTopnotchGameId(result.data.topnotchGameId)
         }
       }
     } catch (error) {
       console.error('Error fetching highlights:', error)
-      alert('Failed to fetch highlights')
+      toast.error('Failed to fetch highlights')
     } finally {
       setLoading(false)
     }
   }
 
   const handleSave = async () => {
-    if (selectedIds[0] === '' || selectedIds[1] === '') {
-      alert('Please select 2 results to highlight')
+    if (selectedGameIds[0] === '' || selectedGameIds[1] === '') {
+      toast.error('Please select 2 locations to highlight')
       return
     }
 
     try {
       setSaving(true)
+
       const response = await fetch('/api/highlights', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          resultIds: selectedIds,
-          topnotchId: topnotchId || null
+          gameIds: [selectedGameIds[0], selectedGameIds[1]],
+          topnotchGameId: topnotchGameId || null
         })
       })
       const result = await response.json()
       if (result.success) {
-        alert('✅ Highlights saved successfully!')
+        toast.success('Highlights saved successfully!')
         fetchHighlights()
       } else {
-        alert(`❌ Error: ${result.error}`)
+        toast.error('Failed to save highlights', {
+          description: result.error || 'Unknown error occurred',
+        })
       }
     } catch (error) {
       console.error('Error saving highlights:', error)
-      alert('❌ Failed to save highlights')
+      toast.error('Failed to save highlights', {
+        description: error instanceof Error ? error.message : 'Unknown error',
+      })
     } finally {
       setSaving(false)
     }
   }
 
-  const handleSelectChange = (index: number, value: string) => {
-    const newSelectedIds = [...selectedIds]
-    newSelectedIds[index] = value
-    setSelectedIds(newSelectedIds)
-
-    // Update highlighted results display
-    if (value) {
-      const selectedResult = allResults.find(r => (r._id || r.id) === value)
-      if (selectedResult) {
-        const newHighlighted = [...highlightedResults]
-        newHighlighted[index] = selectedResult
-        setHighlightedResults(newHighlighted)
-      }
-    } else {
-      const newHighlighted = [...highlightedResults]
-      newHighlighted[index] = null as any
-      setHighlightedResults(newHighlighted.filter(r => r !== null))
-    }
+  const handleSelectChange = (index: number, gameId: string) => {
+    const newSelectedGameIds = [...selectedGameIds]
+    newSelectedGameIds[index] = gameId
+    setSelectedGameIds(newSelectedGameIds)
   }
 
-  const getSelectedResult = (index: number) => {
-    const id = selectedIds[index]
-    return allResults.find(r => (r._id || r.id) === id)
+  const getSelectedGame = (index: number): GameOption | null => {
+    const gameId = selectedGameIds[index]
+    if (!gameId) return null
+    return gameOptions.find(g => g._id === gameId) || null
   }
 
-  const handleTopnotchChange = (value: string) => {
-    setTopnotchId(value)
-    if (value) {
-      const selectedResult = allResults.find(r => (r._id || r.id) === value)
-      setTopnotchResult(selectedResult || null)
-    } else {
+  const handleTopnotchChange = (gameId: string) => {
+    setTopnotchGameId(gameId)
+    if (!gameId) {
       setTopnotchResult(null)
     }
   }
@@ -155,7 +254,7 @@ export default function AdminHighlights() {
           ⭐ Highlight Results Management
         </h1>
         <p style={{ color: "#6b7280", fontSize: "16px" }}>
-          Select 2 results to display prominently in the live results section, and optionally select a topnotch result to show today and yesterday results.
+          Select 2 locations to display prominently in the live results section, and optionally select a topnotch location to show today and yesterday results.
         </p>
       </div>
 
@@ -184,10 +283,10 @@ export default function AdminHighlights() {
                 marginBottom: "8px",
               }}
             >
-              Select Result
+              Select Location
             </label>
             <select
-              value={selectedIds[0]}
+              value={selectedGameIds[0]}
               onChange={(e) => handleSelectChange(0, e.target.value)}
               style={{
                 width: "100%",
@@ -198,21 +297,20 @@ export default function AdminHighlights() {
                 fontWeight: "bold",
               }}
             >
-              <option value="">-- Select a result --</option>
-              {allResults
-                .filter(r => {
-                  const id = r._id || r.id || '';
-                  return (!selectedIds[1] || id !== selectedIds[1]) && (!topnotchId || id !== topnotchId);
+              <option value="">-- Select a location --</option>
+              {gameOptions
+                .filter(game => {
+                  return (!selectedGameIds[1] || game._id !== selectedGameIds[1]) && (!topnotchGameId || game._id !== topnotchGameId);
                 })
-                .map((result) => (
-                  <option key={result._id || result.id} value={result._id || result.id}>
-                    {result.game} - {result.date} - {result.time}
+                .map((game) => (
+                  <option key={game._id} value={game._id}>
+                    {game.name} {game.time ? `(${game.time})` : ''}
                   </option>
                 ))}
             </select>
           </div>
 
-          {getSelectedResult(0) && (
+          {getSelectedGame(0) && (
             <div
               style={{
                 backgroundColor: "#f8fafc",
@@ -221,19 +319,13 @@ export default function AdminHighlights() {
                 border: "2px solid #e5e7eb",
               }}
             >
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "12px" }}>
-                <div>
-                  <strong>Game:</strong> {getSelectedResult(0)?.game}
-                </div>
-                <div>
-                  <strong>Date:</strong> {getSelectedResult(0)?.date}
-                </div>
-                <div>
-                  <strong>Time:</strong> {getSelectedResult(0)?.time}
-                </div>
-                <div>
-                  <strong>Result:</strong> {getSelectedResult(0)?.todayResult || 'WAITING'}
-                </div>
+              <div style={{ fontSize: "16px", fontWeight: "bold", color: "#000" }}>
+                <strong>Location:</strong> {getSelectedGame(0)?.name}
+                {getSelectedGame(0)?.time && (
+                  <span style={{ fontSize: "14px", color: "#6b7280", marginLeft: "8px" }}>
+                    ({getSelectedGame(0)?.time})
+                  </span>
+                )}
               </div>
             </div>
           )}
@@ -263,10 +355,10 @@ export default function AdminHighlights() {
                 marginBottom: "8px",
               }}
             >
-              Select Result
+              Select Location
             </label>
             <select
-              value={selectedIds[1]}
+              value={selectedGameIds[1]}
               onChange={(e) => handleSelectChange(1, e.target.value)}
               style={{
                 width: "100%",
@@ -277,21 +369,20 @@ export default function AdminHighlights() {
                 fontWeight: "bold",
               }}
             >
-              <option value="">-- Select a result --</option>
-              {allResults
-                .filter(r => {
-                  const id = r._id || r.id || '';
-                  return (!selectedIds[0] || id !== selectedIds[0]) && (!topnotchId || id !== topnotchId);
+              <option value="">-- Select a location --</option>
+              {gameOptions
+                .filter(game => {
+                  return (!selectedGameIds[0] || game._id !== selectedGameIds[0]) && (!topnotchGameId || game._id !== topnotchGameId);
                 })
-                .map((result) => (
-                  <option key={result._id || result.id} value={result._id || result.id}>
-                    {result.game} - {result.date} - {result.time}
+                .map((game) => (
+                  <option key={game._id} value={game._id}>
+                    {game.name} {game.time ? `(${game.time})` : ''}
                   </option>
                 ))}
             </select>
           </div>
 
-          {getSelectedResult(1) && (
+          {getSelectedGame(1) && (
             <div
               style={{
                 backgroundColor: "#f8fafc",
@@ -300,23 +391,17 @@ export default function AdminHighlights() {
                 border: "2px solid #e5e7eb",
               }}
             >
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "12px" }}>
-                <div>
-                  <strong>Game:</strong> {getSelectedResult(1)?.game}
+              <div style={{ fontSize: "16px", fontWeight: "bold", color: "#000" }}>
+                <strong>Location:</strong> {getSelectedGame(1)?.name}
+                {getSelectedGame(1)?.time && (
+                  <span style={{ fontSize: "14px", color: "#6b7280", marginLeft: "8px" }}>
+                    ({getSelectedGame(1)?.time})
+                  </span>
+                )}
                 </div>
-                <div>
-                  <strong>Date:</strong> {getSelectedResult(1)?.date}
                 </div>
-                <div>
-                  <strong>Time:</strong> {getSelectedResult(1)?.time}
-                </div>
-                <div>
-                  <strong>Result:</strong> {getSelectedResult(1)?.todayResult || 'WAITING'}
-                </div>
-              </div>
-            </div>
           )}
-        </div>
+                </div>
 
         {/* Topnotch Result Slot */}
         <div
@@ -332,7 +417,7 @@ export default function AdminHighlights() {
             🏆 Topnotch Result (Optional)
           </h2>
           <p style={{ color: "#6b7280", fontSize: "14px", marginBottom: "16px" }}>
-            Select a result to display in the topnotch section showing today and yesterday results below the highlighted games.
+            Select a location to display in the topnotch section showing today and yesterday results below the highlighted games.
           </p>
 
           <div style={{ marginBottom: "16px" }}>
@@ -345,10 +430,10 @@ export default function AdminHighlights() {
                 marginBottom: "8px",
               }}
             >
-              Select Topnotch Result
+              Select Topnotch Location
             </label>
             <select
-              value={topnotchId}
+              value={topnotchGameId}
               onChange={(e) => handleTopnotchChange(e.target.value)}
               style={{
                 width: "100%",
@@ -359,21 +444,18 @@ export default function AdminHighlights() {
                 fontWeight: "bold",
               }}
             >
-              <option value="">-- No topnotch result --</option>
-              {allResults
-                .filter(r => {
-                  const id = r._id || r.id || '';
-                  return !selectedIds.includes(id);
-                })
-                .map((result) => (
-                  <option key={result._id || result.id} value={result._id || result.id}>
-                    {result.game} - {result.date} - {result.time}
+              <option value="">-- No topnotch location --</option>
+              {gameOptions
+                .filter(game => !selectedGameIds.includes(game._id))
+                .map((game) => (
+                  <option key={game._id} value={game._id}>
+                    {game.name} {game.time ? `(${game.time})` : ''}
                   </option>
                 ))}
             </select>
-          </div>
+                </div>
 
-          {topnotchResult && (
+          {topnotchGameId && (
             <div
               style={{
                 backgroundColor: "#f0fdf4",
@@ -382,26 +464,20 @@ export default function AdminHighlights() {
                 border: "2px solid #10b981",
               }}
             >
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "12px" }}>
-                <div>
-                  <strong>Game:</strong> {topnotchResult.game}
-                </div>
-                <div>
-                  <strong>Date:</strong> {topnotchResult.date}
-                </div>
-                <div>
-                  <strong>Time:</strong> {topnotchResult.time}
-                </div>
-                <div>
-                  <strong>Today Result:</strong> {topnotchResult.todayResult || 'WAITING'}
-                </div>
+              <div style={{ fontSize: "16px", fontWeight: "bold", color: "#000" }}>
+                <strong>Location:</strong> {gameOptions.find(g => g._id === topnotchGameId)?.name || 'Unknown'}
+                {gameOptions.find(g => g._id === topnotchGameId)?.time && (
+                  <span style={{ fontSize: "14px", color: "#6b7280", marginLeft: "8px" }}>
+                    ({gameOptions.find(g => g._id === topnotchGameId)?.time})
+                  </span>
+                )}
               </div>
             </div>
           )}
         </div>
 
         {/* Preview Section */}
-        {(selectedIds[0] || selectedIds[1]) && (
+        {(selectedGameIds[0] || selectedGameIds[1]) && (
           <div
             style={{
               backgroundColor: "#fff",
@@ -416,11 +492,11 @@ export default function AdminHighlights() {
             </h2>
             <div style={{ backgroundColor: "#000", color: "#fff", padding: "24px", borderRadius: "8px" }}>
               {[0, 1].map((index) => {
-                const result = getSelectedResult(index)
-                return result ? (
+                const game = getSelectedGame(index)
+                return game ? (
                   <div key={index} style={{ marginBottom: "16px", textAlign: "center" }}>
                     <div style={{ fontSize: "24px", fontWeight: "bold", marginBottom: "8px" }}>
-                      {result.game}
+                      {game.name}
                     </div>
                     <div
                       style={{
@@ -438,32 +514,25 @@ export default function AdminHighlights() {
                   </div>
                 ) : (
                   <div key={index} style={{ marginBottom: "16px", textAlign: "center", color: "#6b7280" }}>
-                    No result selected
+                    No location selected
                   </div>
                 )
               })}
               
               {/* Topnotch Preview */}
-              {topnotchResult && (
+              {topnotchGameId && (
                 <div style={{ marginTop: "24px", padding: "16px", backgroundColor: "#fef3c7", borderRadius: "8px" }}>
                   <div style={{ fontSize: "18px", fontWeight: "bold", marginBottom: "8px", color: "#000" }}>
-                    🏆 Topnotch Result Preview
+                    🏆 Topnotch Location Preview
                   </div>
                   <div style={{ backgroundColor: "#fbbf24", color: "#000", padding: "12px", borderRadius: "6px" }}>
                     <div style={{ fontSize: "18px", fontWeight: "bold", marginBottom: "4px" }}>
-                      {topnotchResult.game}
-                    </div>
-                    <div style={{ fontSize: "12px", marginBottom: "8px" }}>
-                      {topnotchResult.time || ''}
+                      {gameOptions.find(g => g._id === topnotchGameId)?.name || 'Unknown'}
                     </div>
                     <div style={{ fontSize: "22px", fontWeight: "bold" }}>
-                      <span style={{ color: "#16a34a", marginRight: "8px" }}>
-                        {topnotchResult.yesterdayResult || '-'}
-                      </span>
+                      <span style={{ color: "#16a34a", marginRight: "8px" }}>-</span>
                       <span style={{ margin: "0 8px" }}>➡️</span>
-                      <span style={{ color: "#0ea5e9", marginLeft: "8px" }}>
-                        {topnotchResult.todayResult || '-'}
-                      </span>
+                      <span style={{ color: "#0ea5e9", marginLeft: "8px" }}>-</span>
                     </div>
                   </div>
                 </div>
@@ -476,16 +545,16 @@ export default function AdminHighlights() {
         <div style={{ textAlign: "center" }}>
           <button
             onClick={handleSave}
-            disabled={saving || !selectedIds[0] || !selectedIds[1]}
+            disabled={saving || !selectedGameIds[0] || !selectedGameIds[1]}
             style={{
-              backgroundColor: (saving || !selectedIds[0] || !selectedIds[1]) ? "#9ca3af" : "#16a34a",
+              backgroundColor: (saving || !selectedGameIds[0] || !selectedGameIds[1]) ? "#9ca3af" : "#16a34a",
               color: "#fff",
               padding: "12px 32px",
               border: "none",
               borderRadius: "8px",
               fontSize: "16px",
               fontWeight: "bold",
-              cursor: (saving || !selectedIds[0] || !selectedIds[1]) ? "not-allowed" : "pointer",
+              cursor: (saving || !selectedGameIds[0] || !selectedGameIds[1]) ? "not-allowed" : "pointer",
               boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
             }}
           >

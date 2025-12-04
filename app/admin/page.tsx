@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
+import { Toaster as SonnerToaster } from "sonner"
 import AdminHeader from "@/components/admin/admin-header"
 import AdminSidebar from "@/components/admin/admin-sidebar"
 import AdminResults from "@/components/admin/admin-results"
 import AdminHighlights from "@/components/admin/admin-highlights"
 import AdminResultSections from "@/components/admin/admin-result-sections"
+import AdminGameTimes from "@/components/admin/admin-game-times"
 import AdminSocial from "@/components/admin/admin-social"
 import AdminSettings from "@/components/admin/admin-settings"
 import AdminSchedules from "@/components/admin/admin-schedules"
@@ -57,6 +59,8 @@ export default function AdminPage() {
         return <AdminHighlights />
       case "result-sections":
         return <AdminResultSections />
+      case "game-times":
+        return <AdminGameTimes />
       case "social":
         return <AdminSocial />
       case "schedules":
@@ -70,6 +74,7 @@ export default function AdminPage() {
 
   return (
     <div style={{ minHeight: "100vh", backgroundColor: "#f3f4f6" }}>
+      <SonnerToaster position="top-right" richColors />
       <AdminHeader onLogout={handleLogout} onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
 
       <div style={{ display: "flex" }}>

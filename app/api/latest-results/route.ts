@@ -43,8 +43,19 @@ export async function GET() {
     const nowIST = getIndiaTime();
     const today = formatDate();
 
-    // Fetch all games (master list)
-    const games = await db.collection(COLLECTIONS.GAMES).find({}).toArray();
+    // Fetch all active games (master list)
+    const games = await db.collection(COLLECTIONS.GAMES)
+      .find({ isActive: true })
+      .toArray();
+
+    // Fetch game times
+    const gameTimes = await db.collection(COLLECTIONS.GAME_TIMES)
+      .find({})
+      .toArray();
+    const gameTimeMap = new Map<string, string>();
+    gameTimes.forEach((gt: any) => {
+      gameTimeMap.set(gt.game.toUpperCase().trim(), gt.time);
+    });
 
     // Fetch published results for today only
     const resultsToday = await db
@@ -59,15 +70,18 @@ export async function GET() {
     // Build today's results array
     const todaysResults = games.map(game => {
       const result = resultsMap[game.name];
+      const scheduledTime = gameTimeMap.get(game.name.toUpperCase().trim()) || null;
+      
       if (result) {
-        const scheduledTime = buildDate(result.date, result.time);
+        const resultTime = result.time || scheduledTime || null;
+        const scheduledDateTime = resultTime ? buildDate(result.date, resultTime) : null;
         return {
           _id: result._id,
           game: result.game,
-          todayResult: scheduledTime <= nowIST ? result.todayResult || "WAITING..." : "WAITING...",
+          todayResult: scheduledDateTime && scheduledDateTime <= nowIST ? result.todayResult || "WAITING..." : "WAITING...",
           yesterdayResult: result.yesterdayResult || null,
           date: result.date,
-          time: result.time || null,
+          time: resultTime,
           status: result.status || null,
           isEmpty: false,
         };
@@ -78,7 +92,7 @@ export async function GET() {
           todayResult: null,
           yesterdayResult: null,
           date: today,
-          time: null,
+          time: scheduledTime || null,
           status: null,
           isEmpty: true,
         };

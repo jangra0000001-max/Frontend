@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
       }
 
       // Fetch all year charts for the specified year (handle both string and number years)
-      const yearCharts = await db
+    const yearCharts = await db
         .collection(COLLECTIONS.YEAR_CHARTS)
         .find({ 
           $or: [
@@ -74,13 +74,38 @@ export async function GET(request: NextRequest) {
 
       // If current month, read from RESULTS collection instead of YEAR_CHARTS
       if (isCurrentMonth) {
-        // Get all games from yearCharts to know which games to fetch
+        // Get all active games from GAMES collection
+        const allGames = await db.collection(COLLECTIONS.GAMES)
+          .find({ isActive: true })
+          .toArray();
+        
+        // Get all games from yearCharts (for backward compatibility)
         const yearChartGames = yearCharts.map((chart: any) => ({
           key: chart.game?.toLowerCase().replace(/\s+/g, '-').replace(/_/g, '-') || '',
           original: chart.game
         })).filter(g => g.key);
         
-        if (yearChartGames.length > 0) {
+        // Create a combined list of games (from GAMES collection and YEAR_CHARTS)
+        const allGamesMap = new Map<string, string>();
+        allGames.forEach((game: any) => {
+          const normalized = game.name?.toLowerCase().trim() || '';
+          if (normalized) {
+            allGamesMap.set(normalized, game.name);
+          }
+        });
+        yearChartGames.forEach(({ key, original }) => {
+          const normalized = key.toLowerCase().replace(/\s+/g, ' ').trim();
+          if (normalized && !allGamesMap.has(normalized)) {
+            allGamesMap.set(normalized, original);
+          }
+        });
+        
+        const combinedGames = Array.from(allGamesMap.entries()).map(([normalized, original]) => ({
+          key: normalized.replace(/\s+/g, '-').replace(/_/g, '-'),
+          original: original
+        }));
+        
+        if (combinedGames.length > 0) {
           // Normalize game name for matching (lowercase, replace spaces/hyphens consistently)
           const normalizeGameName = (name: string) => {
             return name?.toLowerCase().replace(/\s+/g, ' ').trim() || '';
@@ -121,7 +146,7 @@ export async function GET(request: NextRequest) {
             }
           });
 
-          monthData = yearChartGames.map(({ key, original }) => {
+          monthData = combinedGames.map(({ key, original }) => {
             // Try to find matching game in RESULTS (flexible matching)
             let gameResults: any[] = [];
             const normalizedKey = normalizeGameName(key);
@@ -192,6 +217,25 @@ export async function GET(request: NextRequest) {
         }
       } else if (!isFutureMonth) {
         // Past month: Extract only the selected month's data from chartData (YEAR_CHARTS)
+        // Also include all active games from GAMES collection
+        
+        // Get all active games
+        const allGames = await db.collection(COLLECTIONS.GAMES)
+          .find({ isActive: true })
+          .toArray();
+        
+        // Create map of games that have year chart data
+        const yearChartGamesMap = new Map<string, any>();
+        yearCharts.forEach((chart: any) => {
+          if (chart.game) {
+            const normalized = chart.game.toLowerCase().trim();
+            if (!yearChartGamesMap.has(normalized)) {
+              yearChartGamesMap.set(normalized, chart);
+            }
+          }
+        });
+        
+        // Process year charts that exist
         monthData = yearCharts.map((chart: any) => {
         if (!chart.chartData || !Array.isArray(chart.chartData)) {
           return null;
@@ -249,6 +293,28 @@ export async function GET(request: NextRequest) {
             data: monthResults
           };
         }).filter((item: any) => item !== null);
+        
+        // Add games from GAMES collection that don't have year chart data
+        const existingGamesSet = new Set(monthData.map((item: any) => item.game?.toLowerCase().trim()).filter(Boolean));
+        
+        const daysInMonth = new Date(yearNum, monthNum, 0).getDate();
+        const emptyData = Array.from({ length: daysInMonth }, (_, i) => ({
+          day: String(i + 1).padStart(2, '0'),
+          result: '-'
+        }));
+        
+        allGames.forEach((game: any) => {
+          const gameName = game.name;
+          const normalized = gameName?.toLowerCase().trim();
+          if (normalized && !existingGamesSet.has(normalized) && !yearChartGamesMap.has(normalized)) {
+            monthData.push({
+              game: gameName,
+              year: yearNum,
+              month: monthNum,
+              data: emptyData
+            });
+          }
+        });
       }
       // Future month: monthData stays empty array
 
@@ -269,9 +335,14 @@ export async function GET(request: NextRequest) {
       .sort({ game: 1, year: -1 })
       .toArray();
 
+    // Get all active games to include them in gamesWithYears
+    const allGames = await db.collection(COLLECTIONS.GAMES)
+      .find({ isActive: true })
+      .toArray();
+
     const gamesWithYears: Record<string, number[]> = {};
 
-    allYearCharts.forEach((chart: { game: string; year: number | string }) => {
+    allYearCharts.forEach((chart: any) => {
       if (!chart.game) return;
       const year = typeof chart.year === 'string' ? parseInt(chart.year) : chart.year;
       if (isNaN(year)) return;
@@ -281,6 +352,14 @@ export async function GET(request: NextRequest) {
       }
       if (!gamesWithYears[chart.game].includes(year)) {
         gamesWithYears[chart.game].push(year);
+      }
+    });
+
+    // Add active games that don't have year charts (with current year)
+    const currentYear = new Date().getFullYear();
+    allGames.forEach((game: any) => {
+      if (game.name && !gamesWithYears[game.name]) {
+        gamesWithYears[game.name] = [currentYear];
       }
     });
 

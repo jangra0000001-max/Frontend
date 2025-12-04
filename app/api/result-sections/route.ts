@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDatabase, COLLECTIONS } from '@/lib/mongodb';
+import { verifyToken } from '@/lib/auth';
 
 const INDIA_TIMEZONE = 'Asia/Kolkata';
 const dateFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -13,10 +14,52 @@ function formatDate(date = new Date()) {
   return dateFormatter.format(date);
 }
 
-export async function GET() {
+function formatDateToDDMMYYYY(date: Date) {
+  const d = new Date(date.toLocaleString("en-US", { timeZone: INDIA_TIMEZONE }));
+  const day = String(d.getDate()).padStart(2, '0');
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const year = d.getFullYear();
+  return `${day}/${month}/${year}`;
+}
+
+function getIndiaTime() {
+  return new Date(new Date().toLocaleString("en-US", { timeZone: INDIA_TIMEZONE }));
+}
+
+function buildDate(dateStr: string, timeStr: string) {
+  if (!timeStr || timeStr === "N/A" || !timeStr.trim()) {
+    // If no valid time, return a date far in the future so it's considered "not yet scheduled"
+    return new Date(Date.now() + 365 * 24 * 60 * 60 * 1000); // 1 year in future
+  }
+  
+  const dateParts = dateStr.includes('/') ? dateStr.split("/") : dateStr.split("-").reverse();
+  const [day, month, year] = dateParts;
+  
+  let hours = 0, minutes = 0;
+  const [time, modifier] = timeStr.trim().split(" ");
+  if (time) {
+    const [h, m] = time.split(":").map(Number);
+    hours = modifier === "PM" && h !== 12 ? h + 12 : modifier === "AM" && h === 12 ? 0 : h;
+    minutes = m || 0;
+  }
+  
+  return new Date(
+    new Date(Date.UTC(Number(year), Number(month) - 1, Number(day), hours, minutes)).toLocaleString(
+      "en-US",
+      { timeZone: INDIA_TIMEZONE }
+    )
+  );
+}
+
+export async function GET(request: NextRequest) {
   try {
     const db = await getDatabase();
-    const today = formatDate();
+    const today = formatDateToDDMMYYYY(new Date());
+    
+    // Check if user is admin
+    const user = verifyToken(request);
+    const isAdmin = user?.role === 'admin';
+    const nowIST = getIndiaTime();
 
     const sections = await db.collection(COLLECTIONS.RESULT_SECTIONS)
       .findOne({ type: 'main_sections' });
@@ -30,6 +73,14 @@ export async function GET() {
         },
       });
     }
+
+    const gameTimes = await db.collection(COLLECTIONS.GAME_TIMES)
+      .find({})
+      .toArray();
+    const gameTimeMap = new Map<string, string>();
+    gameTimes.forEach((gt: any) => {
+      gameTimeMap.set(gt.game.toUpperCase().trim(), gt.time);
+    });
 
     async function getResults(part: string) {
       const ids = sections[part] || [];
@@ -47,7 +98,7 @@ export async function GET() {
       const gameNames = Array.from(gameOrderMap.keys());
       if (gameNames.length === 0) return [];
       
-      const yesterdayDate = formatDate(new Date(Date.now() - 24 * 60 * 60 * 1000));
+      const yesterdayDate = formatDateToDDMMYYYY(new Date(Date.now() - 24 * 60 * 60 * 1000));
       
       // Fetch today's results
       const todaysResults = await db.collection(COLLECTIONS.RESULTS)
@@ -66,11 +117,37 @@ export async function GET() {
       const finalResults = gameNames.map(game => {
         const todayResult = todaysMap.get(game);
         const yesterdayResult = yesterdaysMap.get(game);
+        const scheduledTime = gameTimeMap.get(game.toUpperCase().trim()) || null;
         
-        // Use today's result if available, otherwise create empty entry
+        // Use today's result if available
         if (todayResult) {
+          let todayResultValue = todayResult.todayResult;
+          const resultTime = todayResult.time || scheduledTime || null;
+          
+          // If not admin, check if scheduled time has passed
+          if (!isAdmin && todayResultValue !== null && todayResultValue !== undefined) {
+            const timeToCheck = resultTime || '';
+            const scheduledDateTime = buildDate(todayResult.date, timeToCheck);
+            const hasTimePassed = scheduledDateTime <= nowIST;
+            
+            // Only show result if scheduled time has passed and result is valid
+            if (!hasTimePassed) {
+              // Time hasn't passed, don't show the result value
+              todayResultValue = null;
+            } else {
+              // Time has passed, validate the result value
+              const resultValue = String(todayResultValue).trim();
+              if (resultValue === 'WAITING...' || resultValue === '--' || resultValue === 'N/A' || !resultValue) {
+                todayResultValue = null;
+              }
+            }
+          }
+          // If admin, show all results regardless of time
+          
           return {
             ...todayResult,
+            todayResult: todayResultValue,
+            time: resultTime,
             // Override yesterdayResult with actual yesterday's result
             yesterdayResult: yesterdayResult?.todayResult || todayResult.yesterdayResult || null
           };
@@ -82,7 +159,7 @@ export async function GET() {
           game,
           yesterdayResult: yesterdayResult?.todayResult || null,
           todayResult: null,
-          time: null,
+          time: scheduledTime || null,
           date: today,
           status: null,
           isEmpty: true,
@@ -103,6 +180,7 @@ export async function GET() {
       },
     });
   } catch (error) {
+    console.error('Error fetching result sections:', error);
     return NextResponse.json({ success: false, error: 'Failed to fetch result sections' }, { status: 500 });
   }
 }

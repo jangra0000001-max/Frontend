@@ -73,24 +73,12 @@ function ScheduleCard({ name, times, rate, whatsapp, companyTagline }) {
 export default function ScheduleCards({ data }) {
     const [schedules, setSchedules] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [companyTagline, setCompanyTagline] = useState("---मोती सट्टा कंपनी का No 1 खाईवाल---");
+    // Use settings from props if available, otherwise fallback to default
+    const companyTagline = data?.settings?.companyTagline || "---मोती सट्टा कंपनी का No 1 खाईवाल---";
 
     useEffect(() => {
         fetchScheduleCards();
-        fetchCompanyTagline();
     }, []);
-
-    const fetchCompanyTagline = async () => {
-        try {
-            const response = await fetch('/api/latest-settings');
-            const result = await response.json();
-            if (result.success && result.data.companyTagline) {
-                setCompanyTagline(result.data.companyTagline);
-            }
-        } catch (error) {
-            console.error('Error fetching company tagline:', error);
-        }
-    };
 
     const fetchScheduleCards = async () => {
         try {

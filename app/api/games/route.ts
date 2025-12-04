@@ -33,15 +33,43 @@ export async function GET() {
         .sort({ name: 1 })
         .toArray()
 
+      // Fetch game times and create a map
+      const gameTimes = await db.collection(COLLECTIONS.GAME_TIMES)
+        .find({})
+        .toArray()
+      const timesMap = new Map<string, string>()
+      gameTimes.forEach((gt: any) => {
+        timesMap.set(gt.game, gt.time)
+      })
+
       return NextResponse.json({ 
         success: true, 
-        data: allGames.map(g => g.name)
+        data: allGames.map(g => ({
+          _id: g._id.toString(),
+          name: g.name,
+          time: timesMap.get(g.name) || null
+        }))
       })
     }
 
+    // Fetch game times and create a map
+    const gameTimes = await db.collection(COLLECTIONS.GAME_TIMES)
+      .find({})
+      .toArray()
+    const timesMap = new Map<string, string>()
+    gameTimes.forEach((gt: any) => {
+      timesMap.set(gt.game, gt.time)
+    })
+
+    // Return games with _id and time
+    const activeGames = games.filter(g => g.isActive)
     return NextResponse.json({ 
       success: true, 
-      data: games.filter(g => g.isActive).map(g => g.name)
+      data: activeGames.map(g => ({
+        _id: g._id.toString(),
+        name: g.name,
+        time: timesMap.get(g.name) || null
+      }))
     })
   } catch (error) {
     console.error('Error fetching games:', error)

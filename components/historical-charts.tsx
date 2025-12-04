@@ -7,22 +7,6 @@ interface HistoricalChartsProps {
   } | null
 }
 
-// Game columns in order
-const gameColumns = [
-  "SADAR BAZAR",
-  "GWALIOR",
-  "DELHI MATKA",
-  "DELHI BAZAR",
-  "SHRI GANESH",
-  "AGRA",
-  "FARIDABAD",
-  "ALWAR",
-  "GAZIABAD",
-  "DWARKA",
-  "GALI",
-  "HR SATTA"
-];
-
 export default function HistoricalCharts({ data }: HistoricalChartsProps) {
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth() + 1); // 1-12
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
@@ -63,22 +47,45 @@ export default function HistoricalCharts({ data }: HistoricalChartsProps) {
 
   // Fetch gamesWithYears on initial load if not provided
   useEffect(() => {
+    // If gamesWithYears is already provided in props, use it
+    if (data?.gamesWithYears && Object.keys(data.gamesWithYears).length > 0) {
+      setGamesWithYears(data.gamesWithYears);
+      return;
+    }
+
+    // Only fetch if not provided and component is visible (not lazy loaded yet)
     const fetchGamesWithYears = async () => {
-      if (!data?.gamesWithYears || Object.keys(data.gamesWithYears).length === 0) {
-        try {
-          const response = await fetch('/api/latest-yearcharts');
-          const result = await response.json();
-          if (result.success && result.data.gamesWithYears) {
-            setGamesWithYears(result.data.gamesWithYears);
-          }
-        } catch (error) {
-          console.error("Error fetching games with years:", error);
+      try {
+        const response = await fetch('/api/latest-yearcharts');
+        const result = await response.json();
+        if (result.success && result.data.gamesWithYears) {
+          setGamesWithYears(result.data.gamesWithYears);
         }
+      } catch (error) {
+        console.error("Error fetching games with years:", error);
       }
     };
 
     fetchGamesWithYears();
   }, [data?.gamesWithYears]);
+
+  // Get dynamic game columns from the API data
+  const gameColumns = useMemo(() => {
+    if (!monthData || monthData.length === 0) {
+      return [];
+    }
+    
+    // Extract all unique game names from monthData and sort them alphabetically
+    const games = monthData
+      .map((gameMonthData: any) => {
+        const gameNameRaw = gameMonthData.game?.toString().trim() || '';
+        return gameNameRaw.toUpperCase();
+      })
+      .filter((game: string) => game.length > 0);
+    
+    // Remove duplicates and sort
+    return Array.from(new Set(games)).sort((a, b) => a.localeCompare(b));
+  }, [monthData]);
 
   // Process API data and group by date
   const historicalData = useMemo(() => {
@@ -96,14 +103,9 @@ export default function HistoricalCharts({ data }: HistoricalChartsProps) {
           return;
         }
 
-        // Normalize game name to match gameColumns
+        // Normalize game name
         const gameNameRaw = gameMonthData.game?.toString().trim() || '';
         const gameName = gameNameRaw.toUpperCase();
-        
-        // Only process if game is in our expected columns
-        if (!gameColumns.includes(gameName)) {
-          return;
-        }
 
         const monthNum = selectedMonth;
 
@@ -114,12 +116,12 @@ export default function HistoricalCharts({ data }: HistoricalChartsProps) {
           const dayStr = typeof item.day === 'string' ? item.day : item.day.toString();
           const day = dayStr.padStart(2, '0');
           const dateKey = `${day}-${monthNum.toString().padStart(2, '0')}`;
-
-          if (!dateMap.has(dateKey)) {
-            dateMap.set(dateKey, { date: dateKey });
-          }
-
-          const row = dateMap.get(dateKey)!;
+        
+        if (!dateMap.has(dateKey)) {
+          dateMap.set(dateKey, { date: dateKey });
+        }
+        
+        const row = dateMap.get(dateKey)!;
           // Handle result - could be string, number, or null/undefined
           let result = '-';
           if (item.result !== null && item.result !== undefined && item.result !== '-' && item.result !== '') {

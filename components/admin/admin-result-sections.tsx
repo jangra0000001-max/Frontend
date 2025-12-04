@@ -42,7 +42,14 @@ export default function AdminResultSections() {
   const fetchSections = async () => {
     try {
       setLoading(true)
-      const response = await fetch('/api/result-sections')
+      // Get auth token for admin access
+      const token = localStorage.getItem('satta_auth_token')
+      const headers: HeadersInit = { 'Content-Type': 'application/json' }
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`
+      }
+      
+      const response = await fetch('/api/result-sections', { headers })
       const result = await response.json()
       if (result.success) {
         setPart1Results(result.data.part1Results || [])
@@ -62,9 +69,16 @@ export default function AdminResultSections() {
 
     try {
       setSaving(true)
+      // Get auth token for admin access
+      const token = localStorage.getItem('satta_auth_token')
+      const headers: HeadersInit = { 'Content-Type': 'application/json' }
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`
+      }
+      
       const response = await fetch('/api/result-sections', {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           part,
           resultIds

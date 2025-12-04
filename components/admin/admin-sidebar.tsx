@@ -12,6 +12,7 @@ export default function AdminSidebar({ activeTab, setActiveTab, isOpen, onClose 
     { id: "results", label: "Manage Results", icon: "🎯" },
     { id: "highlights", label: "Highlight Tab", icon: "⭐" },
     { id: "result-sections", label: "Result Sections", icon: "📊" },
+    { id: "game-times", label: "Location Times", icon: "⏰" },
     { id: "social", label: "Social Media", icon: "📱" },
     { id: "schedules", label: "Schedules", icon: "📅" },
     { id: "settings", label: "Settings", icon: "⚙️" },

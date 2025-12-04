@@ -1,5 +1,5 @@
 "use client"
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Header from "@/components/header"
 import LiveResults from "@/components/live-results"
 import Schedule from "@/components/schedule"
@@ -34,100 +34,25 @@ export default function Home() {
     latestResults: true,
     socialLinks: true,
     settings: true,
-    schedules: true,
-    yearCharts: true
+    schedules: false,
+    yearCharts: false
   })
   const [refreshing, setRefreshing] = useState(false)
 
-  useEffect(() => {
-    fetchDataInPriority()
-  }, [])
+  const fetchedFlags = useRef({
+    schedules: false,
+    resultsTables: false,
+    gameSchedule: false,
+    historicalCharts: false
+  })
 
-  const handleRefresh = async () => {
-    setRefreshing(true)
-    // Reset all loading states
-    setLoadingStates({
-      latestResults: true,
-      socialLinks: true,
-      settings: true,
-      schedules: true,
-      yearCharts: true
-    })
-    await fetchDataInPriority()
-    setRefreshing(false)
-  }
+  const scheduleRef = useRef<HTMLDivElement>(null)
+  const resultsTablesRef = useRef<HTMLDivElement>(null)
+  const gameScheduleRef = useRef<HTMLDivElement>(null)
+  const historicalChartsRef = useRef<HTMLDivElement>(null)
 
-  const fetchDataInPriority = async () => {
-    // 1. Fetch latestResults first (highest priority)
-    try {
-      const resultsRes = await fetch('/api/latest-results')
-      const resultsData = await resultsRes.json()
-      if (resultsData.success) {
-        setData(prev => ({
-          todaysResults: resultsData.data.todaysResults,
-          yesterdaysResults: resultsData.data.yesterdaysResults,
-          latestResults: resultsData.data.latestResults,
-          socialLinks: prev?.socialLinks || [],
-          settings: prev?.settings || {},
-          schedules: prev?.schedules || [],
-          yearCharts: prev?.yearCharts || [],
-          gamesWithYears: prev?.gamesWithYears || {},
-          stats: prev?.stats || {}
-        }))
-      }
-    } catch (error) {
-      console.error('Error fetching latest results:', error)
-    } finally {
-      setLoadingStates(prev => ({ ...prev, latestResults: false }))
-    }
-
-    // 2. Fetch socialLinks second
-    try {
-      const socialRes = await fetch('/api/social')
-      const socialData = await socialRes.json()
-      if (socialData.success) {
-        setData(prev => ({
-          todaysResults: prev?.todaysResults || [],
-          yesterdaysResults: prev?.yesterdaysResults || [],
-          latestResults: prev?.latestResults || [],
-          socialLinks: socialData.data,
-          settings: prev?.settings || {},
-          schedules: prev?.schedules || [],
-          yearCharts: prev?.yearCharts || [],
-          gamesWithYears: prev?.gamesWithYears || {},
-          stats: prev?.stats || {}
-        }))
-      }
-    } catch (error) {
-      console.error('Error fetching social links:', error)
-    } finally {
-      setLoadingStates(prev => ({ ...prev, socialLinks: false }))
-    }
-
-    // 3. Fetch settings third
-    try {
-      const settingsRes = await fetch('/api/latest-settings')
-      const settingsData = await settingsRes.json()
-      if (settingsData.success) {
-        setData(prev => ({
-          todaysResults: prev?.todaysResults || [],
-          yesterdaysResults: prev?.yesterdaysResults || [],
-          latestResults: prev?.latestResults || [],
-          socialLinks: prev?.socialLinks || [],
-          settings: settingsData.data,
-          schedules: prev?.schedules || [],
-          yearCharts: prev?.yearCharts || [],
-          gamesWithYears: prev?.gamesWithYears || {},
-          stats: prev?.stats || {}
-        }))
-      }
-    } catch (error) {
-      console.error('Error fetching settings:', error)
-    } finally {
-      setLoadingStates(prev => ({ ...prev, settings: false }))
-    }
-
-    // 4. Fetch schedules fourth
+  const fetchSchedules = async () => {
+    setLoadingStates(prev => ({ ...prev, schedules: true }))
     try {
       const schedulesRes = await fetch('/api/latest-schedules')
       const schedulesData = await schedulesRes.json()
@@ -149,8 +74,10 @@ export default function Home() {
     } finally {
       setLoadingStates(prev => ({ ...prev, schedules: false }))
     }
+  }
 
-    // 5. Fetch gamesWithYears only (for dropdowns - lightweight)
+  const fetchYearCharts = async () => {
+    setLoadingStates(prev => ({ ...prev, yearCharts: true }))
     try {
       const chartsRes = await fetch('/api/latest-yearcharts')
       const chartsData = await chartsRes.json()
@@ -174,49 +101,189 @@ export default function Home() {
     }
   }
 
+  useEffect(() => {
+    fetchEssentialData()
+  }, [])
+
+  useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: '200px',
+      threshold: 0.1
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const targetId = entry.target.getAttribute('data-section-id')
+          
+          if (targetId === 'schedules' && !fetchedFlags.current.schedules) {
+            fetchedFlags.current.schedules = true
+            fetchSchedules()
+          } else if (targetId === 'resultsTables' && !fetchedFlags.current.resultsTables) {
+            fetchedFlags.current.resultsTables = true
+            // Results tables data already loaded, no API call needed
+            setLoadingStates(prev => ({ ...prev, latestResults: false }))
+          } else if (targetId === 'gameSchedule' && !fetchedFlags.current.gameSchedule) {
+            fetchedFlags.current.gameSchedule = true
+            if (!fetchedFlags.current.schedules) {
+              fetchedFlags.current.schedules = true
+              fetchSchedules()
+            }
+          } else if (targetId === 'historicalCharts' && !fetchedFlags.current.historicalCharts) {
+            fetchedFlags.current.historicalCharts = true
+            fetchYearCharts()
+          }
+        }
+      })
+    }, observerOptions)
+
+    const timeoutId = setTimeout(() => {
+      if (scheduleRef.current) observer.observe(scheduleRef.current)
+      if (resultsTablesRef.current) observer.observe(resultsTablesRef.current)
+      if (gameScheduleRef.current) observer.observe(gameScheduleRef.current)
+      if (historicalChartsRef.current) observer.observe(historicalChartsRef.current)
+    }, 100)
+
+    return () => {
+      clearTimeout(timeoutId)
+      observer.disconnect()
+    }
+    // Only run once on mount - don't re-run when data changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const fetchEssentialData = async () => {
+    try {
+      const settingsRes = await fetch('/api/latest-settings')
+      const settingsData = await settingsRes.json()
+      if (settingsData.success) {
+        setData(prev => ({
+          todaysResults: prev?.todaysResults || [],
+          yesterdaysResults: prev?.yesterdaysResults || [],
+          latestResults: prev?.latestResults || [],
+          socialLinks: prev?.socialLinks || [],
+          settings: settingsData.data,
+          schedules: prev?.schedules || [],
+          yearCharts: prev?.yearCharts || [],
+          gamesWithYears: prev?.gamesWithYears || {},
+          stats: prev?.stats || {}
+        }))
+      }
+    } catch (error) {
+      console.error('Error fetching settings:', error)
+    } finally {
+      setLoadingStates(prev => ({ ...prev, settings: false }))
+    }
+
+    try {
+      const socialRes = await fetch('/api/social')
+      const socialData = await socialRes.json()
+      if (socialData.success) {
+        setData(prev => ({
+          todaysResults: prev?.todaysResults || [],
+          yesterdaysResults: prev?.yesterdaysResults || [],
+          latestResults: prev?.latestResults || [],
+          socialLinks: socialData.data,
+          settings: prev?.settings || {},
+          schedules: prev?.schedules || [],
+          yearCharts: prev?.yearCharts || [],
+          gamesWithYears: prev?.gamesWithYears || {},
+          stats: prev?.stats || {}
+        }))
+      }
+    } catch (error) {
+      console.error('Error fetching social links:', error)
+    } finally {
+      setLoadingStates(prev => ({ ...prev, socialLinks: false }))
+    }
+
+    try {
+      const resultsRes = await fetch('/api/latest-results')
+      const resultsData = await resultsRes.json()
+      if (resultsData.success) {
+        setData(prev => ({
+          todaysResults: resultsData.data.todaysResults,
+          yesterdaysResults: resultsData.data.yesterdaysResults,
+          latestResults: resultsData.data.latestResults,
+          socialLinks: prev?.socialLinks || [],
+          settings: prev?.settings || {},
+          schedules: prev?.schedules || [],
+          yearCharts: prev?.yearCharts || [],
+          gamesWithYears: prev?.gamesWithYears || {},
+          stats: prev?.stats || {}
+        }))
+      }
+    } catch (error) {
+      console.error('Error fetching latest results:', error)
+    } finally {
+      setLoadingStates(prev => ({ ...prev, latestResults: false }))
+    }
+  }
+
+  const handleRefresh = async () => {
+    setRefreshing(true)
+    fetchedFlags.current = {
+      schedules: false,
+      resultsTables: false,
+      gameSchedule: false,
+      historicalCharts: false
+    }
+    setLoadingStates({
+      latestResults: true,
+      socialLinks: true,
+      settings: true,
+      schedules: false,
+      yearCharts: false
+    })
+    await fetchEssentialData()
+    setRefreshing(false)
+  }
+
   return (
     <div style={{ backgroundColor: "#ffffff", minHeight: "100vh" }}>
       <Header settings={data?.settings} />
-      
-      {/* Live Results - Show skeleton while loading */}
       {loadingStates.latestResults ? (
         <LiveResultsSkeleton />
       ) : (
         <LiveResults data={data} />
       )}
 
-      {/* Schedule - Show skeleton while loading */}
+      <div ref={scheduleRef} data-section-id="schedules">
       {loadingStates.schedules ? (
         <ScheduleSkeleton />
       ) : (
-        <Schedule data={data} />
+          <Schedule data={{ ...data, settings: data?.settings }} />
       )}
+      </div>
 
-      {/* Results Tables - Show skeleton while loading */}
-      {loadingStates.latestResults ? (
+      <div ref={resultsTablesRef} data-section-id="resultsTables">
+        {loadingStates.latestResults && !data?.todaysResults ? (
         <ResultsTablesSkeleton />
       ) : (
         <ResultsTables data={data} />
       )}
+      </div>
 
-      {/* Game Schedule - Show skeleton while loading */}
+      <div ref={gameScheduleRef} data-section-id="gameSchedule">
       {loadingStates.schedules ? (
         <GameScheduleSkeleton />
       ) : (
         <GameSchedule data={data} />
       )}
+      </div>
 
-      {/* Historical Charts - Show skeleton while loading (fetched last) */}
+      <div ref={historicalChartsRef} data-section-id="historicalCharts">
       {loadingStates.yearCharts ? (
         <HistoricalChartsSkeleton />
       ) : (
         <HistoricalCharts data={data} />
       )}
+      </div>
 
       <ImportantNotices settings={data?.settings} />
       <Footer settings={data?.settings} />
 
-      {/* Refresh Button - Fixed Bottom Right */}
       <button
         onClick={handleRefresh}
         disabled={refreshing || Object.values(loadingStates).some(loading => loading)}
@@ -271,7 +338,6 @@ export default function Home() {
         </div>
       </button>
 
-      {/* Add CSS for spin animation */}
       <style dangerouslySetInnerHTML={{
         __html: `
           @keyframes spin {

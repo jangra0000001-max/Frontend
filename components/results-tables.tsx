@@ -126,9 +126,9 @@ export default function ResultsPage({ data }: ResultsTablesProps) {
       }
 
       return {
-        name: result.game || "N/A",
-        time: result.time || "N/A",
-        yesterday: result.yesterdayResult || "N/A",
+      name: result.game || "N/A",
+      time: result.time || "N/A",
+      yesterday: result.yesterdayResult || "N/A",
         today: todayValue
       }
     })
@@ -158,10 +158,10 @@ export default function ResultsPage({ data }: ResultsTablesProps) {
   return (
     <div className="min-h-screen bg-yellow-50 py-3">
       {tableOneData.length > 0 && (
-        <TableComponent title="📊 आज के नतीजे - भाग 1" data={tableOneData} />
+      <TableComponent title="📊 आज के नतीजे - भाग 1" data={tableOneData} />
       )}
       {tableTwoData.length > 0 && (
-        <TableComponent title="📊 आज के नतीजे - भाग 2" data={tableTwoData} />
+      <TableComponent title="📊 आज के नतीजे - भाग 2" data={tableTwoData} />
       )}
     </div>
   );
