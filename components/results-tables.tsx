@@ -111,12 +111,41 @@ export default function ResultsPage({ data }: ResultsTablesProps) {
     }
   }
 
+  // Helper function to check if result time has passed
+  const isResultLive = (timeStr: string | null | undefined) => {
+    if (!timeStr) return true;
+    try {
+      const timeString = String(timeStr).trim().replace(/\s+/g, ' ').toUpperCase();
+      const match = timeString.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/);
+      if (!match) return true;
+
+      let [_, hours, minutes, period] = match;
+      let h = parseInt(hours);
+      const m = parseInt(minutes);
+
+      if (period === 'PM' && h !== 12) h += 12;
+      if (period === 'AM' && h === 12) h = 0;
+
+      const now = new Date();
+      // Use IST time for comparison
+      const istDate = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+      const resultDate = new Date(istDate);
+      resultDate.setHours(h, m, 0, 0);
+
+      return istDate >= resultDate;
+    } catch (error) {
+      return true;
+    }
+  };
+
   // Convert database results to table format
   const convertToTableData = (results: any[]) => {
     return results.map(result => {
       // Determine today's result display value
       let todayValue = "WAIT-YELLOW"
-      if (result.todayResult) {
+      const timePassed = isResultLive(result.time);
+
+      if (result.todayResult && timePassed) {
         const trimmed = result.todayResult.trim()
         if (trimmed && trimmed !== 'WAITING...' && trimmed !== '--' && trimmed !== 'N/A') {
           todayValue = trimmed
@@ -126,9 +155,9 @@ export default function ResultsPage({ data }: ResultsTablesProps) {
       }
 
       return {
-      name: result.game || "N/A",
-      time: result.time || "N/A",
-      yesterday: result.yesterdayResult || "N/A",
+        name: result.game || "N/A",
+        time: result.time || "N/A",
+        yesterday: result.yesterdayResult || "N/A",
         today: todayValue
       }
     })
@@ -158,10 +187,10 @@ export default function ResultsPage({ data }: ResultsTablesProps) {
   return (
     <div className="min-h-screen bg-yellow-50 py-3">
       {tableOneData.length > 0 && (
-      <TableComponent title="📊 आज के नतीजे - भाग 1" data={tableOneData} />
+        <TableComponent title="📊 आज के नतीजे - भाग 1" data={tableOneData} />
       )}
       {tableTwoData.length > 0 && (
-      <TableComponent title="📊 आज के नतीजे - भाग 2" data={tableTwoData} />
+        <TableComponent title="📊 आज के नतीजे - भाग 2" data={tableTwoData} />
       )}
     </div>
   );

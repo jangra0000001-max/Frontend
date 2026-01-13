@@ -16,24 +16,54 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
   const [highlightedResults, setHighlightedResults] = useState<any[]>([]);
   const [topnotchResult, setTopnotchResult] = useState<any>(null);
 
+  // Helper function to check if result time has passed
+  const isResultLive = (timeStr: string | null | undefined) => {
+    if (!timeStr) return true;
+    try {
+      const timeString = String(timeStr).trim().replace(/\s+/g, ' ').toUpperCase();
+      const match = timeString.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/);
+      if (!match) return true;
+
+      let [_, hours, minutes, period] = match;
+      let h = parseInt(hours);
+      const m = parseInt(minutes);
+
+      if (period === 'PM' && h !== 12) h += 12;
+      if (period === 'AM' && h === 12) h = 0;
+
+      const now = new Date();
+      // Use IST time for comparison
+      const istDate = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+      const resultDate = new Date(istDate);
+      resultDate.setHours(h, m, 0, 0);
+
+      // If existing time is considerably in the future (e.g. > 12 hours), it might be a logic edge case, 
+      // but for daily games, simple comparison usually works.
+      // We assume results are for the "current" day relevant to the user.
+      return istDate >= resultDate;
+    } catch (error) {
+      return true;
+    }
+  };
+
   useEffect(() => {
     const updateDateTime = () => {
       const now = new Date();
       const formatted = now
         .toLocaleString("en-US", {
-          month: "long",  
-          day: "numeric", 
-          year: "numeric", 
+          month: "long",
+          day: "numeric",
+          year: "numeric",
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit",
-          hour12: true, 
+          hour12: true,
         })
-        .replace(",", ""); 
+        .replace(",", "");
       setCurrentDateTime(formatted);
     };
     updateDateTime();
-    const timer = setInterval(updateDateTime, 1000); 
+    const timer = setInterval(updateDateTime, 1000);
     return () => clearInterval(timer);
   }, []);
 
@@ -49,7 +79,7 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
       const result = await response.json();
       if (result.success) {
         if (result.data.results && result.data.results.length > 0) {
-        setHighlightedResults(result.data.results);
+          setHighlightedResults(result.data.results);
         }
         // Set topnotch result if available
         if (result.data.topnotch) {
@@ -65,7 +95,7 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
   };
 
   // Use highlighted results if available, otherwise fallback to first 2 from todaysResults
-  const displayResults = highlightedResults.length > 0 
+  const displayResults = highlightedResults.length > 0
     ? highlightedResults.slice(0, 2)
     : (data?.todaysResults?.slice(0, 2) || []);
 
@@ -80,23 +110,24 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
           {/* Show highlighted games with results or waiting */}
           {displayResults.map((result, index) => {
             const resultValue = String(result.todayResult || '').trim();
-            const hasResult = resultValue && 
-              resultValue !== 'WAITING...' && 
-              resultValue !== '--' && 
+            const timePassed = isResultLive(result.time);
+            const hasResult = timePassed && resultValue &&
+              resultValue !== 'WAITING...' &&
+              resultValue !== '--' &&
               resultValue !== 'N/A' &&
               resultValue !== 'null' &&
               resultValue !== 'undefined';
-            
+
             return (
-            <div key={result._id || result.id || index}>
-              <div className="text-3xl font-bold mb-2 tracking-wider">{result.game}</div>
+              <div key={result._id || result.id || index}>
+                <div className="text-3xl font-bold mb-2 tracking-wider">{result.game}</div>
                 {hasResult ? (
                   <div className="bg-green-600 text-white font-bold w-[70px] mx-auto rounded-xl text-lg mb-5 py-1.5">
                     {resultValue}
                   </div>
                 ) : (
-              <div className="bg-red-600 text-white font-bold w-[70px] mx-auto rounded-xl text-lg mb-5 py-1.5">
-                WAIT
+                  <div className="bg-red-600 text-white font-bold w-[70px] mx-auto rounded-xl text-lg mb-5 py-1.5">
+                    WAIT
                   </div>
                 )}
               </div>
@@ -120,7 +151,7 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
               </span>
               <span className="text-blue-600 mx-1.5">➡️</span>
               <span className="text-sky-500 font-bold ml-1.5">
-                {topnotchResult.todayResult || 'WAITING...'}
+                {isResultLive(topnotchResult.time) ? (topnotchResult.todayResult || 'WAITING...') : 'WAITING...'}
               </span>
             </div>
           </div>
@@ -136,7 +167,9 @@ export default function SattaStyleResults({ data }: LiveResultsProps) {
             <div className="text-[28px] mb-2.5">
               <span className="text-green-600 font-bold mr-1.5">{data.latestResults[0].yesterdayResult}</span>
               <span className="text-blue-600 mx-1.5">➡️</span>
-              <span className="text-sky-500 font-bold ml-1.5">{data.latestResults[0].todayResult}</span>
+              <span className="text-sky-500 font-bold ml-1.5">
+                {isResultLive(data.latestResults[0].time) ? data.latestResults[0].todayResult : (data.latestResults[0].todayResult === 'WAITING...' ? 'WAITING...' : 'WAITING...')}
+              </span>
             </div>
           </div>
         )}

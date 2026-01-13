@@ -58,7 +58,7 @@ export default function AdminResults() {
   const [loading, setLoading] = useState(true)
   const [gameOptions, setGameOptions] = useState<string[]>([])
   const [newGameName, setNewGameName] = useState("")
-  const [showAddGame, setShowAddGame] = useState(false)
+  const [newGameTime, setNewGameTime] = useState("")
   const [addingGame, setAddingGame] = useState(false)
   const [gameTimes, setGameTimes] = useState<Map<string, string>>(new Map())
 
@@ -112,7 +112,7 @@ export default function AdminResults() {
     recentResults.forEach((result) => {
       const game = result.game
       if (!game) return // Skip if no game name
-      
+
       if (!gameMap.has(game)) {
         gameMap.set(game, {
           game,
@@ -148,7 +148,7 @@ export default function AdminResults() {
     })
 
     // Convert map to array and sort by game name
-    const aggregatedResults = Array.from(gameMap.values()).sort((a, b) => 
+    const aggregatedResults = Array.from(gameMap.values()).sort((a, b) =>
       a.game.localeCompare(b.game)
     )
 
@@ -161,7 +161,7 @@ export default function AdminResults() {
       const result = await response.json()
       if (result.success) {
         // Handle both old format (strings) and new format (objects with _id, name, time)
-        const games = result.data.map((item: any) => 
+        const games = result.data.map((item: any) =>
           typeof item === 'string' ? item : item.name
         )
         setGameOptions(games)
@@ -170,8 +170,8 @@ export default function AdminResults() {
       console.error('Error fetching games:', error)
       // Fallback to default games
       setGameOptions([
-        "SADAR BAZAR", "GWALIOR", "DELHI MATKA", "SHRI GANESH", "AGRA", 
-        "FARIDABAD", "ALWAR", "GAZIABAD", "DWARKA", "GALI", "DISAWAR", 
+        "SADAR BAZAR", "GWALIOR", "DELHI MATKA", "SHRI GANESH", "AGRA",
+        "FARIDABAD", "ALWAR", "GAZIABAD", "DWARKA", "GALI", "DISAWAR",
         "GHAZIABAD", "DELHI BAZAAR", "TAJ", "NEW DELHI"
       ])
     }
@@ -182,21 +182,22 @@ export default function AdminResults() {
       const response = await fetch('/api/game-times')
       const result = await response.json()
       const timesMap = new Map<string, string>()
-      
+
       if (result.success && result.data.length > 0) {
         // Use saved times from database
         result.data.forEach((gt: any) => {
           timesMap.set(gt.game, gt.time)
         })
       }
-      
+
       setGameTimes(timesMap)
     } catch (error) {
       console.error('Error fetching game times:', error)
     }
   }
 
-  const handleAddNewGame = async () => {
+  const handleAddNewGame = async (e: React.FormEvent) => {
+    e.preventDefault()
     if (!newGameName.trim()) {
       toast.error("Please enter a game name!")
       return
@@ -204,6 +205,8 @@ export default function AdminResults() {
 
     try {
       setAddingGame(true)
+
+      // 1. Create the game
       const response = await fetch('/api/games', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -211,12 +214,31 @@ export default function AdminResults() {
       })
 
       const result = await response.json()
+
       if (result.success) {
+        // 2. If time is provided, save it
+        if (newGameTime) {
+          try {
+            await fetch('/api/game-times', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                game: newGameName.trim(),
+                time: newGameTime
+              })
+            })
+          } catch (timeError) {
+            console.error('Error saving game time:', timeError)
+            toast.error('Game created but failed to save time')
+          }
+        }
+
         setNewResult({ ...newResult, game: result.data })
         setNewGameName("")
-        setShowAddGame(false)
-        toast.success("Game added successfully!")
+        setNewGameTime("")
+        toast.success("Location/Game created successfully!")
         await fetchGames()
+        await fetchGameTimes()
       } else {
         toast.error(result.error || "An error occurred")
       }
@@ -370,14 +392,14 @@ export default function AdminResults() {
     if (!timeStr) return "";
     const match = timeStr.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
     if (!match) return "";
-    
+
     let hours = parseInt(match[1]);
     const minutes = match[2];
     const ampm = match[3].toUpperCase();
-    
+
     if (ampm === "PM" && hours !== 12) hours += 12;
     if (ampm === "AM" && hours === 12) hours = 0;
-    
+
     return `${hours.toString().padStart(2, '0')}:${minutes}`;
   }
 
@@ -385,11 +407,11 @@ export default function AdminResults() {
     if (!dateStr) return "";
     const parts = dateStr.split('/');
     if (parts.length !== 3) return "";
-    
+
     const day = parts[0].padStart(2, '0');
     const month = parts[1].padStart(2, '0');
     const year = parts[2];
-    
+
     return `${year}-${month}-${day}`;
   }
 
@@ -402,6 +424,98 @@ export default function AdminResults() {
         <p style={{ color: "#6b7280", fontSize: "16px" }}>
           Add new results and manage existing ones. All changes will be reflected on the main website immediately.
         </p>
+      </div>
+
+      {/* Add New Game Section */}
+      <div
+        className="admin-form-container"
+        style={{
+          backgroundColor: "#fff",
+          padding: "24px",
+          borderRadius: "12px",
+          border: "3px solid #000",
+          boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
+          marginBottom: "32px",
+        }}
+      >
+        <h2 style={{ fontSize: "20px", fontWeight: "bold", color: "#000", marginBottom: "16px" }}>
+          🏢 Add New Location / Game
+        </h2>
+        <form onSubmit={handleAddNewGame} style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "end" }}>
+          <div style={{ flex: "1 1 300px" }}>
+            <label style={{ display: "block", fontSize: "14px", fontWeight: "bold", color: "#374151", marginBottom: "4px" }}>
+              Location Name
+            </label>
+            <input
+              type="text"
+              value={newGameName}
+              onChange={(e) => setNewGameName(e.target.value.toUpperCase())}
+              placeholder="e.g. DELHI CITY"
+              style={{
+                width: "100%",
+                padding: "8px 12px",
+                border: "2px solid #000",
+                borderRadius: "6px",
+                fontSize: "14px",
+                fontWeight: "bold",
+                height: "38px",
+                boxSizing: "border-box",
+              }}
+              required
+            />
+          </div>
+          <div style={{ flex: "1 1 300px" }}>
+            <label style={{ display: "block", fontSize: "14px", fontWeight: "bold", color: "#374151", marginBottom: "4px" }}>
+              Default Time (Optional)
+            </label>
+            <select
+              value={newGameTime}
+              onChange={(e) => setNewGameTime(e.target.value)}
+              style={{
+                width: "100%",
+                padding: "8px 12px",
+                border: "2px solid #000",
+                borderRadius: "6px",
+                fontSize: "14px",
+                fontWeight: "bold",
+                backgroundColor: "#fff",
+                height: "38px",
+                boxSizing: "border-box",
+              }}
+            >
+              <option value="">Select Default Time</option>
+              <option value="1:40 PM">1:40 PM</option>
+              <option value="2:40 PM">2:40 PM</option>
+              <option value="3:40 PM">3:40 PM</option>
+              <option value="4:40 PM">4:40 PM</option>
+              <option value="5:30 PM">5:30 PM</option>
+              <option value="6:10 PM">6:10 PM</option>
+              <option value="7:30 PM">7:30 PM</option>
+              <option value="9:50 PM">9:50 PM</option>
+              <option value="10:30 PM">10:30 PM</option>
+              <option value="11:40 PM">11:40 PM</option>
+            </select>
+          </div>
+          <button
+            type="submit"
+            disabled={addingGame}
+            style={{
+              flex: "0 0 auto",
+              backgroundColor: addingGame ? "#666" : "#000",
+              color: "#FFF",
+              padding: "8px 20px",
+              border: "none",
+              borderRadius: "6px",
+              fontSize: "14px",
+              fontWeight: "bold",
+              cursor: addingGame ? "not-allowed" : "pointer",
+              height: "38px",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {addingGame ? "Creating..." : "➕ Create Location"}
+          </button>
+        </form>
       </div>
 
       {/* Add New Result Form */}
@@ -488,83 +602,15 @@ export default function AdminResults() {
               >
                 Game Name / Location
               </label>
-              
-              {showAddGame ? (
-                <div style={{ display: "flex", gap: "8px", marginBottom: "8px", flexWrap: "wrap" }}>
-                  <input
-                    type="text"
-                    value={newGameName}
-                    onChange={(e) => setNewGameName(e.target.value.toUpperCase())}
-                    placeholder="Enter new game/location name"
-                    style={{
-                      flex: "1 1 200px",
-                      minWidth: "150px",
-                      padding: "8px 12px",
-                      border: "2px solid #007BFF",
-                      borderRadius: "6px",
-                      fontSize: "14px",
-                      fontWeight: "bold",
-                      height: "38px",
-                      boxSizing: "border-box",
-                    }}
-                    onKeyPress={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault()
-                        handleAddNewGame()
-                      }
-                    }}
-                  />
-                  <button
-                    type="button"
-                    onClick={handleAddNewGame}
-                    disabled={addingGame}
-                    style={{
-                      backgroundColor: addingGame ? "#666" : "#007BFF",
-                      color: "#fff",
-                      border: "none",
-                      borderRadius: "6px",
-                      padding: "8px 16px",
-                      fontSize: "14px",
-                      fontWeight: "bold",
-                      cursor: addingGame ? "not-allowed" : "pointer",
-                      opacity: addingGame ? 0.6 : 1,
-                      whiteSpace: "nowrap",
-                      height: "38px",
-                      boxSizing: "border-box",
-                    }}
-                  >
-                    {addingGame ? "⏳" : "✅"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowAddGame(false)}
-                    style={{
-                      backgroundColor: "#666",
-                      color: "#fff",
-                      border: "none",
-                      borderRadius: "6px",
-                      padding: "8px 12px",
-                      fontSize: "14px",
-                      fontWeight: "bold",
-                      cursor: "pointer",
-                      whiteSpace: "nowrap",
-                      height: "38px",
-                      boxSizing: "border-box",
-                    }}
-                  >
-                    ✖️ Cancel
-                  </button>
-                </div>
-              ) : null}
-              
+
               <div style={{ display: "flex", gap: "8px", alignItems: "stretch", flexWrap: "wrap" }}>
                 <select
                   value={newResult.game}
                   onChange={(e) => {
                     const selectedGame = e.target.value
                     const gameTime = gameTimes.get(selectedGame) || ""
-                    setNewResult({ 
-                      ...newResult, 
+                    setNewResult({
+                      ...newResult,
                       game: selectedGame,
                       time: gameTime
                     })
@@ -576,14 +622,13 @@ export default function AdminResults() {
                         const ampm = match[3].toUpperCase()
                         if (ampm === 'PM' && hours !== 12) hours += 12
                         if (ampm === 'AM' && hours === 12) hours = 0
-                        const time24 = `${hours.toString().padStart(2, '0')}:${minutes}`
+                        const time24 = `${hours.toString().padStart(2, '0')}:${minutes}`;
                         setTimeInputValue(time24)
                       }
                     }
                   }}
                   style={{
-                    flex: "1 1 150px",
-                    minWidth: "120px",
+                    width: "100%",
                     padding: "8px 12px",
                     border: "2px solid #FFD700",
                     borderRadius: "6px",
@@ -604,29 +649,6 @@ export default function AdminResults() {
                     <option value="GALI">Loading...</option>
                   )}
                 </select>
-                <button
-                  type="button"
-                  onClick={() => setShowAddGame(!showAddGame)}
-                  style={{
-                    backgroundColor: showAddGame ? "#FFD700" : "#000",
-                    color: "#fff",
-                    border: "2px solid #FFD700",
-                    borderRadius: "6px",
-                    padding: "8px 12px",
-                    fontSize: "12px",
-                    fontWeight: "bold",
-                    cursor: "pointer",
-                    whiteSpace: "nowrap",
-                    height: "38px",
-                    boxSizing: "border-box",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flex: "0 0 auto",
-                  }}
-                >
-                  ➕ Add New
-                </button>
               </div>
             </div>
 
@@ -919,7 +941,7 @@ export default function AdminResults() {
                 const resultId = result.todayId || result.yesterdayId
                 const displayTime = result.todayTime || result.yesterdayTime || "N/A"
                 const displayStatus = result.todayStatus || result.yesterdayStatus || "N/A"
-                
+
                 return (
                   <div
                     key={`${result.game}-${index}`}
@@ -955,10 +977,10 @@ export default function AdminResults() {
                       </span>
                     </div>
 
-                    <div style={{ 
-                      display: "grid", 
-                      gridTemplateColumns: "1fr 1fr", 
-                      gap: "12px", 
+                    <div style={{
+                      display: "grid",
+                      gridTemplateColumns: "1fr 1fr",
+                      gap: "12px",
                       marginBottom: "16px",
                       padding: "12px",
                       backgroundColor: "#fff",
@@ -973,10 +995,10 @@ export default function AdminResults() {
                       </div>
                       <div style={{ textAlign: "center" }}>
                         <div style={{ fontSize: "12px", color: "#666", marginBottom: "4px" }}>Today</div>
-                        <div style={{ 
-                          fontSize: "24px", 
-                          fontWeight: "bold", 
-                          color: result.todayResult === "WAITING..." || !result.todayResult ? "#FFA500" : "#FF0000" 
+                        <div style={{
+                          fontSize: "24px",
+                          fontWeight: "bold",
+                          color: result.todayResult === "WAITING..." || !result.todayResult ? "#FFA500" : "#FF0000"
                         }}>
                           {result.todayResult || "N/A"}
                         </div>
@@ -1138,110 +1160,110 @@ export default function AdminResults() {
                   const resultId = result.todayId || result.yesterdayId
                   const displayTime = result.todayTime || result.yesterdayTime || "N/A"
                   const displayStatus = result.todayStatus || result.yesterdayStatus || "N/A"
-                  
+
                   return (
-                <tr key={`${result.game}-${index}`} style={{ backgroundColor: index % 2 === 0 ? "#FFF" : "#F9F9F9" }}>
-                  <td
-                    style={{
-                      padding: "12px 8px",
-                      border: "1px solid #000",
-                      fontWeight: "bold",
-                      fontSize: "14px",
-                    }}
-                  >
-                    {result.game}
-                  </td>
-                  <td
-                    style={{
-                      padding: "12px 8px",
-                      border: "1px solid #000",
-                      textAlign: "center",
-                      fontSize: "18px",
-                      fontWeight: "bold",
-                      color: "#FF0000",
-                    }}
-                  >
-                    {result.yesterdayResult || "N/A"}
-                  </td>
-                  <td
-                    style={{
-                      padding: "12px 8px",
-                      border: "1px solid #000",
-                      textAlign: "center",
-                      fontSize: "18px",
-                      fontWeight: "bold",
-                      color: result.todayResult === "WAITING..." || !result.todayResult ? "#FFA500" : "#FF0000",
-                    }}
-                  >
-                    {result.todayResult || "N/A"}
-                  </td>
-                  <td
-                    style={{
-                      padding: "12px 8px",
-                      border: "1px solid #000",
-                      textAlign: "center",
-                      fontWeight: "bold",
-                      fontSize: "14px",
-                    }}
-                  >
-                    {displayTime}
-                  </td>
-                  <td style={{ padding: "12px 8px", border: "1px solid #000", textAlign: "center" }}>
-                    <span
-                      style={{
-                        backgroundColor: "#00FF00",
-                        color: "#000",
-                        padding: "4px 8px",
-                        borderRadius: "12px",
-                        fontSize: "12px",
-                        fontWeight: "bold",
-                      }}
-                    >
-                      {displayStatus}
-                    </span>
-                  </td>
-                  <td style={{ padding: "12px 8px", border: "1px solid #000", textAlign: "center" }}>
-                    <div style={{ display: "flex", gap: "6px", justifyContent: "center", flexWrap: "wrap" }}>
-                      {resultId && (
-                        <>
-                          <button
-                            onClick={() => handleEdit(resultId)}
-                            style={{
-                              backgroundColor: "#007BFF",
-                              color: "#FFF",
-                              border: "none",
-                              padding: "6px 10px",
-                              borderRadius: "4px",
-                              fontSize: "11px",
-                              fontWeight: "bold",
-                              cursor: "pointer",
-                              whiteSpace: "nowrap",
-                            }}
-                          >
-                            ✏️ Edit
-                          </button>
-                          <button
-                            onClick={() => handleDelete(resultId)}
-                            style={{
-                              backgroundColor: "#FF0000",
-                              color: "#FFF",
-                              border: "none",
-                              padding: "6px 10px",
-                              borderRadius: "4px",
-                              fontSize: "11px",
-                              fontWeight: "bold",
-                              cursor: "pointer",
-                              whiteSpace: "nowrap",
-                            }}
-                          >
-                            🗑️ Delete
-                          </button>
-                        </>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              )
+                    <tr key={`${result.game}-${index}`} style={{ backgroundColor: index % 2 === 0 ? "#FFF" : "#F9F9F9" }}>
+                      <td
+                        style={{
+                          padding: "12px 8px",
+                          border: "1px solid #000",
+                          fontWeight: "bold",
+                          fontSize: "14px",
+                        }}
+                      >
+                        {result.game}
+                      </td>
+                      <td
+                        style={{
+                          padding: "12px 8px",
+                          border: "1px solid #000",
+                          textAlign: "center",
+                          fontSize: "18px",
+                          fontWeight: "bold",
+                          color: "#FF0000",
+                        }}
+                      >
+                        {result.yesterdayResult || "N/A"}
+                      </td>
+                      <td
+                        style={{
+                          padding: "12px 8px",
+                          border: "1px solid #000",
+                          textAlign: "center",
+                          fontSize: "18px",
+                          fontWeight: "bold",
+                          color: result.todayResult === "WAITING..." || !result.todayResult ? "#FFA500" : "#FF0000",
+                        }}
+                      >
+                        {result.todayResult || "N/A"}
+                      </td>
+                      <td
+                        style={{
+                          padding: "12px 8px",
+                          border: "1px solid #000",
+                          textAlign: "center",
+                          fontWeight: "bold",
+                          fontSize: "14px",
+                        }}
+                      >
+                        {displayTime}
+                      </td>
+                      <td style={{ padding: "12px 8px", border: "1px solid #000", textAlign: "center" }}>
+                        <span
+                          style={{
+                            backgroundColor: "#00FF00",
+                            color: "#000",
+                            padding: "4px 8px",
+                            borderRadius: "12px",
+                            fontSize: "12px",
+                            fontWeight: "bold",
+                          }}
+                        >
+                          {displayStatus}
+                        </span>
+                      </td>
+                      <td style={{ padding: "12px 8px", border: "1px solid #000", textAlign: "center" }}>
+                        <div style={{ display: "flex", gap: "6px", justifyContent: "center", flexWrap: "wrap" }}>
+                          {resultId && (
+                            <>
+                              <button
+                                onClick={() => handleEdit(resultId)}
+                                style={{
+                                  backgroundColor: "#007BFF",
+                                  color: "#FFF",
+                                  border: "none",
+                                  padding: "6px 10px",
+                                  borderRadius: "4px",
+                                  fontSize: "11px",
+                                  fontWeight: "bold",
+                                  cursor: "pointer",
+                                  whiteSpace: "nowrap",
+                                }}
+                              >
+                                ✏️ Edit
+                              </button>
+                              <button
+                                onClick={() => handleDelete(resultId)}
+                                style={{
+                                  backgroundColor: "#FF0000",
+                                  color: "#FFF",
+                                  border: "none",
+                                  padding: "6px 10px",
+                                  borderRadius: "4px",
+                                  fontSize: "11px",
+                                  fontWeight: "bold",
+                                  cursor: "pointer",
+                                  whiteSpace: "nowrap",
+                                }}
+                              >
+                                🗑️ Delete
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  )
                 })
               )}
             </tbody>

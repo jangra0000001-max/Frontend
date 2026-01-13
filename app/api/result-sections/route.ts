@@ -31,10 +31,10 @@ function buildDate(dateStr: string, timeStr: string) {
     // If no valid time, return a date far in the future so it's considered "not yet scheduled"
     return new Date(Date.now() + 365 * 24 * 60 * 60 * 1000); // 1 year in future
   }
-  
+
   const dateParts = dateStr.includes('/') ? dateStr.split("/") : dateStr.split("-").reverse();
   const [day, month, year] = dateParts;
-  
+
   let hours = 0, minutes = 0;
   const [time, modifier] = timeStr.trim().split(" ");
   if (time) {
@@ -42,7 +42,7 @@ function buildDate(dateStr: string, timeStr: string) {
     hours = modifier === "PM" && h !== 12 ? h + 12 : modifier === "AM" && h === 12 ? 0 : h;
     minutes = m || 0;
   }
-  
+
   return new Date(
     new Date(Date.UTC(Number(year), Number(month) - 1, Number(day), hours, minutes)).toLocaleString(
       "en-US",
@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
   try {
     const db = await getDatabase();
     const today = formatDateToDDMMYYYY(new Date());
-    
+
     // Check if user is admin
     const user = verifyToken(request);
     const isAdmin = user?.role === 'admin';
@@ -97,53 +97,48 @@ export async function GET(request: NextRequest) {
       });
       const gameNames = Array.from(gameOrderMap.keys());
       if (gameNames.length === 0) return [];
-      
+
       const yesterdayDate = formatDateToDDMMYYYY(new Date(Date.now() - 24 * 60 * 60 * 1000));
-      
+
       // Fetch today's results
       const todaysResults = await db.collection(COLLECTIONS.RESULTS)
         .find({ game: { $in: gameNames }, date: today, status: 'Published' })
         .toArray();
       const todaysMap = new Map<string, any>();
       todaysResults.forEach(res => todaysMap.set(res.game, res));
-      
+
       // Fetch yesterday's results
       const yesterdaysResults = await db.collection(COLLECTIONS.RESULTS)
         .find({ game: { $in: gameNames }, date: yesterdayDate, status: 'Published' })
         .toArray();
       const yesterdaysMap = new Map<string, any>();
       yesterdaysResults.forEach(res => yesterdaysMap.set(res.game, res));
-      
+
       const finalResults = gameNames.map(game => {
         const todayResult = todaysMap.get(game);
         const yesterdayResult = yesterdaysMap.get(game);
         const scheduledTime = gameTimeMap.get(game.toUpperCase().trim()) || null;
-        
+
         // Use today's result if available
         if (todayResult) {
           let todayResultValue = todayResult.todayResult;
           const resultTime = todayResult.time || scheduledTime || null;
-          
-          // If not admin, check if scheduled time has passed
-          if (!isAdmin && todayResultValue !== null && todayResultValue !== undefined) {
-            const timeToCheck = resultTime || '';
-            const scheduledDateTime = buildDate(todayResult.date, timeToCheck);
-            const hasTimePassed = scheduledDateTime <= nowIST;
-            
-            // Only show result if scheduled time has passed and result is valid
-            if (!hasTimePassed) {
-              // Time hasn't passed, don't show the result value
+
+          // REMOVED: Server-side time check. 
+          // We now send the data to client and let client handle visibility via isResultLive()
+          // This allows "WAITING..." to be shown correctly if data exists but it's too early.
+
+
+
+          // Basic validation to ensure we don't send purely empty/invalid strings as results
+          if (todayResultValue !== null && todayResultValue !== undefined) {
+            const resultValue = String(todayResultValue).trim();
+            if (resultValue === 'WAITING...' || resultValue === '--' || resultValue === 'N/A' || !resultValue) {
               todayResultValue = null;
-            } else {
-              // Time has passed, validate the result value
-              const resultValue = String(todayResultValue).trim();
-              if (resultValue === 'WAITING...' || resultValue === '--' || resultValue === 'N/A' || !resultValue) {
-                todayResultValue = null;
-              }
             }
           }
           // If admin, show all results regardless of time
-          
+
           return {
             ...todayResult,
             todayResult: todayResultValue,
@@ -152,7 +147,7 @@ export async function GET(request: NextRequest) {
             yesterdayResult: yesterdayResult?.todayResult || todayResult.yesterdayResult || null
           };
         }
-        
+
         // If no today's result, create empty entry but still try to get yesterday's result
         return {
           _id: null,
