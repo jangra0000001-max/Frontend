@@ -16,11 +16,7 @@ export default function WaitingBadge({ size = "md", label = "WAIT" }: WaitingBad
       aria-label="Waiting for result"
       title="Result pending"
     >
-      <svg
-        viewBox="0 0 100 100"
-        className="w-full h-full fill-current"
-        aria-hidden="true"
-      >
+      <svg viewBox="0 0 100 100" className="w-full h-full fill-current" aria-hidden="true">
         <polygon
           stroke="#111111"
           strokeWidth="2.5"

@@ -4,27 +4,34 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { apiUrl } from "@/lib/api-url"
-import {
-  AlertCircle,
-  ArrowLeft,
-  Eye,
-  EyeOff,
-  Loader2,
-  Lock,
-  ShieldCheck,
-  User,
-} from "lucide-react"
+import { AlertCircle, ArrowLeft, Eye, EyeOff, Loader2, Lock, ShieldCheck, User } from "lucide-react"
 
 export default function LoginPage() {
   const [formData, setFormData] = useState({ username: "", password: "" })
+  const [touched, setTouched] = useState({ username: false, password: false })
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
   const router = useRouter()
 
+  const trimmedUsername = formData.username.trim()
+  const usernameError =
+    touched.username && trimmedUsername.length < 2
+      ? trimmedUsername.length === 0
+        ? "Username is required."
+        : "Username must be at least 2 characters."
+      : ""
+  const passwordError =
+    touched.password && formData.password.length < 4
+      ? formData.password.length === 0
+        ? "Password is required."
+        : "Password must be at least 4 characters."
+      : ""
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError("")
+    setTouched({ username: true, password: true })
 
     const username = formData.username.trim()
     const password = formData.password
@@ -129,12 +136,22 @@ export default function LoginPage() {
                     name="username"
                     autoComplete="username"
                     value={formData.username}
-                    onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+                    onChange={(e) => {
+                      setFormData({ ...formData, username: e.target.value })
+                      if (!touched.username) setTouched((t) => ({ ...t, username: true }))
+                    }}
+                    onBlur={() => setTouched((t) => ({ ...t, username: true }))}
+                    aria-invalid={Boolean(usernameError)}
                     required
                     placeholder="Enter username"
                     className="w-full h-11 pl-10 pr-4 rounded-2xl border border-slate-200 bg-white/85 focus:bg-white focus:border-slate-900 focus:ring-4 focus:ring-amber-300/30 text-base sm:text-sm font-semibold text-slate-900 focus:outline-none transition-all"
                   />
                 </div>
+                {usernameError && (
+                  <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">
+                    {usernameError}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -152,7 +169,12 @@ export default function LoginPage() {
                     name="password"
                     autoComplete="current-password"
                     value={formData.password}
-                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                    onChange={(e) => {
+                      setFormData({ ...formData, password: e.target.value })
+                      if (!touched.password) setTouched((t) => ({ ...t, password: true }))
+                    }}
+                    onBlur={() => setTouched((t) => ({ ...t, password: true }))}
+                    aria-invalid={Boolean(passwordError)}
                     required
                     placeholder="Enter password"
                     className="w-full h-11 pl-10 pr-12 rounded-2xl border border-slate-200 bg-white/85 focus:bg-white focus:border-slate-900 focus:ring-4 focus:ring-amber-300/30 text-base sm:text-sm font-semibold text-slate-900 focus:outline-none transition-all"
@@ -166,6 +188,11 @@ export default function LoginPage() {
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
+                {passwordError && (
+                  <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">
+                    {passwordError}
+                  </p>
+                )}
               </div>
 
               {error && (
@@ -197,7 +224,10 @@ export default function LoginPage() {
             {/* Bottom Strip */}
             <div className="bg-slate-50/75 border-t border-slate-200/60 px-5 sm:px-6 py-3.5 flex items-center justify-between text-xs font-bold text-slate-500">
               <span>IST Protected Access</span>
-              <Link href="/" className="text-slate-900 hover:underline inline-flex items-center gap-1">
+              <Link
+                href="/"
+                className="text-slate-900 hover:underline inline-flex items-center gap-1"
+              >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Public Results</span>
               </Link>

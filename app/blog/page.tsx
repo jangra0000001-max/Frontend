@@ -31,7 +31,9 @@ export default async function BlogListPage() {
           </h1>
 
           {blogs.length === 0 ? (
-            <div className="text-center py-12 text-gray-300 font-bold">No published articles yet.</div>
+            <div className="text-center py-12 text-gray-300 font-bold">
+              No published articles yet.
+            </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {blogs.map((blog, idx) => {

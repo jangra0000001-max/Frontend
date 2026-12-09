@@ -289,10 +289,11 @@ export default function AdminSiteContent() {
             key={item.id}
             type="button"
             onClick={() => setSub(item.id as SubSection)}
-            className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-extrabold transition-all duration-150 active:scale-95 ${sub === item.id
+            className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-extrabold transition-all duration-150 active:scale-95 ${
+              sub === item.id
                 ? "bg-white text-slate-950 shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
-              }`}
+            }`}
           >
             {item.label}
           </button>
@@ -300,10 +301,7 @@ export default function AdminSiteContent() {
       </div>
 
       {sub === "config" && (
-        <form
-          onSubmit={handleSaveConfig}
-          className={`${glassCardClass} space-y-5`}
-        >
+        <form onSubmit={handleSaveConfig} className={`${glassCardClass} space-y-5`}>
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 pb-3.5">
             <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
               Global Site Content, Notice Strips & Advertiser Box
@@ -320,7 +318,9 @@ export default function AdminSiteContent() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Site Banner Title</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Site Banner Title
+              </label>
               <input
                 value={cfg.site_title || ""}
                 onChange={(e) => setCfg({ ...cfg, site_title: e.target.value })}
@@ -328,7 +328,9 @@ export default function AdminSiteContent() {
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Nav Logo Pill Text</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Nav Logo Pill Text
+              </label>
               <input
                 value={cfg.site_logo_text || ""}
                 onChange={(e) => setCfg({ ...cfg, site_logo_text: e.target.value })}
@@ -336,7 +338,9 @@ export default function AdminSiteContent() {
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Top Marquee Ticker</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Top Marquee Ticker
+              </label>
               <input
                 value={cfg.marquee_text || ""}
                 onChange={(e) => setCfg({ ...cfg, marquee_text: e.target.value })}
@@ -376,7 +380,9 @@ export default function AdminSiteContent() {
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Highlight Notice 1</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Highlight Notice 1
+              </label>
               <input
                 value={cfg.highlight_notice_1 || ""}
                 onChange={(e) => setCfg({ ...cfg, highlight_notice_1: e.target.value })}
@@ -394,7 +400,9 @@ export default function AdminSiteContent() {
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Highlight Notice 2</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Highlight Notice 2
+              </label>
               <input
                 value={cfg.highlight_notice_2 || ""}
                 onChange={(e) => setCfg({ ...cfg, highlight_notice_2: e.target.value })}
@@ -418,7 +426,9 @@ export default function AdminSiteContent() {
               </h3>
             </div>
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Contact Greeting</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Contact Greeting
+              </label>
               <input
                 value={cfg.contact_greeting || ""}
                 onChange={(e) => setCfg({ ...cfg, contact_greeting: e.target.value })}
@@ -520,7 +530,9 @@ export default function AdminSiteContent() {
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">SEO Title</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                SEO Title
+              </label>
               <input
                 value={cfg.seo_title || ""}
                 onChange={(e) => setCfg({ ...cfg, seo_title: e.target.value })}
@@ -528,7 +540,9 @@ export default function AdminSiteContent() {
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">SEO Keywords</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                SEO Keywords
+              </label>
               <input
                 value={cfg.seo_keywords || ""}
                 onChange={(e) => setCfg({ ...cfg, seo_keywords: e.target.value })}
@@ -536,7 +550,9 @@ export default function AdminSiteContent() {
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">SEO Description</label>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                SEO Description
+              </label>
               <textarea
                 rows={2}
                 value={cfg.seo_description || ""}
@@ -578,10 +594,7 @@ export default function AdminSiteContent() {
                 }
                 className="w-24 border border-slate-200 bg-white/85 rounded-2xl px-3 py-2 text-sm text-center font-semibold focus:border-slate-900 focus:outline-none"
               />
-              <button
-                type="submit"
-                className={darkPillClass}
-              >
+              <button type="submit" className={darkPillClass}>
                 <Plus className="w-3.5 h-3.5" /> Save Block
               </button>
             </div>
@@ -648,10 +661,7 @@ export default function AdminSiteContent() {
               onChange={(e) => setFaqForm({ ...faqForm, answer: e.target.value })}
               className={inputClass}
             />
-            <button
-              type="submit"
-              className={darkPillClass}
-            >
+            <button type="submit" className={darkPillClass}>
               <Save className="w-3.5 h-3.5" /> Save FAQ
             </button>
           </form>
@@ -744,10 +754,7 @@ export default function AdminSiteContent() {
               onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })}
               className={inputClass}
             />
-            <button
-              type="submit"
-              className={darkPillClass}
-            >
+            <button type="submit" className={darkPillClass}>
               <Save className="w-3.5 h-3.5" /> Save Blog
             </button>
           </form>
@@ -806,10 +813,11 @@ export default function AdminSiteContent() {
                 key={p.slug}
                 type="button"
                 onClick={() => setSelectedPageSlug(p.slug)}
-                className={`px-4 py-1.5 rounded-full text-xs font-extrabold transition-all active:scale-95 ${selectedPageSlug === p.slug
+                className={`px-4 py-1.5 rounded-full text-xs font-extrabold transition-all active:scale-95 ${
+                  selectedPageSlug === p.slug
                     ? "bg-slate-900 text-[#ffd800] shadow-sm"
                     : "bg-slate-100/90 text-slate-700 hover:bg-slate-200/80"
-                  }`}
+                }`}
               >
                 {p.label}
               </button>
@@ -828,10 +836,7 @@ export default function AdminSiteContent() {
             placeholder="Page HTML content..."
             className={`${inputClass} font-mono text-xs sm:text-sm`}
           />
-          <button
-            type="submit"
-            className={darkPillClass}
-          >
+          <button type="submit" className={darkPillClass}>
             <Save className="w-3.5 h-3.5" /> Save Page
           </button>
         </form>

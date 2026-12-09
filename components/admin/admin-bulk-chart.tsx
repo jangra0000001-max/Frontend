@@ -184,9 +184,7 @@ export default function AdminBulkChart() {
                       : "border-slate-200/80 bg-slate-50/75"
                   }`}
                 >
-                  <span className="text-[11px] font-bold text-slate-500">
-                    Day {d.day}
-                  </span>
+                  <span className="text-[11px] font-bold text-slate-500">Day {d.day}</span>
                   <input
                     aria-label={`Day ${d.day} number`}
                     type="text"
@@ -197,7 +195,9 @@ export default function AdminBulkChart() {
                     onChange={(e) => {
                       const val = e.target.value.replace(/\D/g, "").slice(0, 2)
                       setDays((prev) =>
-                        prev.map((row, rIdx) => (rIdx === idx ? { ...row, result_number: val } : row))
+                        prev.map((row, rIdx) =>
+                          rIdx === idx ? { ...row, result_number: val } : row
+                        )
                       )
                     }}
                     className="w-full h-11 text-center font-black text-lg tracking-wider border border-slate-200 focus:border-slate-900 focus:ring-4 focus:ring-amber-300/30 rounded-xl bg-white/95 focus:outline-none transition-all tabular-nums"

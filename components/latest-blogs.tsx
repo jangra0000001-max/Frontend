@@ -50,7 +50,10 @@ export default function LatestBlogs({
   }, [initialBlogs])
 
   return (
-    <section aria-label="Latest Blogs" className="w-full bg-[#080a0e] text-white py-8 px-3 sm:px-6 mt-4">
+    <section
+      aria-label="Latest Blogs"
+      className="w-full bg-[#080a0e] text-white py-8 px-3 sm:px-6 mt-4"
+    >
       <div className="ref-container">
         <div className="flex items-center justify-between mb-6 border-b border-neutral-800 pb-3">
           <h2 className="text-lg sm:text-xl font-extrabold uppercase tracking-wide text-white">

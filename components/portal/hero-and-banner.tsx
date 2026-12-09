@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { memo, useEffect, useState } from "react"
 import Link from "next/link"
 import WaitingBadge from "@/components/waiting-badge"
 import { formatISTDateTimeDisplay } from "@/lib/timezone"
@@ -25,7 +25,7 @@ interface HeroAndBannerProps {
   serverTimeISO?: string
 }
 
-export default function HeroAndBanner({
+function HeroAndBanner({
   heroTagline,
   heroFeatured,
   specialBanner,
@@ -66,8 +66,8 @@ export default function HeroAndBanner({
                 heroFeatured.length === 1
                   ? "grid-cols-1"
                   : heroFeatured.length === 2
-                  ? "grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto"
-                  : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                    ? "grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto"
+                    : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
               }`}
             >
               {heroFeatured.map((g) => (
@@ -132,3 +132,5 @@ export default function HeroAndBanner({
     </div>
   )
 }
+
+export default memo(HeroAndBanner)

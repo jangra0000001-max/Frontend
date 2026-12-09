@@ -1,12 +1,8 @@
-export type GameSectionType =
-  | 'hero_featured'
-  | 'special_banner'
-  | 'main_table_1'
-  | 'main_table_2'
+export type GameSectionType = "hero_featured" | "special_banner" | "main_table_1" | "main_table_2"
 
-export type TableSection = 'main_table_1' | 'main_table_2' | 'none'
+export type TableSection = "main_table_1" | "main_table_2" | "none"
 
-export type ResultStatus = 'published' | 'scheduled' | 'pending'
+export type ResultStatus = "published" | "scheduled" | "pending"
 
 export interface GameRow {
   id: string

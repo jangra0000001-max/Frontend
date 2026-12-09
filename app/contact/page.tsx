@@ -4,6 +4,7 @@ import { Phone, Mail, Clock, MessageCircle, MapPin } from "lucide-react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { getCmsPageBySlug, getPublicSiteSettings } from "@/lib/portal-data"
+import { sanitizeRichText } from "@/lib/validation"
 
 export const dynamic = "force-dynamic"
 
@@ -46,7 +47,7 @@ export default async function ContactPage() {
           {pageDoc?.content && (
             <div
               className="border border-[#333333] bg-white p-5 text-sm leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: pageDoc.content }}
+              dangerouslySetInnerHTML={{ __html: sanitizeRichText(pageDoc.content) }}
             />
           )}
 
@@ -54,7 +55,9 @@ export default async function ContactPage() {
             <div className="border border-[#333333] bg-[#ffd800] p-6 flex flex-col items-center text-center gap-2">
               <Mail className="w-8 h-8 text-black" />
               <h2 className="font-extrabold text-base uppercase">Email Support</h2>
-              <p className="text-sm font-bold">{settings?.contactEmail || "support@a7-satta.com"}</p>
+              <p className="text-sm font-bold">
+                {settings?.contactEmail || "support@a7-satta.com"}
+              </p>
             </div>
 
             <div className="border border-[#333333] bg-white p-6 flex flex-col items-center text-center gap-2">

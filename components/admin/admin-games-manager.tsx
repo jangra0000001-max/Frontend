@@ -528,9 +528,7 @@ export default function AdminGamesManager() {
                   <div className="flex items-start justify-between gap-2 min-w-0">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-extrabold text-[13px] text-slate-900">
-                          {g.name}
-                        </span>
+                        <span className="font-extrabold text-[13px] text-slate-900">{g.name}</span>
                         <span className="text-[10px] font-mono text-slate-500 bg-slate-100/90 px-2 py-0.5 rounded-full">
                           /{g.slug}
                         </span>

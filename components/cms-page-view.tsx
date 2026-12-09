@@ -6,10 +6,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 
 export async function loadCmsPage(slug: string) {
-  const [page, settings] = await Promise.all([
-    getCmsPageBySlug(slug),
-    getPublicSiteSettings(),
-  ])
+  const [page, settings] = await Promise.all([getCmsPageBySlug(slug), getPublicSiteSettings()])
   return { page, settings }
 }
 

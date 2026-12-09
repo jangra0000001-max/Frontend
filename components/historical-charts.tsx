@@ -34,8 +34,18 @@ interface HistoricalChartsProps {
 }
 
 const MONTH_NAMES_EN = [
-  "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
-  "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER",
+  "JANUARY",
+  "FEBRUARY",
+  "MARCH",
+  "APRIL",
+  "MAY",
+  "JUNE",
+  "JULY",
+  "AUGUST",
+  "SEPTEMBER",
+  "OCTOBER",
+  "NOVEMBER",
+  "DECEMBER",
 ]
 
 function MonthlyMatrixGrid({
@@ -126,8 +136,7 @@ export default function HistoricalCharts({
   const rows = initialChart?.rows || []
 
   const monthNameUpper = MONTH_NAMES_EN[activeMonth - 1] || "MONTH"
-  const yearOptions =
-    availableYears.length > 0 ? availableYears : [currentYear, currentYear - 1]
+  const yearOptions = availableYears.length > 0 ? availableYears : [currentYear, currentYear - 1]
 
   const navigateToMonthYear = (nextMonth: number, nextYear: number) => {
     startTransition(() => {

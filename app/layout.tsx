@@ -44,11 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSiteSettings()
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://a7-satta.com"
 

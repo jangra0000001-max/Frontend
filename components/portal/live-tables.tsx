@@ -1,5 +1,6 @@
 "use client"
 
+import { memo } from "react"
 import Link from "next/link"
 import WaitingBadge from "@/components/waiting-badge"
 import { PortalGameItem } from "./hero-and-banner"
@@ -9,13 +10,7 @@ interface LiveTablesProps {
   table2: PortalGameItem[]
 }
 
-function ResultMatrixTable({
-  rows,
-  ariaLabel,
-}: {
-  rows: PortalGameItem[]
-  ariaLabel: string
-}) {
+function ResultMatrixTable({ rows, ariaLabel }: { rows: PortalGameItem[]; ariaLabel: string }) {
   if (rows.length === 0) return null
 
   return (
@@ -62,7 +57,7 @@ function ResultMatrixTable({
   )
 }
 
-export default function LiveTables({ table1, table2 }: LiveTablesProps) {
+function LiveTables({ table1, table2 }: LiveTablesProps) {
   return (
     <section aria-label="Live Results Tables" className="w-full px-2 sm:px-4 space-y-5">
       <div className="ref-container space-y-5">
@@ -72,3 +67,5 @@ export default function LiveTables({ table1, table2 }: LiveTablesProps) {
     </section>
   )
 }
+
+export default memo(LiveTables)

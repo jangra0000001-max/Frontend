@@ -9,8 +9,18 @@ import { normalizeResultValue } from "@/lib/timezone"
 export const dynamic = "force-dynamic"
 
 const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ]
 
 function parseSlug(slug: string): [string, string] {

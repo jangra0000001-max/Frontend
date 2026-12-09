@@ -29,11 +29,7 @@ export async function generateMetadata({
   }
 }
 
-export default async function BlogDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+export default async function BlogDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const [blog, settings] = await Promise.all([
     getPublishedBlogBySlug(slug),
@@ -83,11 +79,7 @@ export default async function BlogDetailPage({
           {blog.cover_image && (
             <div className="border border-[#333333] overflow-hidden max-h-[360px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={blog.cover_image}
-                alt={blog.title}
-                className="w-full h-full object-cover"
-              />
+              <img src={blog.cover_image} alt={blog.title} className="w-full h-full object-cover" />
             </div>
           )}
 

@@ -8,10 +8,7 @@ import { getISTParts, normalizeResultValue } from "@/lib/timezone"
 
 export const dynamic = "force-dynamic"
 
-const MONTHS = [
-  "JAN", "FEB", "MAR", "APR", "MAY", "JUN",
-  "JUL", "AUG", "SEP", "OCT", "NOV", "DEC",
-]
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
 interface RecordHistoryProps {
   params: Promise<{ slug: string }>
@@ -27,7 +24,9 @@ export async function generateMetadata({
   const istNow = getISTParts(new Date())
   const selectedYear = Number(sp?.year) || istNow.year
   const settings = await getPublicSiteSettings()
-  const titleName = String(slug || "").replace(/-/g, " ").toUpperCase()
+  const titleName = String(slug || "")
+    .replace(/-/g, " ")
+    .toUpperCase()
   return {
     title: `${titleName} Record Chart ${selectedYear} | ${settings.siteName}`,
     description: `View daily published results and complete ${selectedYear} historical record chart for ${titleName} on ${settings.siteName}.`,
@@ -130,7 +129,10 @@ export default async function RecordHistoryPage({ params, searchParams }: Record
                 </thead>
                 <tbody>
                   {(recordData?.chartData || []).map((row: string[], rIdx: number) => (
-                    <tr key={row[0] || rIdx} className={rIdx % 2 === 0 ? "bg-white" : "bg-[#fafafa]"}>
+                    <tr
+                      key={row[0] || rIdx}
+                      className={rIdx % 2 === 0 ? "bg-white" : "bg-[#fafafa]"}
+                    >
                       <td className="py-2 px-2 font-bold text-[13px] bg-[#ffd800] text-black sticky left-0 z-10">
                         {row[0]}
                       </td>

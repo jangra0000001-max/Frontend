@@ -62,8 +62,7 @@ export default async function Home({ searchParams }: HomePageProps) {
       <main className="space-y-4">
         <HeroAndBanner
           heroTagline={
-            cfg?.hero_top_hindi_tagline ||
-            "यहाँ सबसे तेज और सटीक सट्टा रिज़ल्ट अपडेट किए जाते हैं।"
+            cfg?.hero_top_hindi_tagline || "यहाँ सबसे तेज और सटीक सट्टा रिज़ल्ट अपडेट किए जाते हैं।"
           }
           heroFeatured={portal?.heroFeatured || []}
           specialBanner={portal?.specialBanner || []}

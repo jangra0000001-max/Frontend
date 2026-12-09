@@ -60,10 +60,7 @@ function PlacementTags({ game }: { game: QuickGameRow }) {
   return (
     <div className="flex flex-wrap items-center gap-1">
       {tags.map((t) => (
-        <span
-          key={t.label}
-          className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${t.cls}`}
-        >
+        <span key={t.label} className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${t.cls}`}>
           {t.label}
         </span>
       ))}
@@ -161,7 +158,9 @@ export default function AdminQuickResults() {
       })
       const json = await res.json()
       if (res.status === 409) {
-        toast.error(json.error || `Conflict: ${game.name} was updated by another admin. Reloading...`)
+        toast.error(
+          json.error || `Conflict: ${game.name} was updated by another admin. Reloading...`
+        )
         await loadConsole(selectedDate)
         return
       }
@@ -189,8 +188,7 @@ export default function AdminQuickResults() {
 
   const filtered = games.filter((g) => {
     const q = search.trim().toLowerCase()
-    const matchesSearch =
-      !q || g.name.toLowerCase().includes(q) || g.slug.toLowerCase().includes(q)
+    const matchesSearch = !q || g.name.toLowerCase().includes(q) || g.slug.toLowerCase().includes(q)
     if (!matchesSearch) return false
     if (statusFilter === "draft") return g.is_active === false
     if (statusFilter === "all") return true

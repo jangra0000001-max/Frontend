@@ -50,10 +50,8 @@ export default function Header({ settings }: HeaderProps) {
           className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-5 pt-4 pb-3"
         >
           {navLinks.map((btn, idx) => {
-            const isActive =
-              btn.href === "/" ? pathname === "/" : pathname?.startsWith(btn.href)
-            const displayLabel =
-              idx === 0 && btn.href === "/" ? `${logoText} 🏡` : btn.label
+            const isActive = btn.href === "/" ? pathname === "/" : pathname?.startsWith(btn.href)
+            const displayLabel = idx === 0 && btn.href === "/" ? `${logoText} 🏡` : btn.label
 
             return (
               <Link

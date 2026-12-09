@@ -9,15 +9,7 @@ import AdminGamesManager from "@/components/admin/admin-games-manager"
 import AdminKhaiwalsManager from "@/components/admin/admin-khaiwals-manager"
 import AdminSiteContent from "@/components/admin/admin-site-content"
 import AdminBulkChart from "@/components/admin/admin-bulk-chart"
-import {
-  CalendarDays,
-  Crown,
-  ExternalLink,
-  Gamepad2,
-  LogOut,
-  Settings,
-  Zap,
-} from "lucide-react"
+import { CalendarDays, Crown, ExternalLink, Gamepad2, LogOut, Settings, Zap } from "lucide-react"
 
 type AdminTab = "quick" | "games" | "khaiwals" | "content" | "bulk"
 
