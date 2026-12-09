@@ -1,63 +1,93 @@
-"use client";
+"use client"
 
-import React from "react";
-import Link from "next/link";
+import React from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 
-const navButtons = [
-  { label: "HOME", color: "bg-white", text: "text-black", href: "/" },
-  { label: "CHART", color: "bg-yellow-300", text: "text-black", href: "/yearchart" },
-  { label: "CONTACT", color: "bg-yellow-300", text: "text-black", href: "/contact" },
-  { label: "LOGIN", color: "bg-yellow-300", text: "text-black", href: "/login" },
-];
+interface NavItem {
+  label: string
+  href: string
+}
 
 interface HeaderProps {
   settings?: {
     siteName?: string
+    siteTagline?: string
+    siteLogoText?: string
     siteDescription?: string
+    marqueeText?: string
+    logoUrl?: string
+    navigationLinks?: NavItem[]
   } | null
 }
 
+const DEFAULT_NAV: NavItem[] = [
+  { label: "A7SATTA", href: "/" },
+  { label: "CHART", href: "/yearchart" },
+  { label: "CONTACT", href: "/contact" },
+  { label: "LOGIN", href: "/login" },
+]
+
 export default function Header({ settings }: HeaderProps) {
-  const siteName = settings?.siteName || "A7-SATTAKING";
-  const siteDescription = settings?.siteDescription || "Official Satta King Results - Get Latest Results and Charts";
+  const pathname = usePathname()
+  const logoText = (settings?.siteLogoText || settings?.siteName || "A7SATTA").split("-")[0]
+  const bannerTitle = settings?.siteTagline || "A7SATTA OFFICIAL"
+  const marqueeText =
+    settings?.marqueeText ||
+    settings?.siteDescription ||
+    "!! DISCLAIMER - This is a non-commercial website. View this site at your own risk. All information on this website is sponsored or archival reference only."
+
+  const navLinks =
+    settings?.navigationLinks && settings.navigationLinks.length > 0
+      ? settings.navigationLinks.filter((l) => l.href !== "/blog")
+      : DEFAULT_NAV
 
   return (
     <header className="w-full bg-black">
-      <div className="flex justify-center items-center gap-4 md:gap-14 pt-7 pb-2 overflow-x-auto no-scrollbar">
-        {navButtons.map((btn) => (
-          <Link key={btn.label} href={btn.href} passHref>
-            <button
-              className={`
-                ${btn.color} ${btn.text}
-                font-bold text-base md:text-lg
-                rounded-full px-2 md:px-16 py-1 md:py-4
-                md:shadow-[2px_2px_0_0_#fff]
-                border-2 border-black
-                transition
-                hover:scale-105
-                w-full
-                whitespace-nowrap
-              `}
-            >
-              {btn.label}
-            </button>
-          </Link>
-        ))}
+      <div className="ref-container px-3 sm:px-6">
+        <nav
+          aria-label="Primary Navigation"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-5 pt-4 pb-3"
+        >
+          {navLinks.map((btn, idx) => {
+            const isActive =
+              btn.href === "/" ? pathname === "/" : pathname?.startsWith(btn.href)
+            const displayLabel =
+              idx === 0 && btn.href === "/" ? `${logoText} 🏡` : btn.label
+
+            return (
+              <Link
+                key={`${btn.label}-${idx}`}
+                href={btn.href}
+                className={`
+                  ${isActive ? "bg-white text-black" : "bg-[#ffd800] text-black hover:bg-[#ffe14d]"}
+                  font-bold text-xs sm:text-sm md:text-base
+                  rounded-full px-4 sm:px-6 py-2 sm:py-2.5
+                  shadow-[0_2px_0_0_#ffffff]
+                  border border-black
+                  text-center whitespace-nowrap transition-colors
+                `}
+              >
+                {displayLabel}
+              </Link>
+            )
+          })}
+        </nav>
+
+        {/* Marquee Strip */}
+        <div className="w-full overflow-hidden py-1.5 pb-2.5 text-center">
+          <div className="marquee-track text-white font-semibold text-xs sm:text-sm">
+            {marqueeText}
+          </div>
+        </div>
       </div>
 
-      {/* Marquee */}
-      <div className="flex justify-center px-4 pb-2 overflow-hidden">
-        <span className="marquee text-white font-bold text-xs md:text-base text-center leading-snug whitespace-nowrap">
-          {siteDescription}
-        </span>
-      </div>
-
-      {/* Center Highlight */}
-      <div className="w-full bg-yellow-300 flex items-center justify-center py-6 md:py-6">
-        <span className="blink-fade text-black font-extrabold text-2xl md:text-4xl tracking-wide">
-          {siteName}
+      {/* Brand Banner */}
+      <div className="w-full bg-[#ffd800] flex items-center justify-center gap-3 py-4 sm:py-5 px-4">
+        <span className="text-xl sm:text-2xl md:text-3xl font-extrabold text-black tracking-wide uppercase">
+          {bannerTitle}
         </span>
       </div>
     </header>
-  );
+  )
 }

@@ -1,44 +1,47 @@
 import type { MetadataRoute } from "next"
+import { apiUrl } from "@/lib/api-url"
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://a7-satta.com"
+export const dynamic = "force-dynamic"
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "hourly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/#live-results`,
-      lastModified: new Date(),
-      changeFrequency: "hourly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/#charts`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#games`,
-      lastModified: new Date(),
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://a7-satta.com"
+  const now = new Date()
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: baseUrl, lastModified: now, changeFrequency: "hourly", priority: 1.0 },
+    { url: `${baseUrl}/yearchart`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
+    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/about-us`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${baseUrl}/privacy-policy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${baseUrl}/terms-and-conditions`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${baseUrl}/disclaimer`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
+  ]
+
+  try {
+    const [chartsRes, blogsRes] = await Promise.all([
+      fetch(apiUrl("/api/yearcharts"), { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+      fetch(apiUrl("/api/blogs?limit=50"), { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+    ])
+
+    const recordRoutes: MetadataRoute.Sitemap = (chartsRes?.data?.allGames || []).map(
+      (slug: string) => ({
+        url: `${baseUrl}/record/${slug}`,
+        lastModified: now,
+        changeFrequency: "daily",
+        priority: 0.8,
+      })
+    )
+
+    const blogRoutes: MetadataRoute.Sitemap = (blogsRes?.data || []).map((b: any) => ({
+      url: `${baseUrl}/blog/${b.slug}`,
+      lastModified: b.updated_at || b.published_at ? new Date(b.updated_at || b.published_at) : now,
       changeFrequency: "weekly",
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/#rules`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/#contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-  ]
+    }))
+
+    return [...staticRoutes, ...recordRoutes, ...blogRoutes]
+  } catch {
+    return staticRoutes
+  }
 }

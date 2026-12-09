@@ -1,6 +1,9 @@
 "use client"
+
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
+import { apiUrl } from "@/lib/api-url"
 
 export default function LoginPage() {
   const [formData, setFormData] = useState({ username: "", password: "" })
@@ -10,123 +13,118 @@ export default function LoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsLoading(true)
     setError("")
-    if (formData.username === "admin" && formData.password === "admin123") {
-      localStorage.setItem("satta_auth_token", "authenticated")
-      localStorage.setItem(
-        "satta_user",
-        JSON.stringify({ username: "admin", role: "admin" })
-      )
-      router.push("/admin")
-    } else {
-      setError("Invalid username or password")
+
+    const username = formData.username.trim()
+    const password = formData.password
+
+    if (!username || username.length < 2) {
+      setError("Please enter a valid username.")
+      return
+    }
+    if (!password || password.length < 4) {
+      setError("Please enter your password.")
+      return
     }
 
-    setIsLoading(false)
+    try {
+      setIsLoading(true)
+      const response = await fetch(apiUrl("/api/auth/login"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      })
+      const result = await response.json()
+
+      if (response.ok && result.success && result.data?.token) {
+        localStorage.setItem("satta_auth_token", result.data.token)
+        localStorage.setItem("satta_user", JSON.stringify(result.data.user || { username, role: "admin" }))
+        router.push("/admin")
+      } else {
+        setError(result.error || "Invalid username or password")
+      }
+    } catch {
+      setError("Unable to reach authentication server. Please try again.")
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-zinc-900 to-black px-4">
+    <div className="min-h-screen flex items-center justify-center bg-black px-4">
       <div className="w-full max-w-md">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-extrabold text-yellow-400 drop-shadow">
-            A7 SATTA ADMIN
+        <div className="text-center mb-6">
+          <h1 className="text-3xl font-extrabold text-[#ffd800] uppercase tracking-wide">
+            Admin Portal Login
           </h1>
-          <p className="text-yellow-200 mt-2">Login to access admin panel</p>
+          <p className="text-gray-300 text-sm mt-1">Sign in with your administrator credentials</p>
         </div>
 
-        {/* Card */}
-        <div className="bg-white rounded-2xl shadow-2xl border-4 border-yellow-400 p-8">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Username */}
+        <div className="bg-white rounded-lg border-2 border-[#ffd800] p-6 sm:p-8 shadow-xl">
+          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             <div>
               <label
                 htmlFor="username"
-                className="block text-sm font-semibold text-gray-800 mb-2"
+                className="block text-sm font-bold text-black mb-1.5"
               >
-                👤 Username
+                Username
               </label>
               <input
                 type="text"
                 id="username"
                 name="username"
+                autoComplete="username"
                 value={formData.username}
-                onChange={(e) =>
-                  setFormData({ ...formData, username: e.target.value })
-                }
+                onChange={(e) => setFormData({ ...formData, username: e.target.value })}
                 required
-                placeholder="Enter your username"
-                className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:border-yellow-400 outline-none transition"
+                placeholder="Enter administrator username"
+                className="w-full px-3.5 py-2.5 rounded border border-[#333333] text-black focus:outline-none focus:ring-2 focus:ring-[#ffd800]"
               />
             </div>
 
-            {/* Password */}
             <div>
               <label
                 htmlFor="password"
-                className="block text-sm font-semibold text-gray-800 mb-2"
+                className="block text-sm font-bold text-black mb-1.5"
               >
-                🔒 Password
+                Password
               </label>
               <input
                 type="password"
                 id="password"
                 name="password"
+                autoComplete="current-password"
                 value={formData.password}
-                onChange={(e) =>
-                  setFormData({ ...formData, password: e.target.value })
-                }
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 required
-                placeholder="Enter your password"
-                className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:border-yellow-400 outline-none transition"
+                placeholder="Enter password"
+                className="w-full px-3.5 py-2.5 rounded border border-[#333333] text-black focus:outline-none focus:ring-2 focus:ring-[#ffd800]"
               />
             </div>
 
-            {/* Error */}
             {error && (
-              <div className="bg-red-100 border border-red-400 text-red-600 px-4 py-3 rounded-lg text-sm text-center">
-                ⚠️ {error}
+              <div
+                role="alert"
+                className="bg-red-50 border border-red-400 text-red-700 px-3.5 py-2.5 rounded text-sm font-semibold text-center"
+              >
+                {error}
               </div>
             )}
 
-            {/* Button */}
             <button
               type="submit"
               disabled={isLoading}
-              className={`w-full py-3 rounded-lg font-bold text-lg transition ${
-                isLoading
-                  ? "bg-gray-400 cursor-not-allowed text-gray-100"
-                  : "bg-black text-yellow-400 hover:bg-gray-800"
-              }`}
+              className="w-full py-3 rounded bg-black text-[#ffd800] font-bold text-base hover:bg-neutral-900 transition-colors disabled:opacity-50"
             >
-              {isLoading ? "🔄 Logging in..." : "🚀 LOGIN TO ADMIN"}
+              {isLoading ? "Signing in..." : "Sign In to Admin Panel"}
             </button>
           </form>
 
-          {/* Demo credentials */}
-          <div className="mt-6 bg-gray-100 border border-gray-300 rounded-lg p-4">
-            <h4 className="text-sm font-bold text-gray-700 mb-2">
-              🔑 Demo Credentials:
-            </h4>
-            <p className="text-xs text-gray-600">
-              <strong>Username:</strong> admin
-            </p>
-            <p className="text-xs text-gray-600">
-              <strong>Password:</strong> admin123
-            </p>
+          <div className="mt-5 text-center">
+            <Link href="/" className="text-xs font-bold text-gray-600 hover:underline">
+              ← Back to Public Portal
+            </Link>
           </div>
-        </div>
-
-        {/* Back to Home */}
-        <div className="text-center mt-6">
-          <a
-            href="/"
-            className="text-yellow-400 hover:underline font-bold text-sm"
-          >
-            ← Back to Home
-          </a>
         </div>
       </div>
     </div>

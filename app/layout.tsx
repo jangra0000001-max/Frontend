@@ -1,48 +1,74 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import type { Metadata, Viewport } from "next"
 import "./globals.css"
+import { getPublicSiteSettings } from "@/lib/portal-data"
 
-const inter = Inter({ subsets: ["latin"] })
-
-export const metadata: Metadata = {
-  title: "A7 Satta King - Live Results, Charts & Fast Updates | Satta King 2025",
-  description:
-    "Get fastest Satta King results, live charts, Gali result, Disawar result, Faridabad result, Ghaziabad result. Complete Satta King chart with historical data and game analysis.",
-  keywords:
-    "satta king, satta result, gali result, disawar result, faridabad result, ghaziabad result, satta chart, live results, satta king 2025, delhi bazaar, shri ganesh satta, taj result, new delhi result",
-  authors: [{ name: "A7 Satta King" }],
-  viewport: "width=device-width, initial-scale=1",
-  robots: "index, follow",
-  openGraph: {
-    title: "A7 Satta King - Live Results & Charts 2025",
-    description:
-      "Fastest Satta King results with live updates. Get Gali, Disawar, Faridabad, Ghaziabad results instantly.",
-    type: "website",
-    locale: "en_US",
-    siteName: "A7 Satta King",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "A7 Satta King - Live Results & Charts 2025",
-    description: "Fastest Satta King results with live updates.",
-  },
-    generator: 'v0.dev'
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ffd800",
 }
 
-export default function RootLayout({
+async function getSiteSettings() {
+  return getPublicSiteSettings()
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings()
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://a7-satta.com"
+
+  return {
+    title: settings.seoTitle || settings.siteName,
+    description: settings.seoDescription || settings.siteDescription,
+    keywords: settings.seoKeywords,
+    robots: "index, follow",
+    alternates: {
+      canonical: baseUrl,
+    },
+    icons: {
+      icon: settings.faviconUrl || "/icon.svg",
+    },
+    openGraph: {
+      title: settings.seoTitle || settings.siteName,
+      description: settings.seoDescription || settings.siteDescription,
+      type: "website",
+      locale: "en_IN",
+      siteName: settings.siteName,
+      url: baseUrl,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: settings.seoTitle || settings.siteName,
+      description: settings.seoDescription || settings.siteDescription,
+    },
+  }
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const settings = await getSiteSettings()
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://a7-satta.com"
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: settings.siteName,
+    url: baseUrl,
+    description: settings.seoDescription || settings.siteDescription,
+  }
+
   return (
     <html lang="en">
       <head>
-        <link rel="canonical" href="https://a7-satta.com" />
-        <meta name="theme-color" content="#FFD700" />
-        <link rel="icon" href="/favicon.ico" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
-      <body className={inter.className}>{children}</body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   )
 }

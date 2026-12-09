@@ -1,66 +1,115 @@
-import React from "react";
-import Header from "@/components/header";
-import { Phone, Mail, Clock, MessageCircle } from "lucide-react";
-import Link from "next/link";
-import Footer from "@/components/footer";
+"use client"
 
-const Page = () => {
+import React, { useState, useEffect } from "react"
+import Link from "next/link"
+import { apiUrl } from "@/lib/api-url"
+import { Phone, Mail, Clock, MessageCircle, MapPin } from "lucide-react"
+import Header from "@/components/header"
+import Footer from "@/components/footer"
+
+export default function ContactPage() {
+  const [settings, setSettings] = useState<any>(null)
+  const [pageDoc, setPageDoc] = useState<any>(null)
+
+  useEffect(() => {
+    Promise.all([
+      fetch(apiUrl("/api/latest-settings")).then((r) => r.json()).catch(() => null),
+      fetch(apiUrl("/api/pages/contact-us")).then((r) => r.json()).catch(() => null),
+    ]).then(([sRes, pRes]) => {
+      if (sRes?.success) setSettings(sRes.data)
+      if (pRes?.success) setPageDoc(pRes.data)
+    })
+  }, [])
+
+  const cfg = settings?.siteConfig || {}
+
   return (
-    <div>
-      <Header />
-      <section className="relative bg-gradient-to-br from-yellow-200 via-orange-100 to-yellow-50 py-16">
-        {/* Title Section */}
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="bg-gradient-to-r from-yellow-500 to-orange-400 shadow-lg border-2 border-black text-center py-6 mb-12 rounded-2xl">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-black drop-shadow">
-              📞 संपर्क करें
-            </h1>
-            <p className="text-black mt-3 font-medium text-lg">
-              किसी भी सहायता या जानकारी के लिए हमसे संपर्क करें
+    <div className="min-h-screen flex flex-col bg-white text-[#212529]">
+      <Header settings={settings} />
+
+      <main className="flex-1 py-8 px-3 sm:px-6">
+        <div className="ref-container max-w-4xl mx-auto space-y-6">
+          <div className="ref-gold-bar border border-[#333333] py-5 px-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-black">
+              {pageDoc?.title || "Contact Us"}
+            </h2>
+            <p className="text-xs sm:text-sm font-bold text-black/80 mt-1">
+              Reach out for record correction requests or informational support
             </p>
           </div>
 
-          {/* Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-            {/* WhatsApp */}
-            <Link
-              href="https://wa.me/919876543210"
-              target="_blank"
-              className="bg-white shadow-lg border-2 border-yellow-400 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:bg-yellow-400 hover:text-black hover:border-black transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl"
-            >
-              <MessageCircle className="w-10 h-10 text-green-600" />
-              <h2 className="text-2xl font-bold">WhatsApp</h2>
-              <p className="text-sm text-center text-gray-700">
-                सीधे WhatsApp पर चैट करें
+          {pageDoc?.content && (
+            <div
+              className="border border-[#333333] bg-white p-5 text-sm leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: pageDoc.content }}
+            />
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="border border-[#333333] bg-[#ffd800] p-6 flex flex-col items-center text-center gap-2">
+              <Mail className="w-8 h-8 text-black" />
+              <h3 className="font-extrabold text-base uppercase">Email Support</h3>
+              <p className="text-sm font-bold">{settings?.contactEmail || "support@a7-satta.com"}</p>
+            </div>
+
+            <div className="border border-[#333333] bg-white p-6 flex flex-col items-center text-center gap-2">
+              <Phone className="w-8 h-8 text-black" />
+              <h3 className="font-extrabold text-base uppercase">Contact Person</h3>
+              <p className="text-sm font-bold">
+                {cfg.contact_person_name || settings?.contactPhone || "ARUN BHAI"}
               </p>
-            </Link>
-
-            {/* Phone */}
-            <div className="bg-white shadow-lg border-2 border-orange-400 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:bg-orange-400 hover:text-black hover:border-black transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
-              <Phone className="w-10 h-10 text-blue-600" />
-              <h2 className="text-2xl font-bold">फ़ोन सपोर्ट</h2>
-              <p className="text-sm">+91 98765 43210</p>
             </div>
 
-            {/* Email */}
-            <div className="bg-white shadow-lg border-2 border-yellow-400 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:bg-yellow-400 hover:text-black hover:border-black transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
-              <Mail className="w-10 h-10 text-red-600" />
-              <h2 className="text-2xl font-bold">ईमेल सपोर्ट</h2>
-              <p className="text-sm">support@a7satta.com</p>
+            <div className="border border-[#333333] bg-white p-6 flex flex-col items-center text-center gap-2">
+              <MapPin className="w-8 h-8 text-black" />
+              <h3 className="font-extrabold text-base uppercase">Location</h3>
+              <p className="text-sm font-bold">{settings?.contactAddress || "New Delhi, India"}</p>
             </div>
 
-            {/* Support Time */}
-            <div className="bg-white shadow-lg border-2 border-orange-400 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:bg-orange-400 hover:text-black hover:border-black transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
-              <Clock className="w-10 h-10 text-purple-600" />
-              <h2 className="text-2xl font-bold">सपोर्ट समय</h2>
-              <p className="text-sm">24/7 उपलब्ध</p>
+            <div className="border border-[#333333] bg-[#ffd800] p-6 flex flex-col items-center text-center gap-2">
+              <Clock className="w-8 h-8 text-black" />
+              <h3 className="font-extrabold text-base uppercase">Support Hours</h3>
+              <p className="text-sm font-bold">24/7 Informational Support (IST)</p>
             </div>
           </div>
-        </div>
-      </section>
-      <Footer />
-    </div>
-  );
-};
 
-export default Page;
+          {(cfg.contact_whatsapp_url || cfg.contact_telegram_url) && (
+            <div className="border border-[#333333] bg-black text-white p-6 text-center space-y-3">
+              <MessageCircle className="w-8 h-8 text-[#ffd800] mx-auto" />
+              <div className="font-bold text-base">
+                {cfg.contact_person_name || "Official Contact Channels"}
+              </div>
+              {cfg.contact_description && (
+                <p className="text-xs text-gray-300 max-w-xl mx-auto">{cfg.contact_description}</p>
+              )}
+              <div className="flex flex-wrap justify-center gap-3 pt-1">
+                {cfg.contact_whatsapp_url && (
+                  <Link
+                    href={cfg.contact_whatsapp_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block bg-[#16a34a] text-white font-bold text-sm px-6 py-2 rounded-full"
+                  >
+                    WhatsApp Chat
+                  </Link>
+                )}
+                {cfg.contact_telegram_url && (
+                  <Link
+                    href={cfg.contact_telegram_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block bg-[#0284c7] text-white font-bold text-sm px-6 py-2 rounded-full"
+                  >
+                    Telegram Join
+                  </Link>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <Footer settings={settings} />
+    </div>
+  )
+}

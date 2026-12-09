@@ -8,8 +8,7 @@
     "dev": "next dev",
     "lint": "next lint",
     "start": "next start",
-    "seed": "ts-node --transpile-only scripts/seed-nov-2025-results.ts",
-    "seed:gwalior": "tsx scripts/seed-gwalior-data.ts"
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

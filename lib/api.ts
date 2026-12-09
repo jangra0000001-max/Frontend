@@ -24,9 +24,9 @@ class ApiClient {
   ): Promise<ApiResponse<T>> {
     const url = `${this.baseURL}${endpoint}`
     
-    const headers: HeadersInit = {
+    const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      ...options.headers,
+      ...(options.headers as Record<string, string> | undefined),
     }
 
     if (this.token) {
@@ -190,7 +190,7 @@ class ApiClient {
 
   // Auth API
   async login(username: string, password: string) {
-    const response = await this.request('/auth/login', {
+    const response = await this.request<{ token?: string; user?: any }>('/auth/login', {
       method: 'POST',
       body: JSON.stringify({ username, password }),
     })

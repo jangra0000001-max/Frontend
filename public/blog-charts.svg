@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#080a0e"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#111827" stroke="#ffd800" stroke-width="4"/>
+  <rect x="48" y="48" width="704" height="64" rx="6" fill="#ffd800"/>
+  <text x="400" y="90" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" fill="#000000" text-anchor="middle">MONTHLY &amp; YEARLY RECORD CHARTS</text>
+  <g fill="#1f2937" stroke="#ffd800" stroke-width="2">
+    <rect x="64" y="140" width="150" height="72" rx="6"/>
+    <rect x="238" y="140" width="150" height="72" rx="6"/>
+    <rect x="412" y="140" width="150" height="72" rx="6"/>
+    <rect x="586" y="140" width="150" height="72" rx="6"/>
+    <rect x="64" y="232" width="150" height="72" rx="6"/>
+    <rect x="238" y="232" width="150" height="72" rx="6"/>
+    <rect x="412" y="232" width="150" height="72" rx="6"/>
+    <rect x="586" y="232" width="150" height="72" rx="6"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffd800" text-anchor="middle">
+    <text x="139" y="185">01</text>
+    <text x="313" y="185">09</text>
+    <text x="487" y="185">33</text>
+    <text x="661" y="185">87</text>
+    <text x="139" y="277">00</text>
+    <text x="313" y="277">42</text>
+    <text x="487" y="277">23</text>
+    <text x="661" y="277">90</text>
+  </g>
+  <text x="400" y="375" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">DATE-WISE ARCHIVAL MATRIX • PRESERVING LEADING ZEROS</text>
+</svg>

@@ -1,354 +1,183 @@
 "use client"
-import { useState, useEffect, useRef } from 'react'
-import Header from "@/components/header"
-import LiveResults from "@/components/live-results"
-import Schedule from "@/components/schedule"
-import ResultsTables from "@/components/results-tables"
-import GameSchedule from "@/components/game-schedule"
-import HistoricalCharts from "@/components/historical-charts"
-import ImportantNotices from "@/components/important-notices"
-import Footer from "@/components/footer"
-import { 
-  LiveResultsSkeleton, 
-  ScheduleSkeleton, 
-  ResultsTablesSkeleton,
-  GameScheduleSkeleton,
-  HistoricalChartsSkeleton
-} from "@/components/skeleton-loaders"
 
-interface HomeData {
-  todaysResults: any[]
-  yesterdaysResults: any[]
-  latestResults: any[]
-  socialLinks: any[]
-  settings: any
-  schedules: any[]
-  yearCharts: any[]
-  gamesWithYears: any
-  stats: any
+import { useState, useEffect, useCallback } from "react"
+import Header from "@/components/header"
+import HeroAndBanner, { PortalGameItem } from "@/components/portal/hero-and-banner"
+import NoticesAndKhaiwals from "@/components/portal/notices-and-khaiwals"
+import LiveTables from "@/components/portal/live-tables"
+import ContactAdvertiserBox from "@/components/portal/contact-advertiser-box"
+import HistoricalCharts from "@/components/historical-charts"
+import InformationalSection, { InfoBlockItem } from "@/components/informational-section"
+import FaqSection from "@/components/faq-section"
+import LatestBlogs from "@/components/latest-blogs"
+import Footer from "@/components/footer"
+import { LiveResultsSkeleton, ResultsTablesSkeleton } from "@/components/skeleton-loaders"
+import { apiUrl } from "@/lib/api-url"
+import { KhaiwalCardRow, SiteConfigRow } from "@/lib/types"
+
+interface PortalPayload {
+  siteConfig: SiteConfigRow | null
+  heroFeatured: PortalGameItem[]
+  specialBanner: PortalGameItem[]
+  table1: PortalGameItem[]
+  table2: PortalGameItem[]
+  allGames: PortalGameItem[]
+  khaiwalCards: KhaiwalCardRow[]
+  infoBlocks: InfoBlockItem[]
+  faqs: any[]
+  blogs: any[]
+  availableYears: number[]
+  istMeta?: {
+    today: string
+    yesterday: string
+    serverTimeISO: string
+  }
 }
 
 export default function Home() {
-  const [data, setData] = useState<HomeData | null>(null)
-  const [loadingStates, setLoadingStates] = useState({
-    latestResults: true,
-    socialLinks: true,
-    settings: true,
-    schedules: false,
-    yearCharts: false
-  })
+  const [portal, setPortal] = useState<PortalPayload | null>(null)
+  const [needsSetup, setNeedsSetup] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
 
-  const fetchedFlags = useRef({
-    schedules: false,
-    resultsTables: false,
-    gameSchedule: false,
-    historicalCharts: false
-  })
-
-  const scheduleRef = useRef<HTMLDivElement>(null)
-  const resultsTablesRef = useRef<HTMLDivElement>(null)
-  const gameScheduleRef = useRef<HTMLDivElement>(null)
-  const historicalChartsRef = useRef<HTMLDivElement>(null)
-
-  const fetchSchedules = async () => {
-    setLoadingStates(prev => ({ ...prev, schedules: true }))
+  const fetchPortalData = useCallback(async (isManual = false) => {
+    if (isManual) setRefreshing(true)
     try {
-      const schedulesRes = await fetch('/api/latest-schedules')
-      const schedulesData = await schedulesRes.json()
-      if (schedulesData.success) {
-        setData(prev => ({
-          todaysResults: prev?.todaysResults || [],
-          yesterdaysResults: prev?.yesterdaysResults || [],
-          latestResults: prev?.latestResults || [],
-          socialLinks: prev?.socialLinks || [],
-          settings: prev?.settings || {},
-          schedules: schedulesData.data,
-          yearCharts: prev?.yearCharts || [],
-          gamesWithYears: prev?.gamesWithYears || {},
-          stats: prev?.stats || {}
-        }))
+      const res = await fetch(apiUrl("/api/portal"), { cache: "no-store" })
+      const json = await res.json()
+      setNeedsSetup(Boolean(json?.needsSetup))
+      if (json.success && json.data) {
+        setPortal(json.data)
       }
     } catch (error) {
-      console.error('Error fetching schedules:', error)
+      console.error("Error loading portal data:", error)
+      setNeedsSetup(true)
     } finally {
-      setLoadingStates(prev => ({ ...prev, schedules: false }))
+      setLoading(false)
+      setRefreshing(false)
     }
-  }
-
-  const fetchYearCharts = async () => {
-    setLoadingStates(prev => ({ ...prev, yearCharts: true }))
-    try {
-      const chartsRes = await fetch('/api/latest-yearcharts')
-      const chartsData = await chartsRes.json()
-      if (chartsData.success) {
-        setData(prev => ({
-          todaysResults: prev?.todaysResults || [],
-          yesterdaysResults: prev?.yesterdaysResults || [],
-          latestResults: prev?.latestResults || [],
-          socialLinks: prev?.socialLinks || [],
-          settings: prev?.settings || {},
-          schedules: prev?.schedules || [],
-          yearCharts: [],
-          gamesWithYears: chartsData.data.gamesWithYears || {},
-          stats: prev?.stats || {}
-        }))
-      }
-    } catch (error) {
-      console.error('Error fetching games with years:', error)
-    } finally {
-      setLoadingStates(prev => ({ ...prev, yearCharts: false }))
-    }
-  }
-
-  useEffect(() => {
-    fetchEssentialData()
   }, [])
 
   useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: '200px',
-      threshold: 0.1
-    }
+    fetchPortalData(false)
+    // Automatic 30-second background polling for live IST reveals
+    const poll = setInterval(() => {
+      fetchPortalData(false)
+    }, 30000)
+    return () => clearInterval(poll)
+  }, [fetchPortalData])
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const targetId = entry.target.getAttribute('data-section-id')
-          
-          if (targetId === 'schedules' && !fetchedFlags.current.schedules) {
-            fetchedFlags.current.schedules = true
-            fetchSchedules()
-          } else if (targetId === 'resultsTables' && !fetchedFlags.current.resultsTables) {
-            fetchedFlags.current.resultsTables = true
-            // Results tables data already loaded, no API call needed
-            setLoadingStates(prev => ({ ...prev, latestResults: false }))
-          } else if (targetId === 'gameSchedule' && !fetchedFlags.current.gameSchedule) {
-            fetchedFlags.current.gameSchedule = true
-            if (!fetchedFlags.current.schedules) {
-              fetchedFlags.current.schedules = true
-              fetchSchedules()
-            }
-          } else if (targetId === 'historicalCharts' && !fetchedFlags.current.historicalCharts) {
-            fetchedFlags.current.historicalCharts = true
-            fetchYearCharts()
-          }
-        }
-      })
-    }, observerOptions)
+  const cfg = portal?.siteConfig
 
-    const timeoutId = setTimeout(() => {
-      if (scheduleRef.current) observer.observe(scheduleRef.current)
-      if (resultsTablesRef.current) observer.observe(resultsTablesRef.current)
-      if (gameScheduleRef.current) observer.observe(gameScheduleRef.current)
-      if (historicalChartsRef.current) observer.observe(historicalChartsRef.current)
-    }, 100)
-
-    return () => {
-      clearTimeout(timeoutId)
-      observer.disconnect()
-    }
-    // Only run once on mount - don't re-run when data changes
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  const fetchEssentialData = async () => {
-    try {
-      const settingsRes = await fetch('/api/latest-settings')
-      const settingsData = await settingsRes.json()
-      if (settingsData.success) {
-        setData(prev => ({
-          todaysResults: prev?.todaysResults || [],
-          yesterdaysResults: prev?.yesterdaysResults || [],
-          latestResults: prev?.latestResults || [],
-          socialLinks: prev?.socialLinks || [],
-          settings: settingsData.data,
-          schedules: prev?.schedules || [],
-          yearCharts: prev?.yearCharts || [],
-          gamesWithYears: prev?.gamesWithYears || {},
-          stats: prev?.stats || {}
-        }))
-      }
-    } catch (error) {
-      console.error('Error fetching settings:', error)
-    } finally {
-      setLoadingStates(prev => ({ ...prev, settings: false }))
-    }
-
-    try {
-      const socialRes = await fetch('/api/social')
-      const socialData = await socialRes.json()
-      if (socialData.success) {
-        setData(prev => ({
-          todaysResults: prev?.todaysResults || [],
-          yesterdaysResults: prev?.yesterdaysResults || [],
-          latestResults: prev?.latestResults || [],
-          socialLinks: socialData.data,
-          settings: prev?.settings || {},
-          schedules: prev?.schedules || [],
-          yearCharts: prev?.yearCharts || [],
-          gamesWithYears: prev?.gamesWithYears || {},
-          stats: prev?.stats || {}
-        }))
-      }
-    } catch (error) {
-      console.error('Error fetching social links:', error)
-    } finally {
-      setLoadingStates(prev => ({ ...prev, socialLinks: false }))
-    }
-
-    try {
-      const resultsRes = await fetch('/api/latest-results')
-      const resultsData = await resultsRes.json()
-      if (resultsData.success) {
-        setData(prev => ({
-          todaysResults: resultsData.data.todaysResults,
-          yesterdaysResults: resultsData.data.yesterdaysResults,
-          latestResults: resultsData.data.latestResults,
-          socialLinks: prev?.socialLinks || [],
-          settings: prev?.settings || {},
-          schedules: prev?.schedules || [],
-          yearCharts: prev?.yearCharts || [],
-          gamesWithYears: prev?.gamesWithYears || {},
-          stats: prev?.stats || {}
-        }))
-      }
-    } catch (error) {
-      console.error('Error fetching latest results:', error)
-    } finally {
-      setLoadingStates(prev => ({ ...prev, latestResults: false }))
-    }
-  }
-
-  const handleRefresh = async () => {
-    setRefreshing(true)
-    fetchedFlags.current = {
-      schedules: false,
-      resultsTables: false,
-      gameSchedule: false,
-      historicalCharts: false
-    }
-    setLoadingStates({
-      latestResults: true,
-      socialLinks: true,
-      settings: true,
-      schedules: false,
-      yearCharts: false
-    })
-    await fetchEssentialData()
-    setRefreshing(false)
+  const headerFooterSettings = {
+    siteName: cfg?.site_logo_text || "A7SATTA",
+    siteTagline: cfg?.site_title || "A7SATTA OFFICIAL",
+    siteLogoText: cfg?.site_logo_text || "A7SATTA",
+    marqueeText:
+      cfg?.marquee_text ||
+      "!! DISCLAIMER - This is a non-commercial website. View this site at your own risk. All information on this website is archival reference only.",
+    footerContent: cfg?.footer_copyright || "",
+    disclaimer: cfg?.footer_disclaimer || "",
   }
 
   return (
-    <div style={{ backgroundColor: "#ffffff", minHeight: "100vh" }}>
-      <Header settings={data?.settings} />
-      {loadingStates.latestResults ? (
-        <LiveResultsSkeleton />
-      ) : (
-        <LiveResults data={data} />
+    <div className="min-h-screen bg-white text-[#212529]">
+      <Header settings={headerFooterSettings} />
+
+      {needsSetup && (
+        <div className="bg-red-700 text-white text-center text-xs sm:text-sm font-bold px-4 py-2.5 border-b-2 border-[#ffd800]">
+          Backend server unreachable at{" "}
+          <code className="bg-black/40 px-1.5 py-0.5 rounded">{apiUrl("/api/portal")}</code>.
+          Start the standalone MongoDB backend with{" "}
+          <code className="bg-black/40 px-1.5 py-0.5 rounded">npm run dev:backend</code>.
+        </div>
       )}
 
-      <div ref={scheduleRef} data-section-id="schedules">
-      {loadingStates.schedules ? (
-        <ScheduleSkeleton />
-      ) : (
-          <Schedule data={{ ...data, settings: data?.settings }} />
-      )}
-      </div>
+      <main className="space-y-4">
+        {loading ? (
+          <>
+            <LiveResultsSkeleton />
+            <ResultsTablesSkeleton />
+          </>
+        ) : (
+          <>
+            <HeroAndBanner
+              heroTagline={
+                cfg?.hero_top_hindi_tagline ||
+                "यहाँ सबसे तेज और सटीक सट्टा रिज़ल्ट अपडेट किए जाते हैं।"
+              }
+              heroFeatured={portal?.heroFeatured || []}
+              specialBanner={portal?.specialBanner || []}
+              serverTimeISO={portal?.istMeta?.serverTimeISO}
+            />
 
-      <div ref={resultsTablesRef} data-section-id="resultsTables">
-        {loadingStates.latestResults && !data?.todaysResults ? (
-        <ResultsTablesSkeleton />
-      ) : (
-        <ResultsTables data={data} />
-      )}
-      </div>
+            <NoticesAndKhaiwals
+              whatsappPromoText={cfg?.whatsapp_promo_text}
+              whatsappChannelUrl={cfg?.whatsapp_channel_url}
+              notice1={cfg?.highlight_notice_1}
+              notice1Url={cfg?.highlight_notice_1_url}
+              notice2={cfg?.highlight_notice_2}
+              notice2Url={cfg?.highlight_notice_2_url}
+              khaiwalCards={portal?.khaiwalCards || []}
+            />
 
-      <div ref={gameScheduleRef} data-section-id="gameSchedule">
-      {loadingStates.schedules ? (
-        <GameScheduleSkeleton />
-      ) : (
-        <GameSchedule data={data} />
-      )}
-      </div>
+            <LiveTables table1={portal?.table1 || []} table2={portal?.table2 || []} />
 
-      <div ref={historicalChartsRef} data-section-id="historicalCharts">
-      {loadingStates.yearCharts ? (
-        <HistoricalChartsSkeleton />
-      ) : (
-        <HistoricalCharts data={data} />
-      )}
-      </div>
+            <ContactAdvertiserBox
+              greeting={cfg?.contact_greeting}
+              description={cfg?.contact_description}
+              personName={cfg?.contact_person_name}
+              warningNote={cfg?.contact_warning_note}
+              whatsappUrl={cfg?.contact_whatsapp_url}
+              telegramUrl={cfg?.contact_telegram_url}
+            />
+          </>
+        )}
 
-      <ImportantNotices settings={data?.settings} />
-      <Footer settings={data?.settings} />
+        <HistoricalCharts
+          games={(portal?.allGames || []).map((g) => ({
+            id: g.id,
+            name: g.name,
+            slug: g.slug,
+          }))}
+          availableYears={portal?.availableYears || []}
+          defaultYear={cfg?.default_chart_year}
+        />
 
+        <InformationalSection
+          siteName={headerFooterSettings.siteLogoText}
+          websiteIntroduction={cfg?.hero_top_hindi_tagline}
+          infoBlocks={portal?.infoBlocks || []}
+        />
+
+        <FaqSection initialFaqs={portal ? portal.faqs : undefined} />
+
+        <LatestBlogs
+          siteName={headerFooterSettings.siteLogoText}
+          initialBlogs={portal ? portal.blogs : undefined}
+        />
+      </main>
+
+      <Footer settings={headerFooterSettings} />
+
+      {/* Floating Refresh Button */}
       <button
-        onClick={handleRefresh}
-        disabled={refreshing || Object.values(loadingStates).some(loading => loading)}
-        style={{
-          position: "fixed",
-          bottom: "24px",
-          right: "24px",
-          backgroundColor: "#000",
-          color: "#fff",
-          border: "none",
-          borderRadius: "8px",
-          padding: "12px 20px",
-          fontSize: "16px",
-          fontWeight: "bold",
-          cursor: refreshing || Object.values(loadingStates).some(loading => loading) ? "not-allowed" : "pointer",
-          display: "flex",
-          alignItems: "center",
-          gap: "10px",
-          boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
-          zIndex: 1000,
-          transition: "all 0.3s ease",
-          opacity: refreshing || Object.values(loadingStates).some(loading => loading) ? 0.6 : 1,
-        }}
-        onMouseEnter={(e) => {
-          if (!refreshing && !Object.values(loadingStates).some(loading => loading)) {
-            e.currentTarget.style.transform = "scale(1.05)"
-            e.currentTarget.style.boxShadow = "0 6px 16px rgba(0,0,0,0.4)"
-          }
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.transform = "scale(1)"
-          e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.3)"
-        }}
-        title="Refresh Page Data"
+        type="button"
+        onClick={() => fetchPortalData(true)}
+        disabled={refreshing || loading}
+        title="Refresh Live Results"
+        className="no-print fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-black text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full border border-white/20 shadow-lg hover:scale-105 transition-transform disabled:opacity-60"
       >
         <span>Refresh</span>
-        <div
-          className={refreshing ? "refresh-icon-spin" : ""}
-          style={{
-            width: "32px",
-            height: "32px",
-            backgroundColor: "#007BFF",
-            borderRadius: "50%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "18px",
-            color: "#fff",
-          }}
+        <span
+          className={`w-7 h-7 rounded-full bg-[#2563eb] text-white flex items-center justify-center text-sm ${
+            refreshing ? "animate-spin" : ""
+          }`}
+          aria-hidden="true"
         >
-          🔄
-        </div>
+          ↻
+        </span>
       </button>
-
-      <style dangerouslySetInnerHTML={{
-        __html: `
-          @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-          }
-          .refresh-icon-spin {
-            animation: spin 1s linear infinite;
-          }
-        `
-      }} />
     </div>
   )
 }

@@ -1,222 +1,147 @@
 "use client"
-import React, { useState, useEffect } from 'react'
-import Header from '@/components/header'
-import Footer from '@/components/footer'
-import { useParams } from "next/navigation"
 
-interface ChartData {
-  game: string
-  year: string
-  chartData: string[][]
-  createdAt: string
-  updatedAt: string
+import React, { useState, useEffect, useCallback } from "react"
+import { useParams } from "next/navigation"
+import Link from "next/link"
+import { apiUrl } from "@/lib/api-url"
+import Header from "@/components/header"
+import Footer from "@/components/footer"
+import { normalizeResultValue } from "@/lib/timezone"
+
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+]
+
+function parseSlug(slug: string): [string, string] {
+  const lastDashIndex = slug.lastIndexOf("-")
+  if (lastDashIndex === -1) return [slug, String(new Date().getFullYear())]
+  return [slug.substring(0, lastDashIndex), slug.substring(lastDashIndex + 1)]
 }
 
-const page = () => {
-  const months = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
-  ]
-  
+export default function YearChartDetailPage() {
   const params = useParams()
-  const slug = params?.chart as string
+  const slug = String(params?.chart || "")
+  const [game, year] = parseSlug(slug)
+
+  const [settings, setSettings] = useState<any>(null)
   const [chartData, setChartData] = useState<string[][]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [game, setGame] = useState<string>("")
-  const [year, setYear] = useState<string>("")
 
-  const getGameAndYear = (slug: string) => {
-    const lastDashIndex = slug.lastIndexOf("-")
-    if (lastDashIndex === -1) return ["gali", "2023"]
-    const game = slug.substring(0, lastDashIndex)
-    const year = slug.substring(lastDashIndex + 1)
-    return [game, year]
-  }
-
-  useEffect(() => {
-    if (slug) {
-      const [gameName, yearValue] = getGameAndYear(slug)
-      setGame(gameName)
-      setYear(yearValue)
-      fetchChartData(gameName, yearValue)
-    }
-  }, [slug])
-
-  const fetchChartData = async (gameName: string, yearValue: string) => {
+  const fetchChartData = useCallback(async () => {
+    if (!game || !year) return
     try {
       setLoading(true)
       setError(null)
-      
-      const response = await fetch(`/api/yearchart/${gameName}/${yearValue}`)
-      const result = await response.json()
-      
-      if (result.success) {
-        setChartData(result.data.chartData || generateEmptyChart())
+      const [settingsRes, chartRes] = await Promise.all([
+        fetch(apiUrl("/api/latest-settings")).then((r) => r.json()).catch(() => null),
+        fetch(apiUrl(`/api/yearchart/${encodeURIComponent(game)}/${encodeURIComponent(year)}`)).then((r) =>
+          r.json()
+        ),
+      ])
+
+      if (settingsRes?.success) setSettings(settingsRes.data)
+      if (chartRes?.success && Array.isArray(chartRes.data?.chartData)) {
+        setChartData(chartRes.data.chartData)
       } else {
-        setError(result.error || 'Failed to fetch chart data')
-        setChartData(generateEmptyChart())
+        setError(chartRes?.error || "Failed to load yearly chart")
       }
-    } catch (err) {
-      console.error('Error fetching chart data:', err)
-      setError('Failed to fetch chart data')
-      setChartData(generateEmptyChart())
+    } catch {
+      setError("Network error while loading yearly chart")
     } finally {
       setLoading(false)
     }
-  }
+  }, [game, year])
 
-  const generateEmptyChart = () => {
-    return Array.from({ length: 31 }, (_, i) => {
-      const row = []
-      row.push(i + 1 < 10 ? `0${i + 1}` : `${i + 1}`)
-      for (let j = 0; j < 12; j++) {
-        row.push("-")
-      }
-      return row
-    })
-  }
+  useEffect(() => {
+    fetchChartData()
+  }, [fetchChartData])
 
-  const updateChartData = async (dayIndex: number, monthIndex: number, value: string) => {
-    try {
-      const newChartData = [...chartData]
-      newChartData[dayIndex][monthIndex + 1] = value // +1 because first column is day number
-      
-      setChartData(newChartData)
-      
-      // Save to database
-      const response = await fetch(`/api/yearchart/${game}/${year}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          chartData: newChartData
-        })
-      })
-      
-      const result = await response.json()
-      if (!result.success) {
-        console.error('Failed to save chart data:', result.error)
-      }
-    } catch (err) {
-      console.error('Error updating chart data:', err)
-    }
-  }
-
-  const generateRandomData = () => {
-    const newData = Array.from({ length: 31 }, (_, i) => {
-      const row = []
-      row.push(i + 1 < 10 ? `0${i + 1}` : `${i + 1}`)
-      for (let j = 0; j < 12; j++) {
-        if (Math.random() < 0.7) {
-          row.push(Math.floor(Math.random() * 100).toString().padStart(2, "0"))
-        } else {
-          row.push("-")
-        }
-      }
-      return row
-    })
-    setChartData(newData)
-    
-    // Save to database
-    fetch(`/api/yearchart/${game}/${year}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        chartData: newData
-      })
-    })
-  }
-
-  if (loading) {
-    return (
-      <>
-        <Header />
-        <div className="min-h-screen w-full bg-white font-sans flex items-center justify-center">
-          <div className="text-center">
-            <div className="text-2xl font-bold text-black mb-4">Loading Chart Data...</div>
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-yellow-500 mx-auto"></div>
-          </div>
-        </div>
-        <Footer />
-      </>
-    )
-  }
+  const displayName = game.replace(/-/g, " ").toUpperCase()
 
   return (
-    <>
-      <Header />
-      <div className="min-h-screen w-full bg-white font-sans">   
-        <div className="bg-yellow-400 text-center py-5 border-b-4 border-yellow-700">
-          <span className="text-2xl md:text-3xl font-bold text-black tracking-wide">
-            {game?.charAt(0).toUpperCase() + game?.slice(1)} -- {year}
-          </span>
-          <div className="mt-2">
-            <button
-              onClick={generateRandomData}
-              className="bg-red-600 text-white px-4 py-2 rounded font-bold hover:bg-red-700 transition-colors"
-            >
-              Generate Random Data
-            </button>
+    <div className="min-h-screen flex flex-col bg-white text-[#212529]">
+      <Header settings={settings} />
+
+      <main className="flex-1 py-6 px-2 sm:px-4">
+        <div className="ref-container space-y-5">
+          <div className="text-xs font-semibold text-gray-600 flex items-center gap-2">
+            <Link href="/" className="hover:underline text-black">
+              Home
+            </Link>
+            <span>/</span>
+            <Link href="/yearchart" className="hover:underline text-black">
+              Charts
+            </Link>
+            <span>/</span>
+            <span className="text-black font-bold">
+              {displayName} {year}
+            </span>
           </div>
-        </div>
-        
-        {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 mx-4 mt-4 rounded">
-            {error}
+
+          <div className="ref-gold-bar border border-[#333333] py-4 px-4">
+            <h2 className="text-xl sm:text-2xl font-extrabold uppercase">
+              {displayName} YEARLY CHART {year}
+            </h2>
           </div>
-        )}
-        
-        <div className="overflow-x-auto w-full">
-          <table className="w-max min-w-full border border-gray-400 text-center">
-            <thead>
-              <tr>
-                <th className="bg-red-600 text-white font-bold px-2 py-2 border border-gray-400 min-w-[60px] sticky left-0 z-10">
-                  {year}
-                </th>
-                {months.map((month) => (
-                  <th key={month} className="bg-yellow-300 text-black font-bold px-2 py-2 border border-gray-400 min-w-[100px] whitespace-nowrap">
-                    {month}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {chartData.map((row, i) => (
-                <tr key={row[0]}>
-                  <td className="bg-red-500 text-white font-bold px-2 py-1 border border-gray-400 min-w-[60px] sticky left-0 z-10">
-                    {row[0]}
-                  </td>
-                  {row.slice(1).map((cell, j) => (
-                    <td key={j} className="bg-white text-black px-2 py-1 border border-gray-400 min-w-[100px] whitespace-nowrap">
-                      <input
-                        type="text"
-                        value={cell}
-                        onChange={(e) => updateChartData(i, j, e.target.value)}
-                        className="w-full text-center border-none outline-none bg-transparent"
-                        maxLength={2}
-                        placeholder="-"
-                      />
-                    </td>
+
+          {loading ? (
+            <div className="border border-[#333333] py-12 text-center font-bold text-gray-700">
+              Loading {displayName} {year} chart...
+            </div>
+          ) : error ? (
+            <div className="border border-red-400 bg-red-50 text-red-700 py-8 px-4 text-center">
+              <div className="font-bold mb-2">{error}</div>
+              <button
+                onClick={fetchChartData}
+                className="bg-black text-[#ffd800] px-5 py-2 rounded font-bold text-sm"
+              >
+                Retry
+              </button>
+            </div>
+          ) : (
+            <div className="w-full overflow-x-auto border border-gray-200 bg-white">
+              <table className="w-full bg-white text-center min-w-[900px] border-collapse">
+                <thead>
+                  <tr className="bg-white text-black font-extrabold text-xs sm:text-sm border-b border-gray-200">
+                    <th className="py-3 px-2 sticky left-0 bg-white z-10 min-w-[60px]">{year}</th>
+                    {MONTHS.map((m) => (
+                      <th key={m} className="py-3 px-2 whitespace-nowrap uppercase">
+                        {m.slice(0, 3)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {chartData.map((row, idx) => (
+                    <tr key={row[0] || idx} className="border-b border-gray-100 hover:bg-amber-50/30">
+                      <td className="py-2.5 px-2 font-bold text-[13px] text-[#1d4ed8] bg-white sticky left-0 z-10">
+                        {Number(row[0]) || idx + 1}
+                      </td>
+                      {row.slice(1, 13).map((cell, cIdx) => {
+                        const normalized = normalizeResultValue(cell)
+                        return (
+                          <td
+                            key={cIdx}
+                            className={`py-2.5 px-2 font-bold text-[13px] ${
+                              normalized ? "text-[#1d4ed8]" : "text-gray-800"
+                            }`}
+                          >
+                            {normalized ?? "-"}
+                          </td>
+                        )
+                      })}
+                    </tr>
                   ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
-        
-        <div className="bg-yellow-300 text-black text-center py-4 mt-8">
-          <div className="text-sm">
-            <strong>Note:</strong> Click on any cell to edit the value. Data is automatically saved to the database.
-          </div>
-        </div>
-      </div>
-      <Footer />      
-    </>
+      </main>
+
+      <Footer settings={settings} />
+    </div>
   )
 }
-
-export default page
