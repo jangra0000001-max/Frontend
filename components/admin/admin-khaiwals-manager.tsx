@@ -105,7 +105,7 @@ export default function AdminKhaiwalsManager() {
     <div className="space-y-6">
       <form
         onSubmit={handleSubmit}
-        className="bg-white border border-gray-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-4"
+        className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold text-gray-900 flex items-center gap-2">

@@ -169,33 +169,40 @@ export default function AdminBulkChart() {
           Loading {MONTHS[month - 1]} {year} grid...
         </div>
       ) : (
-        <div className="bg-white border border-gray-200 rounded-xl p-3 sm:p-5 shadow-sm">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-5 shadow-sm">
           <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-3">
-            {days.map((d, idx) => (
-              <div
-                key={d.result_date}
-                className="border border-gray-300 rounded-lg p-2 bg-gray-50 flex flex-col items-center gap-1"
-              >
-                <span className="text-[11px] font-extrabold text-gray-600">
-                  Day {d.day}
-                </span>
-                <input
-                  aria-label={`Day ${d.day} number`}
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={2}
-                  placeholder="--"
-                  value={d.result_number}
-                  onChange={(e) => {
-                    const val = e.target.value.replace(/\D/g, "").slice(0, 2)
-                    setDays((prev) =>
-                      prev.map((row, rIdx) => (rIdx === idx ? { ...row, result_number: val } : row))
-                    )
-                  }}
-                  className="w-full h-11 text-center font-black text-lg border-2 border-gray-300 focus:border-black rounded-md bg-white"
-                />
-              </div>
-            ))}
+            {days.map((d, idx) => {
+              const hasValue = Boolean(d.result_number && d.result_number.trim())
+              return (
+                <div
+                  key={d.result_date}
+                  className={`border rounded-xl p-2 flex flex-col items-center gap-1 transition-colors ${
+                    hasValue
+                      ? "border-emerald-300 bg-emerald-50/40"
+                      : "border-slate-200 bg-slate-50"
+                  }`}
+                >
+                  <span className="text-[11px] font-bold text-slate-600">
+                    Day {d.day}
+                  </span>
+                  <input
+                    aria-label={`Day ${d.day} number`}
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={2}
+                    placeholder="--"
+                    value={d.result_number}
+                    onChange={(e) => {
+                      const val = e.target.value.replace(/\D/g, "").slice(0, 2)
+                      setDays((prev) =>
+                        prev.map((row, rIdx) => (rIdx === idx ? { ...row, result_number: val } : row))
+                      )
+                    }}
+                    className="w-full h-11 text-center font-black text-lg tracking-wider border-2 border-slate-300 focus:border-slate-900 rounded-lg bg-white focus:outline-none"
+                  />
+                </div>
+              )
+            })}
           </div>
         </div>
       )}

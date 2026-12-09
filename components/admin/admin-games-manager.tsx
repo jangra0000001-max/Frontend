@@ -168,7 +168,7 @@ export default function AdminGamesManager() {
     <div className="space-y-6">
       <form
         onSubmit={handleSubmit}
-        className="bg-white border border-gray-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-4"
+        className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold text-gray-900">
@@ -276,9 +276,9 @@ export default function AdminGamesManager() {
             return (
               <div
                 key={section}
-                className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden"
+                className="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden"
               >
-                <div className="bg-gray-900 text-[#ffd800] px-4 py-2.5 flex items-center justify-between">
+                <div className="bg-[#0b0d12] text-[#ffd800] px-4 py-3 flex items-center justify-between">
                   <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wide">
                     {SECTION_LABELS[section]} ({items.length})
                   </h3>
