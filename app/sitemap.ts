@@ -20,8 +20,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const [chartsRes, blogsRes] = await Promise.all([
-      fetch(apiUrl("/api/yearcharts"), { cache: "no-store" }).then((r) => r.json()).catch(() => null),
-      fetch(apiUrl("/api/blogs?limit=50"), { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+      fetch(apiUrl("/api/yearcharts"), { cache: "no-store", signal: AbortSignal.timeout(2500) }).then((r) => r.json()).catch(() => null),
+      fetch(apiUrl("/api/blogs?limit=50"), { cache: "no-store", signal: AbortSignal.timeout(2500) }).then((r) => r.json()).catch(() => null),
     ])
 
     const recordRoutes: MetadataRoute.Sitemap = (chartsRes?.data?.allGames || []).map(

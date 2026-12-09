@@ -26,7 +26,10 @@ export interface PublicSettingsPayload {
 
 export async function getPublicSiteSettings(): Promise<PublicSettingsPayload> {
   try {
-    const res = await fetch(apiUrl('/api/latest-settings'), { cache: 'no-store' })
+    const res = await fetch(apiUrl('/api/latest-settings'), {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(2500),
+    })
     const json = await res.json()
     if (res.ok && json?.success && json?.data) {
       return json.data as PublicSettingsPayload
@@ -46,6 +49,7 @@ export async function getPublishedBlogBySlug(slug: string) {
   try {
     const res = await fetch(apiUrl(`/api/blogs/${encodeURIComponent(slug.toLowerCase())}`), {
       cache: 'no-store',
+      signal: AbortSignal.timeout(2500),
     })
     const json = await res.json()
     if (res.ok && json?.success && json?.data) return json.data
@@ -60,6 +64,7 @@ export async function getCmsPageBySlug(slug: string) {
   try {
     const res = await fetch(apiUrl(`/api/pages/${encodeURIComponent(slug)}`), {
       cache: 'no-store',
+      signal: AbortSignal.timeout(2500),
     })
     const json = await res.json()
     if (res.ok && json?.success && json?.data) {
