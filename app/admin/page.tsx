@@ -51,8 +51,8 @@ export default function AdminPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#080a0e] flex items-center justify-center">
-        <div className="text-[#ffd800] text-xs font-bold tracking-wide animate-pulse">
+      <div className="min-h-screen bg-gradient-to-br from-slate-100 via-amber-50/40 to-sky-50/40 flex items-center justify-center">
+        <div className="bg-white/75 backdrop-blur-xl border border-white/80 shadow-lg rounded-full px-5 py-2.5 text-slate-800 text-xs font-bold tracking-wide animate-pulse">
           Loading Admin Console...
         </div>
       </div>
@@ -60,18 +60,24 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100/80 text-slate-900 overflow-x-clip">
+    <div className="min-h-screen relative bg-gradient-to-br from-[#eef2f7] via-[#f8f9fc] to-[#fff8e6] text-slate-900 overflow-x-clip">
+      {/* Subtle Apple-style ambient background glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,_rgba(255,216,0,0.18),transparent_65%)]"
+      />
+
       <SonnerToaster position="top-right" richColors />
 
-      {/* Compact Sticky Top Bar */}
-      <header className="bg-[#0b0d12] text-white border-b border-white/10 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 h-11 flex items-center justify-between gap-2">
+      {/* Apple Frosted Glass Sticky Header */}
+      <header className="sticky top-0 z-30 bg-white/70 backdrop-blur-2xl border-b border-white/80 shadow-[0_4px_24px_rgba(15,23,42,0.05)]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="bg-[#ffd800] text-black font-black text-[11px] px-2 py-0.5 rounded-md shadow-xs shrink-0">
+            <span className="bg-slate-900 text-[#ffd800] font-black text-[11px] px-2.5 py-1 rounded-full shadow-xs shrink-0 tracking-wide">
               A7SATTA
             </span>
-            <span className="font-bold text-xs sm:text-sm tracking-tight truncate">
-              Admin
+            <span className="font-bold text-xs sm:text-sm text-slate-800 tracking-tight truncate">
+              Control Center
             </span>
           </div>
 
@@ -79,15 +85,15 @@ export default function AdminPage() {
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1 text-[11px] font-semibold bg-white/10 hover:bg-white/15 text-[#ffd800] px-2.5 py-1 rounded-full border border-white/10 transition-colors"
+              className="inline-flex items-center gap-1 text-[11px] font-bold bg-white/85 hover:bg-white text-slate-800 px-3 py-1.5 rounded-full border border-slate-200/90 shadow-2xs active:scale-95 transition-all duration-150"
             >
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="w-3 h-3 text-slate-600" />
               <span>Portal</span>
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold bg-rose-600/90 hover:bg-rose-600 text-white px-2.5 py-1 rounded-full transition-colors"
+              className="inline-flex items-center gap-1 text-[11px] font-bold bg-rose-500/90 hover:bg-rose-600 text-white px-3 py-1.5 rounded-full shadow-2xs active:scale-95 transition-all duration-150"
             >
               <LogOut className="w-3 h-3" />
               <span>Logout</span>
@@ -95,11 +101,11 @@ export default function AdminPage() {
           </div>
         </div>
 
-        {/* Compact Segmented Pill Nav */}
-        <div className="bg-white border-t border-b border-slate-200/90">
+        {/* Apple Segmented Glass Pill Bar */}
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 pb-2">
           <nav
             aria-label="Admin Sections"
-            className="max-w-7xl mx-auto px-2.5 sm:px-6 py-1.5 flex items-center gap-1 overflow-x-auto"
+            className="no-scrollbar flex items-center gap-1 overflow-x-auto bg-slate-200/65 backdrop-blur-md p-1 rounded-full border border-white/60 shadow-inner"
           >
             {TABS.map((tab) => {
               const Icon = tab.icon
@@ -109,13 +115,17 @@ export default function AdminPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all duration-200 ease-out active:scale-95 shrink-0 ${
                     active
-                      ? "bg-[#0b0d12] text-[#ffd800] shadow-xs"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900"
+                      ? "bg-white text-slate-950 shadow-[0_2px_10px_rgba(15,23,42,0.10)]"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-white/40"
                   }`}
                 >
-                  <Icon className="w-3 h-3 shrink-0" />
+                  <Icon
+                    className={`w-3.5 h-3.5 shrink-0 ${
+                      active ? "text-amber-500" : "text-slate-500"
+                    }`}
+                  />
                   <span className="hidden md:inline">{tab.label}</span>
                   <span className="md:hidden">{tab.shortLabel}</span>
                 </button>
@@ -125,7 +135,7 @@ export default function AdminPage() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-2.5 sm:px-6 py-3 sm:py-5 pb-12">
+      <main className="relative max-w-7xl mx-auto px-2.5 sm:px-6 py-3.5 sm:py-5 pb-14">
         {activeTab === "quick" && <AdminQuickResults />}
         {activeTab === "games" && <AdminGamesManager />}
         {activeTab === "khaiwals" && <AdminKhaiwalsManager />}

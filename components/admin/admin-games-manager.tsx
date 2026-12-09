@@ -31,7 +31,6 @@ export default function AdminGamesManager() {
   const [filter, setFilter] = useState<FilterTab>("all")
   const [busyId, setBusyId] = useState<string | null>(null)
 
-  // Add New Location form (name + unique key)
   const [createForm, setCreateForm] = useState({
     name: "",
     result_time: "18:00",
@@ -39,10 +38,9 @@ export default function AdminGamesManager() {
     show_in_hero: false,
     show_in_banner: false,
     display_order: 1,
-    is_active: false, // Draft by default so admin can configure before showing live
+    is_active: false,
   })
 
-  // Edit existing location form (time, order, placements — key/name locked)
   const [editForm, setEditForm] = useState({
     name: "",
     slug: "",
@@ -222,8 +220,8 @@ export default function AdminGamesManager() {
 
   return (
     <div className="space-y-3">
-      {/* Top Bar */}
-      <div className="bg-white border border-slate-200/90 rounded-xl p-3 sm:p-4 shadow-xs space-y-2.5">
+      {/* Glass Header */}
+      <div className="bg-white/75 backdrop-blur-xl border border-white/90 ring-1 ring-slate-900/5 rounded-3xl p-3.5 sm:p-4 shadow-[0_8px_30px_rgb(15,23,42,0.05)] space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div>
             <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
@@ -235,13 +233,13 @@ export default function AdminGamesManager() {
           </div>
           <div className="flex items-center gap-1.5">
             <div className="relative flex-1 sm:w-48">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search location..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-300 rounded-lg pl-8 pr-3 h-9 text-xs sm:text-sm"
+                className="w-full bg-white/85 border border-slate-200 rounded-full pl-8.5 pr-3 h-9 text-xs sm:text-sm focus:outline-none focus:border-slate-900 focus:ring-4 focus:ring-amber-300/30 transition-all"
               />
             </div>
             <button
@@ -250,7 +248,7 @@ export default function AdminGamesManager() {
                 setEditingId(null)
                 setShowCreate((prev) => !prev)
               }}
-              className="inline-flex items-center gap-1 bg-[#0b0d12] text-[#ffd800] font-bold text-xs px-3 h-9 rounded-lg hover:bg-slate-800 shrink-0"
+              className="inline-flex items-center gap-1 bg-slate-900 hover:bg-black text-[#ffd800] font-bold text-xs px-3.5 h-9 rounded-full shadow-sm active:scale-95 transition-all duration-150 shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{showCreate ? "Close" : "Add Location"}</span>
@@ -258,8 +256,7 @@ export default function AdminGamesManager() {
           </div>
         </div>
 
-        {/* Filter Chips */}
-        <div className="flex items-center gap-1 overflow-x-auto pt-1.5 border-t border-slate-100">
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-slate-200/70">
           {[
             { id: "all", label: `All (${games.length})` },
             { id: "active", label: `Live (${games.filter((g) => g.is_active).length})` },
@@ -273,10 +270,10 @@ export default function AdminGamesManager() {
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id as FilterTab)}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-colors ${
+              className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all duration-150 active:scale-95 ${
                 filter === tab.id
-                  ? "bg-slate-900 text-[#ffd800]"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-slate-900 text-[#ffd800] shadow-xs"
+                  : "bg-slate-200/60 text-slate-600 hover:bg-slate-200"
               }`}
             >
               {tab.label}
@@ -285,18 +282,18 @@ export default function AdminGamesManager() {
         </div>
       </div>
 
-      {/* Add New Unique Location Form (Collapsible) */}
+      {/* Add New Unique Location Form */}
       {showCreate && (
         <form
           onSubmit={handleCreate}
-          className="bg-white border-2 border-amber-400 rounded-xl p-3.5 sm:p-5 shadow-sm space-y-3"
+          className="bg-white/85 backdrop-blur-2xl border-2 border-amber-400/80 rounded-3xl p-4 sm:p-5 shadow-[0_12px_36px_rgb(15,23,42,0.08)] space-y-3"
         >
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-extrabold text-slate-900">
               Store New Location (e.g. CHANDIGARH)
             </h3>
             {previewSlug && (
-              <span className="text-[11px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
+              <span className="text-[11px] font-mono bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">
                 Key: {previewSlug}
               </span>
             )}
@@ -313,7 +310,7 @@ export default function AdminGamesManager() {
                 placeholder="e.g. CHANDIGARH"
                 value={createForm.name}
                 onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })}
-                className="w-full border border-slate-300 rounded-lg px-3 h-9 text-xs sm:text-sm font-semibold"
+                className="w-full bg-white border border-slate-300 rounded-2xl px-3 h-9 text-xs sm:text-sm font-semibold focus:outline-none focus:border-slate-900"
               />
             </div>
             <div>
@@ -325,7 +322,7 @@ export default function AdminGamesManager() {
                 required
                 value={createForm.result_time}
                 onChange={(e) => setCreateForm({ ...createForm, result_time: e.target.value })}
-                className="w-full border border-slate-300 rounded-lg px-3 h-9 text-xs sm:text-sm font-semibold"
+                className="w-full bg-white border border-slate-300 rounded-2xl px-3 h-9 text-xs sm:text-sm font-semibold focus:outline-none focus:border-slate-900"
               />
             </div>
             <div>
@@ -337,7 +334,7 @@ export default function AdminGamesManager() {
                 onChange={(e) =>
                   setCreateForm({ ...createForm, table_section: e.target.value as TableSection })
                 }
-                className="w-full border border-slate-300 rounded-lg px-2.5 h-9 text-xs sm:text-sm font-semibold bg-white"
+                className="w-full border border-slate-300 rounded-2xl px-3 h-9 text-xs sm:text-sm font-semibold bg-white"
               >
                 <option value="main_table_1">Main Table 1</option>
                 <option value="main_table_2">Main Table 2</option>
@@ -352,7 +349,7 @@ export default function AdminGamesManager() {
                 onChange={(e) =>
                   setCreateForm({ ...createForm, display_order: Number(e.target.value) || 0 })
                 }
-                className="w-full border border-slate-300 rounded-lg px-3 h-9 text-xs sm:text-sm font-semibold"
+                className="w-full bg-white border border-slate-300 rounded-2xl px-3 h-9 text-xs sm:text-sm font-semibold"
               />
             </div>
           </div>
@@ -380,7 +377,7 @@ export default function AdminGamesManager() {
                 checked={createForm.is_active}
                 onChange={(e) => setCreateForm({ ...createForm, is_active: e.target.checked })}
               />
-              Enable on Public Frontend immediately (uncheck to store as Draft)
+              Enable on Public Frontend immediately (uncheck for Draft)
             </label>
           </div>
 
@@ -388,13 +385,13 @@ export default function AdminGamesManager() {
             <button
               type="button"
               onClick={() => setShowCreate(false)}
-              className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700"
+              className="px-4 py-1.5 rounded-full text-xs font-bold bg-slate-200/80 text-slate-700 active:scale-95 transition-all"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1 bg-[#ffd800] text-black border border-amber-500 font-extrabold text-xs px-4 py-1.5 rounded-lg"
+              className="inline-flex items-center gap-1 bg-gradient-to-b from-[#ffe14d] to-[#ffd000] text-slate-950 border border-amber-400 font-extrabold text-xs px-4 py-1.5 rounded-full shadow-xs active:scale-95 transition-all"
             >
               <Save className="w-3.5 h-3.5" />
               Store Location
@@ -403,24 +400,24 @@ export default function AdminGamesManager() {
         </form>
       )}
 
-      {/* Edit Time & Order Drawer (Name & Unique Key Stay Locked) */}
+      {/* Edit Drawer */}
       {editingId && (
         <form
           onSubmit={handleSaveEdit}
-          className="bg-white border-2 border-slate-900 rounded-xl p-3.5 sm:p-5 shadow-sm space-y-3"
+          className="bg-white/90 backdrop-blur-2xl border-2 border-slate-900 rounded-3xl p-4 sm:p-5 shadow-lg space-y-3"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Lock className="w-4 h-4 text-amber-500" />
               <span className="text-sm font-extrabold text-slate-900">{editForm.name}</span>
-              <span className="text-[11px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
-                /{editForm.slug} (locked key)
+              <span className="text-[11px] font-mono bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">
+                /{editForm.slug}
               </span>
             </div>
             <button
               type="button"
               onClick={() => setEditingId(null)}
-              className="text-xs font-bold text-slate-500 underline"
+              className="text-xs font-bold text-slate-500 hover:text-slate-900 px-3 py-1 rounded-full bg-slate-100"
             >
               Cancel
             </button>
@@ -436,7 +433,7 @@ export default function AdminGamesManager() {
                 required
                 value={editForm.result_time}
                 onChange={(e) => setEditForm({ ...editForm, result_time: e.target.value })}
-                className="w-full border border-slate-300 rounded-lg px-2.5 h-9 text-xs sm:text-sm font-semibold"
+                className="w-full border border-slate-300 rounded-2xl px-3 h-9 text-xs sm:text-sm font-semibold"
               />
             </div>
             <div>
@@ -448,7 +445,7 @@ export default function AdminGamesManager() {
                 onChange={(e) =>
                   setEditForm({ ...editForm, table_section: e.target.value as TableSection })
                 }
-                className="w-full border border-slate-300 rounded-lg px-2.5 h-9 text-xs sm:text-sm font-semibold bg-white"
+                className="w-full border border-slate-300 rounded-2xl px-3 h-9 text-xs sm:text-sm font-semibold bg-white"
               >
                 <option value="main_table_1">Main Table 1</option>
                 <option value="main_table_2">Main Table 2</option>
@@ -463,7 +460,7 @@ export default function AdminGamesManager() {
                 onChange={(e) =>
                   setEditForm({ ...editForm, display_order: Number(e.target.value) || 0 })
                 }
-                className="w-full border border-slate-300 rounded-lg px-2.5 h-9 text-xs sm:text-sm font-semibold"
+                className="w-full border border-slate-300 rounded-2xl px-3 h-9 text-xs sm:text-sm font-semibold"
               />
             </div>
           </div>
@@ -498,7 +495,7 @@ export default function AdminGamesManager() {
 
             <button
               type="submit"
-              className="inline-flex items-center gap-1 bg-slate-900 text-[#ffd800] font-bold text-xs px-4 py-1.5 rounded-lg"
+              className="inline-flex items-center gap-1 bg-slate-900 text-[#ffd800] font-bold text-xs px-4 py-2 rounded-full shadow-sm active:scale-95 transition-all"
             >
               <Save className="w-3.5 h-3.5" />
               Save Changes
@@ -507,13 +504,13 @@ export default function AdminGamesManager() {
         </form>
       )}
 
-      {/* Master Locations List */}
+      {/* Glass Locations List */}
       {loading ? (
-        <div className="bg-white rounded-xl p-6 text-center text-xs text-slate-500 border border-slate-200">
+        <div className="bg-white/75 backdrop-blur-xl rounded-3xl p-6 text-center text-xs text-slate-500 border border-white/80">
           Loading locations...
         </div>
       ) : filtered.length === 0 ? (
-        <div className="bg-white rounded-xl p-6 text-center text-xs text-slate-500 border border-slate-200">
+        <div className="bg-white/75 backdrop-blur-xl rounded-3xl p-6 text-center text-xs text-slate-500 border border-white/80">
           No locations match this filter.
         </div>
       ) : (
@@ -523,19 +520,18 @@ export default function AdminGamesManager() {
             return (
               <div
                 key={g.id}
-                className={`bg-white border rounded-xl p-3 shadow-2xs transition-opacity ${
-                  g.is_active ? "border-slate-200" : "border-dashed border-slate-300 bg-slate-50/70"
-                } ${busy ? "opacity-60 pointer-events-none" : ""}`}
+                className={`bg-white/80 backdrop-blur-xl border border-white/90 ring-1 ring-slate-900/5 rounded-3xl p-3 sm:px-4 shadow-[0_4px_20px_rgb(15,23,42,0.04)] transition-all duration-200 ${
+                  !g.is_active ? "opacity-75" : ""
+                } ${busy ? "opacity-55 pointer-events-none" : ""}`}
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-                  {/* Left: Unique Location Info */}
                   <div className="flex items-start justify-between gap-2 min-w-0">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="font-extrabold text-[13px] text-slate-900">
                           {g.name}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+                        <span className="text-[10px] font-mono text-slate-500 bg-slate-100/90 px-2 py-0.5 rounded-full">
                           /{g.slug}
                         </span>
                       </div>
@@ -544,18 +540,17 @@ export default function AdminGamesManager() {
                           <Clock className="w-3 h-3 text-amber-500" />
                           {formatTime12h(g.result_time)}
                         </span>
-                        <span>• Order #{g.display_order}</span>
+                        <span>• #{g.display_order}</span>
                       </div>
                     </div>
 
-                    {/* Frontend Live / Draft Switch */}
                     <button
                       type="button"
                       onClick={() => handleQuickPatch(g, { is_active: !g.is_active })}
-                      className={`lg:hidden inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-extrabold border shrink-0 ${
+                      className={`lg:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold border active:scale-95 transition-all shrink-0 ${
                         g.is_active
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-300"
-                          : "bg-slate-200 text-slate-700 border-slate-300"
+                          ? "bg-emerald-100/80 text-emerald-700 border-emerald-200"
+                          : "bg-slate-200/80 text-slate-700 border-slate-300"
                       }`}
                     >
                       {g.is_active ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
@@ -563,17 +558,15 @@ export default function AdminGamesManager() {
                     </button>
                   </div>
 
-                  {/* Right: 1-Tap Multi-Placement Controls */}
                   <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => handleQuickPatch(g, { is_active: !g.is_active })}
-                      className={`hidden lg:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
+                      className={`hidden lg:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border active:scale-95 transition-all ${
                         g.is_active
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-300"
-                          : "bg-slate-200 text-slate-700 border-slate-300"
+                          ? "bg-emerald-100/80 text-emerald-700 border-emerald-200"
+                          : "bg-slate-200/80 text-slate-700 border-slate-300"
                       }`}
-                      title="Toggle public frontend visibility"
                     >
                       {g.is_active ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
                       {g.is_active ? "Frontend ON" : "Hidden Draft"}
@@ -582,10 +575,10 @@ export default function AdminGamesManager() {
                     <button
                       type="button"
                       onClick={() => handleQuickPatch(g, { show_in_hero: !g.show_in_hero })}
-                      className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border active:scale-95 transition-all ${
                         g.show_in_hero
-                          ? "bg-slate-900 text-[#ffd800] border-slate-900"
-                          : "bg-white text-slate-500 border-slate-200 hover:bg-slate-100"
+                          ? "bg-slate-900 text-[#ffd800] border-slate-900 shadow-xs"
+                          : "bg-white/80 text-slate-500 border-slate-200 hover:bg-slate-100"
                       }`}
                     >
                       <Sparkles className="w-3 h-3" />
@@ -595,10 +588,10 @@ export default function AdminGamesManager() {
                     <button
                       type="button"
                       onClick={() => handleQuickPatch(g, { show_in_banner: !g.show_in_banner })}
-                      className={`px-2 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold border active:scale-95 transition-all ${
                         g.show_in_banner
-                          ? "bg-[#ffd800] text-black border-amber-500"
-                          : "bg-white text-slate-500 border-slate-200 hover:bg-slate-100"
+                          ? "bg-gradient-to-b from-[#ffe14d] to-[#ffd000] text-slate-950 border-amber-400 shadow-xs"
+                          : "bg-white/80 text-slate-500 border-slate-200 hover:bg-slate-100"
                       }`}
                     >
                       Banner
@@ -610,7 +603,7 @@ export default function AdminGamesManager() {
                       onChange={(e) =>
                         handleQuickPatch(g, { table_section: e.target.value as TableSection })
                       }
-                      className="border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-bold bg-white"
+                      className="border border-slate-200 rounded-full px-2.5 py-1 text-[11px] font-bold bg-white/90 focus:outline-none focus:border-slate-900"
                     >
                       <option value="main_table_1">Table 1</option>
                       <option value="main_table_2">Table 2</option>
@@ -622,7 +615,7 @@ export default function AdminGamesManager() {
                         type="button"
                         onClick={() => moveItem(filtered, idx, -1)}
                         disabled={idx === 0}
-                        className="p-1.5 border border-slate-200 rounded-lg hover:bg-slate-100 disabled:opacity-40"
+                        className="w-7 h-7 flex items-center justify-center border border-slate-200 rounded-full bg-white/80 hover:bg-slate-100 active:scale-90 transition-all disabled:opacity-40"
                         title="Move Up"
                       >
                         <ArrowUp className="w-3 h-3" />
@@ -631,7 +624,7 @@ export default function AdminGamesManager() {
                         type="button"
                         onClick={() => moveItem(filtered, idx, 1)}
                         disabled={idx === filtered.length - 1}
-                        className="p-1.5 border border-slate-200 rounded-lg hover:bg-slate-100 disabled:opacity-40"
+                        className="w-7 h-7 flex items-center justify-center border border-slate-200 rounded-full bg-white/80 hover:bg-slate-100 active:scale-90 transition-all disabled:opacity-40"
                         title="Move Down"
                       >
                         <ArrowDown className="w-3 h-3" />
@@ -653,14 +646,14 @@ export default function AdminGamesManager() {
                           })
                           window.scrollTo({ top: 0, behavior: "smooth" })
                         }}
-                        className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200"
+                        className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100/90 text-amber-900 hover:bg-amber-200 active:scale-95 transition-all"
                       >
                         Time
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDelete(g)}
-                        className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"
+                        className="w-7 h-7 flex items-center justify-center text-rose-600 hover:bg-rose-50 rounded-full active:scale-90 transition-all"
                         title="Delete Location"
                       >
                         <Trash2 className="w-3.5 h-3.5" />

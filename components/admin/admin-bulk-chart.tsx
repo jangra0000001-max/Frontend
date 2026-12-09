@@ -102,13 +102,15 @@ export default function AdminBulkChart() {
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-gray-200 rounded-xl p-3.5 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+      <div className="bg-white/80 backdrop-blur-xl border border-white/90 ring-1 ring-slate-900/5 rounded-3xl p-4 sm:p-5 shadow-[0_8px_30px_rgb(15,23,42,0.05)] flex flex-col lg:flex-row lg:items-end justify-between gap-3.5">
         <div>
-          <h2 className="text-base sm:text-lg font-extrabold text-gray-900 flex items-center gap-2">
-            <CalendarDays className="w-5 h-5 text-amber-500 shrink-0" />
+          <h2 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-2xl bg-amber-100/90 text-amber-600 shadow-inner shrink-0">
+              <CalendarDays className="w-4 h-4" />
+            </span>
             <span>Historical Chart Bulk Editor</span>
           </h2>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Tap any day box to enter/update a 2-digit number (leave blank to clear).
           </p>
         </div>
@@ -118,7 +120,7 @@ export default function AdminBulkChart() {
             aria-label="Select Game"
             value={selectedGameId}
             onChange={(e) => setSelectedGameId(e.target.value)}
-            className="w-full sm:w-auto border border-gray-300 rounded-lg px-3 min-h-[42px] text-base sm:text-sm font-bold bg-white"
+            className="w-full sm:w-auto border border-slate-200 rounded-full px-4 min-h-[40px] text-base sm:text-sm font-bold bg-white/90 text-slate-900 focus:border-slate-900 focus:ring-4 focus:ring-amber-300/30 focus:outline-none transition-all"
           >
             {games.map((g) => (
               <option key={g.id} value={g.id}>
@@ -132,7 +134,7 @@ export default function AdminBulkChart() {
               aria-label="Select Month"
               value={month}
               onChange={(e) => setMonth(Number(e.target.value))}
-              className="w-full sm:w-auto border border-gray-300 rounded-lg px-3 min-h-[42px] text-base sm:text-sm font-semibold bg-white"
+              className="w-full sm:w-auto border border-slate-200 rounded-full px-4 min-h-[40px] text-base sm:text-sm font-semibold bg-white/90 text-slate-800 focus:border-slate-900 focus:ring-4 focus:ring-amber-300/30 focus:outline-none transition-all"
             >
               {MONTHS.map((m, i) => (
                 <option key={m} value={i + 1}>
@@ -148,7 +150,7 @@ export default function AdminBulkChart() {
               max={2035}
               value={year}
               onChange={(e) => setYear(Number(e.target.value) || 2026)}
-              className="w-full sm:w-24 border border-gray-300 rounded-lg px-3 min-h-[42px] text-base sm:text-sm font-semibold"
+              className="w-full sm:w-24 border border-slate-200 rounded-full px-3.5 min-h-[40px] text-base sm:text-sm font-semibold bg-white/90 text-center focus:border-slate-900 focus:ring-4 focus:ring-amber-300/30 focus:outline-none transition-all"
             />
           </div>
 
@@ -156,7 +158,7 @@ export default function AdminBulkChart() {
             type="button"
             disabled={saving || loading}
             onClick={handleSave}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-[#ffd800] hover:bg-amber-400 text-black border border-black font-extrabold text-xs sm:text-sm px-4 min-h-[42px] rounded-lg"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-gradient-to-b from-[#ffe14d] to-[#ffd000] hover:brightness-95 text-slate-950 border border-amber-400/80 font-extrabold text-xs sm:text-sm px-5 min-h-[40px] rounded-full shadow-sm active:scale-95 transition-all disabled:opacity-60"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? "Saving..." : "Save Entire Month"}</span>
@@ -165,24 +167,24 @@ export default function AdminBulkChart() {
       </div>
 
       {loading ? (
-        <div className="bg-white border rounded-xl p-8 text-center text-gray-500">
+        <div className="bg-white/80 backdrop-blur-xl border border-white/90 ring-1 ring-slate-900/5 rounded-3xl p-8 text-center text-slate-500 shadow-sm">
           Loading {MONTHS[month - 1]} {year} grid...
         </div>
       ) : (
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-5 shadow-sm">
-          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-3">
+        <div className="bg-white/80 backdrop-blur-xl border border-white/90 ring-1 ring-slate-900/5 rounded-3xl p-3.5 sm:p-5 shadow-[0_8px_30px_rgb(15,23,42,0.05)]">
+          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-2.5">
             {days.map((d, idx) => {
               const hasValue = Boolean(d.result_number && d.result_number.trim())
               return (
                 <div
                   key={d.result_date}
-                  className={`border rounded-xl p-2 flex flex-col items-center gap-1 transition-colors ${
+                  className={`border rounded-2xl p-2 flex flex-col items-center gap-1.5 transition-all ${
                     hasValue
-                      ? "border-emerald-300 bg-emerald-50/40"
-                      : "border-slate-200 bg-slate-50"
+                      ? "border-emerald-300/90 bg-emerald-50/55 shadow-sm"
+                      : "border-slate-200/80 bg-slate-50/75"
                   }`}
                 >
-                  <span className="text-[11px] font-bold text-slate-600">
+                  <span className="text-[11px] font-bold text-slate-500">
                     Day {d.day}
                   </span>
                   <input
@@ -198,7 +200,7 @@ export default function AdminBulkChart() {
                         prev.map((row, rIdx) => (rIdx === idx ? { ...row, result_number: val } : row))
                       )
                     }}
-                    className="w-full h-11 text-center font-black text-lg tracking-wider border-2 border-slate-300 focus:border-slate-900 rounded-lg bg-white focus:outline-none"
+                    className="w-full h-11 text-center font-black text-lg tracking-wider border border-slate-200 focus:border-slate-900 focus:ring-4 focus:ring-amber-300/30 rounded-xl bg-white/95 focus:outline-none transition-all tabular-nums"
                   />
                 </div>
               )

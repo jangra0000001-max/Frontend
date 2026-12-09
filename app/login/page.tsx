@@ -65,42 +65,48 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#080a0e] text-white overflow-x-clip">
-      {/* Compact Top Bar matching Portal Brand */}
-      <header className="w-full bg-black border-b-2 border-[#ffd800]">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-[#eef2f7] via-[#f8f9fc] to-[#fff8e6] text-slate-900 overflow-x-clip relative">
+      {/* Soft ambient Apple-style top glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(255,216,0,0.22),transparent_68%)]"
+      />
+
+      {/* Frosted Top Bar */}
+      <header className="sticky top-0 z-30 w-full bg-white/70 backdrop-blur-2xl border-b border-white/80 shadow-[0_1px_16px_rgba(15,23,42,0.06)]">
         <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="bg-[#ffd800] text-black font-black text-xs sm:text-sm px-2.5 py-1 rounded">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="bg-gradient-to-b from-[#ffe14d] to-[#ffd000] text-slate-950 font-black text-xs px-3 py-1 rounded-full shadow-sm border border-amber-400/70">
               A7SATTA
             </span>
-            <span className="text-xs sm:text-sm font-bold text-gray-200 tracking-wide">
-              OFFICIAL PORTAL
+            <span className="text-xs sm:text-sm font-bold text-slate-700 tracking-tight">
+              Official Portal
             </span>
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 bg-[#ffd800] hover:bg-[#ffe14d] text-black font-extrabold text-xs px-3.5 py-2 rounded-full transition-colors"
+            className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-black text-[#ffd800] font-bold text-xs px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition-all"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Home</span>
+            <span>Portal</span>
           </Link>
         </div>
       </header>
 
-      {/* Main Centered Auth Card */}
-      <main className="flex-1 flex items-center justify-center px-3.5 py-8 sm:py-12">
+      {/* Main Centered Glassy Auth Card */}
+      <main className="relative z-10 flex-1 flex items-center justify-center px-3.5 py-8 sm:py-12">
         <div className="w-full max-w-md space-y-5">
-          <div className="bg-white text-gray-900 rounded-2xl border-2 border-[#ffd800] shadow-2xl overflow-hidden">
-            {/* Gold Header Strip inside Card */}
-            <div className="bg-[#ffd800] text-black px-5 py-5 border-b border-black/15 flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-black text-[#ffd800] flex items-center justify-center shrink-0 shadow">
-                <ShieldCheck className="w-6 h-6" />
+          <div className="bg-white/80 backdrop-blur-2xl text-slate-900 rounded-3xl border border-white/90 ring-1 ring-slate-900/5 shadow-[0_16px_48px_rgb(15,23,42,0.08)] overflow-hidden">
+            {/* Soft Gold Glass Header inside Card */}
+            <div className="bg-gradient-to-b from-amber-100/70 to-amber-50/40 px-5 sm:px-6 py-5 border-b border-slate-200/60 flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-slate-900 text-[#ffd800] flex items-center justify-center shrink-0 shadow-sm">
+                <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h1 className="text-lg sm:text-xl font-black uppercase tracking-wide leading-tight">
+                <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
                   Admin Control Login
                 </h1>
-                <p className="text-xs font-bold text-black/75 mt-0.5">
+                <p className="text-xs font-medium text-slate-500 mt-0.5">
                   Manage live results, charts, Khaiwals & settings
                 </p>
               </div>
@@ -111,12 +117,12 @@ export default function LoginPage() {
               <div>
                 <label
                   htmlFor="username"
-                  className="block text-xs font-extrabold uppercase tracking-wide text-gray-700 mb-1.5"
+                  className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5"
                 >
                   Administrator Username
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     id="username"
@@ -126,7 +132,7 @@ export default function LoginPage() {
                     onChange={(e) => setFormData({ ...formData, username: e.target.value })}
                     required
                     placeholder="Enter username"
-                    className="w-full h-12 pl-10 pr-4 rounded-xl border-2 border-gray-300 focus:border-black bg-gray-50 focus:bg-white text-base sm:text-sm font-semibold text-gray-900 focus:outline-none transition-colors"
+                    className="w-full h-11 pl-10 pr-4 rounded-2xl border border-slate-200 bg-white/85 focus:bg-white focus:border-slate-900 focus:ring-4 focus:ring-amber-300/30 text-base sm:text-sm font-semibold text-slate-900 focus:outline-none transition-all"
                   />
                 </div>
               </div>
@@ -134,12 +140,12 @@ export default function LoginPage() {
               <div>
                 <label
                   htmlFor="password"
-                  className="block text-xs font-extrabold uppercase tracking-wide text-gray-700 mb-1.5"
+                  className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5"
                 >
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type={showPassword ? "text" : "password"}
                     id="password"
@@ -149,13 +155,13 @@ export default function LoginPage() {
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     required
                     placeholder="Enter password"
-                    className="w-full h-12 pl-10 pr-12 rounded-xl border-2 border-gray-300 focus:border-black bg-gray-50 focus:bg-white text-base sm:text-sm font-semibold text-gray-900 focus:outline-none transition-colors"
+                    className="w-full h-11 pl-10 pr-12 rounded-2xl border border-slate-200 bg-white/85 focus:bg-white focus:border-slate-900 focus:ring-4 focus:ring-amber-300/30 text-base sm:text-sm font-semibold text-slate-900 focus:outline-none transition-all"
                   />
                   <button
                     type="button"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-lg text-gray-500 hover:text-black hover:bg-gray-200/70 transition-colors"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full text-slate-400 hover:text-slate-900 hover:bg-slate-100 active:scale-95 transition-all"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -165,7 +171,7 @@ export default function LoginPage() {
               {error && (
                 <div
                   role="alert"
-                  className="flex items-center gap-2 bg-red-50 border border-red-300 text-red-700 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold"
+                  className="flex items-center gap-2 bg-rose-50/90 border border-rose-200 text-rose-700 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold"
                 >
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{error}</span>
@@ -175,7 +181,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-12 rounded-xl bg-black hover:bg-neutral-900 active:scale-[0.99] text-[#ffd800] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-60"
+                className="w-full h-11 rounded-full bg-gradient-to-b from-[#ffe14d] to-[#ffd000] hover:brightness-95 active:scale-[0.98] text-slate-950 border border-amber-400/80 font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition-all disabled:opacity-60"
               >
                 {isLoading ? (
                   <>
@@ -189,9 +195,9 @@ export default function LoginPage() {
             </form>
 
             {/* Bottom Strip */}
-            <div className="bg-gray-50 border-t border-gray-200 px-5 py-3.5 flex items-center justify-between text-xs font-bold text-gray-600">
+            <div className="bg-slate-50/75 border-t border-slate-200/60 px-5 sm:px-6 py-3.5 flex items-center justify-between text-xs font-bold text-slate-500">
               <span>IST Protected Access</span>
-              <Link href="/" className="text-black hover:underline inline-flex items-center gap-1">
+              <Link href="/" className="text-slate-900 hover:underline inline-flex items-center gap-1">
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Public Results</span>
               </Link>
