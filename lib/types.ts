@@ -4,6 +4,8 @@ export type GameSectionType =
   | 'main_table_1'
   | 'main_table_2'
 
+export type TableSection = 'main_table_1' | 'main_table_2' | 'none'
+
 export type ResultStatus = 'published' | 'scheduled' | 'pending'
 
 export interface GameRow {
@@ -12,6 +14,9 @@ export interface GameRow {
   slug: string
   result_time: string
   section_type: GameSectionType
+  show_in_hero: boolean
+  show_in_banner: boolean
+  table_section: TableSection
   display_order: number
   is_active: boolean
   created_at?: string

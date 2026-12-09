@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { adminFetch } from "@/lib/admin-fetch"
 import { getISTDateISO } from "@/lib/ist"
-import { Check, Clock, RefreshCw, Search, X, Zap } from "lucide-react"
+import { Check, Clock, EyeOff, RefreshCw, Search, X, Zap } from "lucide-react"
 
 interface QuickGameRow {
   game_id: string
@@ -13,6 +13,10 @@ interface QuickGameRow {
   result_time: string
   time_display: string
   section_type: string
+  show_in_hero?: boolean
+  show_in_banner?: boolean
+  table_section?: string
+  is_active?: boolean
   yesterday_number: string | null
   today_id: string | null
   today_number: string
@@ -21,7 +25,7 @@ interface QuickGameRow {
 }
 
 type PublishMode = "immediate" | "scheduled"
-type StatusFilter = "all" | "waiting" | "live" | "scheduled"
+type StatusFilter = "all" | "waiting" | "live" | "scheduled" | "draft"
 
 function getRowState(g: QuickGameRow): "waiting" | "live" | "scheduled" {
   if (!g.today_number) return "waiting"
@@ -29,6 +33,38 @@ function getRowState(g: QuickGameRow): "waiting" | "live" | "scheduled" {
     return "scheduled"
   }
   return "live"
+}
+
+function PlacementTags({ game }: { game: QuickGameRow }) {
+  const tags: { label: string; cls: string }[] = []
+  if (game.is_active === false) {
+    tags.push({ label: "DRAFT", cls: "bg-slate-200 text-slate-700" })
+  }
+  if (game.show_in_hero) {
+    tags.push({ label: "HERO", cls: "bg-slate-900 text-[#ffd800]" })
+  }
+  if (game.show_in_banner) {
+    tags.push({ label: "BANNER", cls: "bg-[#ffd800] text-black" })
+  }
+  if (game.table_section === "main_table_1") {
+    tags.push({ label: "TABLE 1", cls: "bg-slate-100 text-slate-700" })
+  } else if (game.table_section === "main_table_2") {
+    tags.push({ label: "TABLE 2", cls: "bg-slate-100 text-slate-700" })
+  } else if (!game.show_in_hero && !game.show_in_banner) {
+    tags.push({
+      label: game.section_type.replaceAll("_", " ").toUpperCase(),
+      cls: "bg-slate-100 text-slate-600",
+    })
+  }
+  return (
+    <div className="flex flex-wrap items-center gap-1">
+      {tags.map((t) => (
+        <span key={t.label} className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${t.cls}`}>
+          {t.label}
+        </span>
+      ))}
+    </div>
+  )
 }
 
 function StatusPill({ game }: { game: QuickGameRow }) {
@@ -123,7 +159,7 @@ export default function AdminQuickResults() {
         toast.error(json.error || `Failed to save ${game.name}`)
         return
       }
-      toast.success(json.message || `${game.name} updated`)
+      toast.success(json.message || `${game.name} updated across all sections`)
       await loadConsole(selectedDate)
     } catch {
       toast.error("Failed to save result")
@@ -135,23 +171,24 @@ export default function AdminQuickResults() {
   const counts = games.reduce(
     (acc, g) => {
       acc[getRowState(g)] += 1
+      if (g.is_active === false) acc.draft += 1
       return acc
     },
-    { waiting: 0, live: 0, scheduled: 0 }
+    { waiting: 0, live: 0, scheduled: 0, draft: 0 }
   )
 
   const filtered = games.filter((g) => {
+    const q = search.trim().toLowerCase()
     const matchesSearch =
-      !search.trim() ||
-      g.name.toLowerCase().includes(search.toLowerCase()) ||
-      g.section_type.toLowerCase().includes(search.toLowerCase())
-    const matchesStatus = statusFilter === "all" || getRowState(g) === statusFilter
-    return matchesSearch && matchesStatus
+      !q || g.name.toLowerCase().includes(q) || g.slug.toLowerCase().includes(q)
+    if (!matchesSearch) return false
+    if (statusFilter === "draft") return g.is_active === false
+    if (statusFilter === "all") return true
+    return getRowState(g) === statusFilter
   })
 
   return (
     <div className="space-y-2.5 sm:space-y-4">
-      {/* Compact Top Control Card */}
       <div className="bg-white border border-slate-200/90 rounded-xl p-3 sm:p-4 shadow-xs space-y-2.5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
           <div>
@@ -162,13 +199,7 @@ export default function AdminQuickResults() {
               <span>Quick Daily Result Entry</span>
             </h2>
             <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-              IST: <span className="font-bold text-slate-700">{selectedDate}</span>
-              {yesterdayDate && (
-                <span>
-                  {" "}
-                  • Prev: <span className="font-semibold text-slate-600">{yesterdayDate}</span>
-                </span>
-              )}
+              Publish once per unique location — automatically updates Hero, Banner & Tables.
             </p>
           </div>
 
@@ -186,7 +217,7 @@ export default function AdminQuickResults() {
                 <input
                   aria-label="Filter Games"
                   type="text"
-                  placeholder="Search game..."
+                  placeholder="Search location..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-300 rounded-lg pl-8 pr-7 h-9 text-xs sm:text-sm focus:outline-none focus:border-slate-900 focus:bg-white"
@@ -214,13 +245,13 @@ export default function AdminQuickResults() {
           </div>
         </div>
 
-        {/* Compact Status Filter Chips */}
         <div className="flex items-center gap-1 overflow-x-auto pt-2 border-t border-slate-100">
           {[
             { id: "all", label: `All (${games.length})` },
             { id: "waiting", label: `Wait (${counts.waiting})` },
             { id: "live", label: `Live (${counts.live})` },
             { id: "scheduled", label: `Sched (${counts.scheduled})` },
+            ...(counts.draft > 0 ? [{ id: "draft", label: `Draft (${counts.draft})` }] : []),
           ].map((chip) => (
             <button
               key={chip.id}
@@ -242,11 +273,11 @@ export default function AdminQuickResults() {
       <div className="md:hidden space-y-2">
         {loading ? (
           <div className="bg-white border border-slate-200 rounded-xl p-6 text-center text-xs text-slate-500">
-            Loading games for {selectedDate}...
+            Loading locations for {selectedDate}...
           </div>
         ) : filtered.length === 0 ? (
           <div className="bg-white border border-slate-200 rounded-xl p-6 text-center text-xs text-slate-500">
-            No matching games found.
+            No matching locations found.
           </div>
         ) : (
           filtered.map((g) => {
@@ -262,27 +293,31 @@ export default function AdminQuickResults() {
             return (
               <div
                 key={g.game_id}
-                className={`bg-white border border-slate-200/90 border-l-[3px] ${accent} rounded-xl p-2.5 shadow-2xs space-y-2`}
+                className={`bg-white border border-slate-200/90 border-l-[3px] ${accent} rounded-xl p-2.5 shadow-2xs space-y-2 ${
+                  g.is_active === false ? "opacity-80" : ""
+                }`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="font-extrabold text-[13px] text-slate-900 truncate leading-tight">
-                      {g.name}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-extrabold text-[13px] text-slate-900 truncate leading-tight">
+                        {g.name}
+                      </span>
+                      {g.is_active === false && (
+                        <EyeOff className="w-3 h-3 text-slate-400 shrink-0" />
+                      )}
                     </div>
-                    <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-500 mt-0.5">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold text-slate-500">
                       <span className="inline-flex items-center gap-0.5 text-slate-700">
                         <Clock className="w-2.5 h-2.5 text-amber-500" />
                         {g.time_display}
                       </span>
-                      <span className="uppercase text-[9px] bg-slate-100 px-1.5 py-0.5 rounded">
-                        {g.section_type.replaceAll("_", " ")}
-                      </span>
+                      <PlacementTags game={g} />
                     </div>
                   </div>
                   <StatusPill game={g} />
                 </div>
 
-                {/* Compact Number Row */}
                 <div className="grid grid-cols-[54px_1fr_auto] gap-2 items-end bg-slate-50 rounded-lg p-2 border border-slate-200/80">
                   <div className="text-center">
                     <div className="text-[9px] font-bold uppercase text-slate-500 mb-0.5">Prev</div>
@@ -293,7 +328,7 @@ export default function AdminQuickResults() {
 
                   <div>
                     <div className="text-[9px] font-bold uppercase text-slate-500 mb-0.5">
-                      Today (00–99)
+                      Today ({yesterdayDate ? `after ${yesterdayDate.slice(5)}` : "00–99"})
                     </div>
                     <input
                       aria-label={`Result number for ${g.name}`}
@@ -321,7 +356,6 @@ export default function AdminQuickResults() {
                   </button>
                 </div>
 
-                {/* Compact Segmented Mode Switch */}
                 <div className="bg-slate-100 p-0.5 rounded-lg grid grid-cols-2 gap-0.5 text-[11px] font-bold">
                   <button
                     type="button"
@@ -357,7 +391,7 @@ export default function AdminQuickResults() {
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-[#0b0d12] text-[#ffd800] text-[11px] uppercase tracking-wider">
-              <th className="py-2.5 px-3.5">Game & Section</th>
+              <th className="py-2.5 px-3.5">Location & Placements</th>
               <th className="py-2.5 px-3">Time (IST)</th>
               <th className="py-2.5 px-3 text-center">Yesterday</th>
               <th className="py-2.5 px-3 text-center">2-Digit Result</th>
@@ -370,25 +404,31 @@ export default function AdminQuickResults() {
             {loading ? (
               <tr>
                 <td colSpan={7} className="py-8 text-center text-slate-500">
-                  Loading games for {selectedDate}...
+                  Loading locations for {selectedDate}...
                 </td>
               </tr>
             ) : filtered.length === 0 ? (
               <tr>
                 <td colSpan={7} className="py-8 text-center text-slate-500">
-                  No matching games found.
+                  No matching locations found.
                 </td>
               </tr>
             ) : (
               filtered.map((g) => {
                 const mode = modes[g.game_id] || "immediate"
                 return (
-                  <tr key={g.game_id} className="hover:bg-slate-50/90 transition-colors">
-                    <td className="py-2.5 px-3.5">
-                      <div className="font-bold text-slate-900 text-sm">{g.name}</div>
-                      <div className="text-[10px] uppercase font-semibold text-slate-500">
-                        {g.section_type.replaceAll("_", " ")}
+                  <tr
+                    key={g.game_id}
+                    className={`hover:bg-slate-50/90 transition-colors ${
+                      g.is_active === false ? "bg-slate-50/60" : ""
+                    }`}
+                  >
+                    <td className="py-2.5 px-3.5 space-y-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-bold text-slate-900 text-sm">{g.name}</span>
+                        <span className="text-[10px] font-mono text-slate-400">/{g.slug}</span>
                       </div>
+                      <PlacementTags game={g} />
                     </td>
                     <td className="py-2.5 px-3 text-xs font-semibold text-slate-700 whitespace-nowrap">
                       <span className="inline-flex items-center gap-1">
