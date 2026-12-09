@@ -1,27 +1,24 @@
-"use client"
-
-import React, { useState, useEffect } from "react"
+import type { Metadata } from "next"
 import Link from "next/link"
-import { apiUrl } from "@/lib/api-url"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import { getPublicSiteSettings, getServerPublishedBlogs } from "@/lib/portal-data"
 
-export default function BlogListPage() {
-  const [blogs, setBlogs] = useState<any[]>([])
-  const [settings, setSettings] = useState<any>(null)
-  const [loading, setLoading] = useState(true)
+export const dynamic = "force-dynamic"
 
-  useEffect(() => {
-    Promise.all([
-      fetch(apiUrl("/api/latest-settings")).then((r) => r.json()).catch(() => null),
-      fetch(apiUrl("/api/blogs?limit=20")).then((r) => r.json()).catch(() => null),
-    ])
-      .then(([sRes, bRes]) => {
-        if (sRes?.success) setSettings(sRes.data)
-        if (bRes?.success) setBlogs(bRes.data || [])
-      })
-      .finally(() => setLoading(false))
-  }, [])
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getPublicSiteSettings()
+  return {
+    title: `Informational Articles & Guides | ${settings.siteName}`,
+    description: `Read informational guides, chart explanations, and updates on ${settings.siteName}.`,
+  }
+}
+
+export default async function BlogListPage() {
+  const [settings, blogs] = await Promise.all([
+    getPublicSiteSettings(),
+    getServerPublishedBlogs(20),
+  ])
 
   return (
     <div className="min-h-screen flex flex-col bg-[#080a0e] text-white">
@@ -29,13 +26,11 @@ export default function BlogListPage() {
 
       <main className="flex-1 py-8 px-3 sm:px-6">
         <div className="ref-container space-y-6">
-          <div className="ref-gold-bar border border-[#333333] py-4 px-4 text-xl sm:text-2xl uppercase">
+          <h1 className="ref-gold-bar border border-[#333333] py-4 px-4 text-xl sm:text-2xl uppercase">
             INFORMATIONAL ARTICLES & GUIDES
-          </div>
+          </h1>
 
-          {loading ? (
-            <div className="text-center py-12 text-gray-300 font-bold">Loading articles...</div>
-          ) : blogs.length === 0 ? (
+          {blogs.length === 0 ? (
             <div className="text-center py-12 text-gray-300 font-bold">No published articles yet.</div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

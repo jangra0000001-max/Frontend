@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { apiUrl } from "@/lib/api-url"
+import { getServerPublishedBlogs, getServerYearChartsDirectory } from "@/lib/portal-data"
 
 export const dynamic = "force-dynamic"
 
@@ -19,12 +19,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   try {
-    const [chartsRes, blogsRes] = await Promise.all([
-      fetch(apiUrl("/api/yearcharts"), { cache: "no-store", signal: AbortSignal.timeout(2500) }).then((r) => r.json()).catch(() => null),
-      fetch(apiUrl("/api/blogs?limit=50"), { cache: "no-store", signal: AbortSignal.timeout(2500) }).then((r) => r.json()).catch(() => null),
+    const [chartsData, blogs] = await Promise.all([
+      getServerYearChartsDirectory(),
+      getServerPublishedBlogs(50),
     ])
 
-    const recordRoutes: MetadataRoute.Sitemap = (chartsRes?.data?.allGames || []).map(
+    const recordRoutes: MetadataRoute.Sitemap = (chartsData?.allGames || []).map(
       (slug: string) => ({
         url: `${baseUrl}/record/${slug}`,
         lastModified: now,
@@ -33,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })
     )
 
-    const blogRoutes: MetadataRoute.Sitemap = (blogsRes?.data || []).map((b: any) => ({
+    const blogRoutes: MetadataRoute.Sitemap = (blogs || []).map((b: any) => ({
       url: `${baseUrl}/blog/${b.slug}`,
       lastModified: b.updated_at || b.published_at ? new Date(b.updated_at || b.published_at) : now,
       changeFrequency: "weekly",

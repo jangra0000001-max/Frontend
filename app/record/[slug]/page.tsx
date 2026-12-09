@@ -1,58 +1,53 @@
-"use client"
-
-import React, { useState, useEffect, useCallback } from "react"
-import { useParams, useSearchParams } from "next/navigation"
+import type { Metadata } from "next"
 import Link from "next/link"
-import { apiUrl } from "@/lib/api-url"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import RecordYearSelect from "@/components/portal/record-year-select"
+import { getPublicSiteSettings, getServerGameHistory } from "@/lib/portal-data"
 import { getISTParts, normalizeResultValue } from "@/lib/timezone"
+
+export const dynamic = "force-dynamic"
 
 const MONTHS = [
   "JAN", "FEB", "MAR", "APR", "MAY", "JUN",
   "JUL", "AUG", "SEP", "OCT", "NOV", "DEC",
 ]
 
-export default function RecordHistoryPage() {
-  const params = useParams()
-  const searchParams = useSearchParams()
-  const slug = String(params?.slug || "")
+interface RecordHistoryProps {
+  params: Promise<{ slug: string }>
+  searchParams: Promise<{ year?: string }>
+}
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: RecordHistoryProps): Promise<Metadata> {
+  const { slug } = await params
+  const sp = await searchParams
   const istNow = getISTParts(new Date())
-  const initialYear = Number(searchParams.get("year")) || istNow.year
+  const selectedYear = Number(sp?.year) || istNow.year
+  const settings = await getPublicSiteSettings()
+  const titleName = String(slug || "").replace(/-/g, " ").toUpperCase()
+  return {
+    title: `${titleName} Record Chart ${selectedYear} | ${settings.siteName}`,
+    description: `View daily published results and complete ${selectedYear} historical record chart for ${titleName} on ${settings.siteName}.`,
+  }
+}
 
-  const [selectedYear, setSelectedYear] = useState<number>(initialYear)
-  const [settings, setSettings] = useState<any>(null)
-  const [recordData, setRecordData] = useState<any>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+export default async function RecordHistoryPage({ params, searchParams }: RecordHistoryProps) {
+  const { slug } = await params
+  const sp = await searchParams
+  const istNow = getISTParts(new Date())
+  const parsedYear = Number(sp?.year)
+  const selectedYear =
+    Number.isInteger(parsedYear) && parsedYear >= 2000 && parsedYear <= 2100
+      ? parsedYear
+      : istNow.year
 
-  const fetchHistory = useCallback(async () => {
-    if (!slug) return
-    try {
-      setLoading(true)
-      setError(null)
-      const [settingsRes, historyRes] = await Promise.all([
-        fetch(apiUrl("/api/latest-settings")).then((r) => r.json()).catch(() => null),
-        fetch(apiUrl(`/api/game-history/${encodeURIComponent(slug)}?year=${selectedYear}`)).then((r) =>
-          r.json()
-        ),
-      ])
-      if (settingsRes?.success) setSettings(settingsRes.data)
-      if (historyRes?.success) {
-        setRecordData(historyRes.data)
-      } else {
-        setError(historyRes?.error || "Failed to load historical records")
-      }
-    } catch {
-      setError("Network error while loading record history")
-    } finally {
-      setLoading(false)
-    }
-  }, [slug, selectedYear])
-
-  useEffect(() => {
-    fetchHistory()
-  }, [fetchHistory])
+  const [settings, recordData] = await Promise.all([
+    getPublicSiteSettings(),
+    getServerGameHistory(slug, selectedYear),
+  ])
 
   const gameTitle = recordData?.game?.name || slug.replace(/-/g, " ").toUpperCase()
   const years: number[] = recordData?.availableYears?.length
@@ -80,9 +75,9 @@ export default function RecordHistoryPage() {
 
           {/* Title & Latest Summary */}
           <div className="ref-gold-bar border border-[#333333] py-4 px-4">
-            <h2 className="text-xl sm:text-2xl font-extrabold uppercase">
+            <h1 className="text-xl sm:text-2xl font-extrabold uppercase">
               {gameTitle} RECORD CHART {selectedYear}
-            </h2>
+            </h1>
             {recordData?.game?.scheduledTime && (
               <p className="text-xs font-bold mt-1">
                 Scheduled Publication Time (IST): {recordData.game.scheduledTime}
@@ -111,35 +106,12 @@ export default function RecordHistoryPage() {
           )}
 
           {/* Year Filter */}
-          <div className="flex justify-center items-center gap-3">
-            <label htmlFor="year-select" className="text-sm font-bold text-black">
-              Select Year:
-            </label>
-            <select
-              id="year-select"
-              value={selectedYear}
-              onChange={(e) => setSelectedYear(Number(e.target.value))}
-              className="h-[42px] px-4 border border-[#ffd800] rounded bg-white text-black font-bold text-sm"
-            >
-              {years.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </div>
+          <RecordYearSelect slug={slug} selectedYear={selectedYear} years={years} />
 
           {/* Yearly Matrix */}
-          {loading ? (
-            <div className="border border-[#333333] py-12 text-center font-bold text-gray-700">
-              Loading {gameTitle} ({selectedYear}) history...
-            </div>
-          ) : error ? (
-            <div className="border border-red-400 bg-red-50 text-red-700 py-6 px-4 text-center text-sm">
-              {error}{" "}
-              <button onClick={fetchHistory} className="underline font-bold ml-2">
-                Retry
-              </button>
+          {!recordData ? (
+            <div className="border border-red-400 bg-red-50 text-red-700 py-6 px-4 text-center text-sm font-bold">
+              Record history not found for {gameTitle}.
             </div>
           ) : (
             <div className="w-full overflow-x-auto border border-[#333333]">

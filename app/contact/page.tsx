@@ -1,25 +1,30 @@
-"use client"
-
-import React, { useState, useEffect } from "react"
+import type { Metadata } from "next"
 import Link from "next/link"
-import { apiUrl } from "@/lib/api-url"
 import { Phone, Mail, Clock, MessageCircle, MapPin } from "lucide-react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import { getCmsPageBySlug, getPublicSiteSettings } from "@/lib/portal-data"
 
-export default function ContactPage() {
-  const [settings, setSettings] = useState<any>(null)
-  const [pageDoc, setPageDoc] = useState<any>(null)
+export const dynamic = "force-dynamic"
 
-  useEffect(() => {
-    Promise.all([
-      fetch(apiUrl("/api/latest-settings")).then((r) => r.json()).catch(() => null),
-      fetch(apiUrl("/api/pages/contact-us")).then((r) => r.json()).catch(() => null),
-    ]).then(([sRes, pRes]) => {
-      if (sRes?.success) setSettings(sRes.data)
-      if (pRes?.success) setPageDoc(pRes.data)
-    })
-  }, [])
+export async function generateMetadata(): Promise<Metadata> {
+  const [settings, pageDoc] = await Promise.all([
+    getPublicSiteSettings(),
+    getCmsPageBySlug("contact-us"),
+  ])
+  return {
+    title: `${pageDoc?.title || "Contact Us"} | ${settings.siteName}`,
+    description:
+      pageDoc?.seoDescription ||
+      `Reach out for record correction requests or informational support on ${settings.siteName}.`,
+  }
+}
+
+export default async function ContactPage() {
+  const [settings, pageDoc] = await Promise.all([
+    getPublicSiteSettings(),
+    getCmsPageBySlug("contact-us"),
+  ])
 
   const cfg = settings?.siteConfig || {}
 
@@ -30,9 +35,9 @@ export default function ContactPage() {
       <main className="flex-1 py-8 px-3 sm:px-6">
         <div className="ref-container max-w-4xl mx-auto space-y-6">
           <div className="ref-gold-bar border border-[#333333] py-5 px-4">
-            <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-black">
+            <h1 className="text-2xl sm:text-3xl font-extrabold uppercase text-black">
               {pageDoc?.title || "Contact Us"}
-            </h2>
+            </h1>
             <p className="text-xs sm:text-sm font-bold text-black/80 mt-1">
               Reach out for record correction requests or informational support
             </p>
@@ -48,13 +53,13 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="border border-[#333333] bg-[#ffd800] p-6 flex flex-col items-center text-center gap-2">
               <Mail className="w-8 h-8 text-black" />
-              <h3 className="font-extrabold text-base uppercase">Email Support</h3>
+              <h2 className="font-extrabold text-base uppercase">Email Support</h2>
               <p className="text-sm font-bold">{settings?.contactEmail || "support@a7-satta.com"}</p>
             </div>
 
             <div className="border border-[#333333] bg-white p-6 flex flex-col items-center text-center gap-2">
               <Phone className="w-8 h-8 text-black" />
-              <h3 className="font-extrabold text-base uppercase">Contact Person</h3>
+              <h2 className="font-extrabold text-base uppercase">Contact Person</h2>
               <p className="text-sm font-bold">
                 {cfg.contact_person_name || settings?.contactPhone || "ARUN BHAI"}
               </p>
@@ -62,13 +67,13 @@ export default function ContactPage() {
 
             <div className="border border-[#333333] bg-white p-6 flex flex-col items-center text-center gap-2">
               <MapPin className="w-8 h-8 text-black" />
-              <h3 className="font-extrabold text-base uppercase">Location</h3>
+              <h2 className="font-extrabold text-base uppercase">Location</h2>
               <p className="text-sm font-bold">{settings?.contactAddress || "New Delhi, India"}</p>
             </div>
 
             <div className="border border-[#333333] bg-[#ffd800] p-6 flex flex-col items-center text-center gap-2">
               <Clock className="w-8 h-8 text-black" />
-              <h3 className="font-extrabold text-base uppercase">Support Hours</h3>
+              <h2 className="font-extrabold text-base uppercase">Support Hours</h2>
               <p className="text-sm font-bold">24/7 Informational Support (IST)</p>
             </div>
           </div>

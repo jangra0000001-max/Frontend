@@ -18,7 +18,6 @@ const PAGE_SLUGS = [
 export default function AdminSiteContent() {
   const [sub, setSub] = useState<SubSection>("config")
 
-  // Site config state
   const [cfg, setCfg] = useState<Record<string, any>>({
     site_title: "A7SATTA OFFICIAL",
     site_logo_text: "A7SATTA",
@@ -290,11 +289,10 @@ export default function AdminSiteContent() {
             key={item.id}
             type="button"
             onClick={() => setSub(item.id as SubSection)}
-            className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-extrabold transition-all duration-150 active:scale-95 ${
-              sub === item.id
+            className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-extrabold transition-all duration-150 active:scale-95 ${sub === item.id
                 ? "bg-white text-slate-950 shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
-            }`}
+              }`}
           >
             {item.label}
           </button>
@@ -808,11 +806,10 @@ export default function AdminSiteContent() {
                 key={p.slug}
                 type="button"
                 onClick={() => setSelectedPageSlug(p.slug)}
-                className={`px-4 py-1.5 rounded-full text-xs font-extrabold transition-all active:scale-95 ${
-                  selectedPageSlug === p.slug
+                className={`px-4 py-1.5 rounded-full text-xs font-extrabold transition-all active:scale-95 ${selectedPageSlug === p.slug
                     ? "bg-slate-900 text-[#ffd800] shadow-sm"
                     : "bg-slate-100/90 text-slate-700 hover:bg-slate-200/80"
-                }`}
+                  }`}
               >
                 {p.label}
               </button>

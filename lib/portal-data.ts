@@ -1,4 +1,4 @@
-import { apiUrl } from './api-url'
+import { serverApiUrl } from './api-url'
 import { DEFAULT_PAGES, DEFAULT_PUBLIC_SETTINGS } from './defaults'
 import { SiteConfigRow } from './types'
 
@@ -24,19 +24,30 @@ export interface PublicSettingsPayload {
   siteConfig: Partial<SiteConfigRow>
 }
 
-export async function getPublicSiteSettings(): Promise<PublicSettingsPayload> {
+async function fetchBackendJson<T = any>(path: string, timeoutMs = 4500): Promise<T | null> {
   try {
-    const res = await fetch(apiUrl('/api/latest-settings'), {
+    const headers: HeadersInit = {}
+    if (process.env.INTERNAL_PROXY_SECRET) {
+      headers['x-internal-proxy-secret'] = process.env.INTERNAL_PROXY_SECRET
+    }
+    const res = await fetch(serverApiUrl(path), {
       cache: 'no-store',
-      signal: AbortSignal.timeout(2500),
+      headers,
+      signal: AbortSignal.timeout(timeoutMs),
     })
     const json = await res.json()
-    if (res.ok && json?.success && json?.data) {
-      return json.data as PublicSettingsPayload
+    if (res.ok && json?.success && json?.data !== undefined) {
+      return json.data as T
     }
   } catch {
-    // Fallback cleanly if backend isn't running during static build
+    // Graceful fallback during static build or transient backend unavailability
   }
+  return null
+}
+
+export async function getPublicSiteSettings(): Promise<PublicSettingsPayload> {
+  const data = await fetchBackendJson<PublicSettingsPayload>('/api/latest-settings', 3000)
+  if (data) return data
 
   return {
     ...DEFAULT_PUBLIC_SETTINGS,
@@ -45,41 +56,53 @@ export async function getPublicSiteSettings(): Promise<PublicSettingsPayload> {
   }
 }
 
+export async function getServerPortalData() {
+  return fetchBackendJson<any>('/api/portal', 5000)
+}
+
+export async function getServerMonthlyChart(month: number, year: number) {
+  return fetchBackendJson<any>(`/api/charts/monthly?month=${month}&year=${year}`, 5000)
+}
+
+export async function getServerYearChartsDirectory() {
+  return fetchBackendJson<any>('/api/yearcharts', 5000)
+}
+
+export async function getServerYearChartDetail(game: string, year: string) {
+  return fetchBackendJson<any>(
+    `/api/yearchart/${encodeURIComponent(game)}/${encodeURIComponent(year)}`,
+    5000
+  )
+}
+
+export async function getServerGameHistory(slug: string, year: number) {
+  return fetchBackendJson<any>(
+    `/api/game-history/${encodeURIComponent(slug)}?year=${year}`,
+    5000
+  )
+}
+
+export async function getServerPublishedBlogs(limit = 20) {
+  const data = await fetchBackendJson<any[]>(`/api/blogs?limit=${limit}`, 4000)
+  return Array.isArray(data) ? data : []
+}
+
 export async function getPublishedBlogBySlug(slug: string) {
-  try {
-    const res = await fetch(apiUrl(`/api/blogs/${encodeURIComponent(slug.toLowerCase())}`), {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(2500),
-    })
-    const json = await res.json()
-    if (res.ok && json?.success && json?.data) return json.data
-  } catch {
-    return null
-  }
-  return null
+  return fetchBackendJson<any>(`/api/blogs/${encodeURIComponent(slug.toLowerCase())}`, 3000)
 }
 
 export async function getCmsPageBySlug(slug: string) {
   const fallback = DEFAULT_PAGES.find((p) => p.slug === slug) || null
-  try {
-    const res = await fetch(apiUrl(`/api/pages/${encodeURIComponent(slug)}`), {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(2500),
-    })
-    const json = await res.json()
-    if (res.ok && json?.success && json?.data) {
-      const data = json.data
-      return {
-        slug: data.slug,
-        title: data.title,
-        content: data.content,
-        seoTitle: data.seo_title || data.seoTitle || data.title,
-        seoDescription: data.seo_description || data.seoDescription || '',
-        isPublished: data.is_published !== false && data.isPublished !== false,
-      }
+  const data = await fetchBackendJson<any>(`/api/pages/${encodeURIComponent(slug)}`, 3000)
+  if (data) {
+    return {
+      slug: data.slug,
+      title: data.title,
+      content: data.content,
+      seoTitle: data.seo_title || data.seoTitle || data.title,
+      seoDescription: data.seo_description || data.seoDescription || '',
+      isPublished: data.is_published !== false && data.isPublished !== false,
     }
-  } catch {
-    return fallback
   }
   return fallback
 }

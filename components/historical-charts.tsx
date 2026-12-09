@@ -1,28 +1,36 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { apiUrl } from "@/lib/api-url"
 import { getISTDateISO } from "@/lib/ist"
 
-interface ChartGameColumn {
+export interface ChartGameColumn {
   id: string
   name: string
   slug: string
 }
 
-interface MonthlyRow {
+export interface MonthlyRow {
   day: string
   dateLabel: string
   isoDate: string
   values: Record<string, string>
 }
 
+export interface MonthlyChartPayload {
+  month: number
+  year: number
+  table1Games: ChartGameColumn[]
+  table2Games: ChartGameColumn[]
+  rows: MonthlyRow[]
+}
+
 interface HistoricalChartsProps {
   games?: ChartGameColumn[]
   availableYears?: number[]
   defaultYear?: number
+  initialChart?: MonthlyChartPayload | null
 }
 
 const MONTH_NAMES_EN = [
@@ -98,58 +106,41 @@ export default function HistoricalCharts({
   games = [],
   availableYears = [],
   defaultYear,
+  initialChart,
 }: HistoricalChartsProps) {
   const router = useRouter()
+  const [isPending, startTransition] = useTransition()
   const istToday = getISTDateISO(0)
   const currentYear = Number(istToday.slice(0, 4))
   const currentMonth = Number(istToday.slice(5, 7))
 
-  const [selectedMonth, setSelectedMonth] = useState<number>(currentMonth)
-  const [selectedYear, setSelectedYear] = useState<number>(defaultYear || currentYear)
-  const [selectedGameSlug, setSelectedGameSlug] = useState<string>("")
-  const [table1Games, setTable1Games] = useState<ChartGameColumn[]>([])
-  const [table2Games, setTable2Games] = useState<ChartGameColumn[]>([])
-  const [rows, setRows] = useState<MonthlyRow[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const activeMonth = initialChart?.month || currentMonth
+  const activeYear = initialChart?.year || defaultYear || currentYear
 
-  const monthNameUpper = MONTH_NAMES_EN[selectedMonth - 1] || "MONTH"
+  const [selectedMonth, setSelectedMonth] = useState<number>(activeMonth)
+  const [selectedYear, setSelectedYear] = useState<number>(activeYear)
+  const [selectedGameSlug, setSelectedGameSlug] = useState<string>("")
+
+  const table1Games = initialChart?.table1Games || []
+  const table2Games = initialChart?.table2Games || []
+  const rows = initialChart?.rows || []
+
+  const monthNameUpper = MONTH_NAMES_EN[activeMonth - 1] || "MONTH"
   const yearOptions =
     availableYears.length > 0 ? availableYears : [currentYear, currentYear - 1]
 
-  const fetchMonthData = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const res = await fetch(
-        apiUrl(`/api/charts/monthly?month=${selectedMonth}&year=${selectedYear}`),
-        { cache: "no-store" }
-      )
-      const json = await res.json()
-      if (json.success && json.data) {
-        setTable1Games(json.data.table1Games || [])
-        setTable2Games(json.data.table2Games || [])
-        setRows(json.data.rows || [])
-      } else {
-        setError(json.error || "Failed to load monthly chart")
-      }
-    } catch {
-      setError("Network error loading monthly chart")
-    } finally {
-      setLoading(false)
-    }
-  }, [selectedMonth, selectedYear])
-
-  useEffect(() => {
-    fetchMonthData()
-  }, [fetchMonthData])
+  const navigateToMonthYear = (nextMonth: number, nextYear: number) => {
+    startTransition(() => {
+      router.push(`/?month=${nextMonth}&year=${nextYear}`, { scroll: false })
+    })
+  }
 
   const handleCheck = () => {
     if (selectedGameSlug) {
       router.push(`/yearchart/${selectedGameSlug}-${selectedYear}`)
       return
     }
-    fetchMonthData()
+    navigateToMonthYear(selectedMonth, selectedYear)
   }
 
   return (
@@ -157,7 +148,7 @@ export default function HistoricalCharts({
       <div className="ref-container space-y-4">
         {/* Filter Heading */}
         <h2 className="ref-gold-bar border border-[#333333] py-3 px-4 text-base sm:text-xl uppercase tracking-wide">
-          SATTA RECORD CHART {selectedYear}
+          SATTA RECORD CHART {activeYear}
         </h2>
 
         {/* Game / Month / Year Filter Row */}
@@ -179,7 +170,11 @@ export default function HistoricalCharts({
           <select
             aria-label="Select Month"
             value={selectedMonth}
-            onChange={(e) => setSelectedMonth(Number(e.target.value))}
+            onChange={(e) => {
+              const next = Number(e.target.value)
+              setSelectedMonth(next)
+              if (!selectedGameSlug) navigateToMonthYear(next, selectedYear)
+            }}
             className="border border-gray-400 rounded px-3 py-2 text-xs sm:text-sm font-bold bg-white min-w-[130px]"
           >
             {MONTH_NAMES_EN.map((m, idx) => (
@@ -192,7 +187,11 @@ export default function HistoricalCharts({
           <select
             aria-label="Select Year"
             value={selectedYear}
-            onChange={(e) => setSelectedYear(Number(e.target.value))}
+            onChange={(e) => {
+              const next = Number(e.target.value)
+              setSelectedYear(next)
+              if (!selectedGameSlug) navigateToMonthYear(selectedMonth, next)
+            }}
             className="border border-gray-400 rounded px-3 py-2 text-xs sm:text-sm font-bold bg-white min-w-[100px]"
           >
             {yearOptions.map((y) => (
@@ -205,41 +204,30 @@ export default function HistoricalCharts({
           <button
             type="button"
             onClick={handleCheck}
-            className="bg-[#ffd800] hover:bg-amber-400 text-black font-extrabold text-xs sm:text-sm px-5 py-2 rounded border border-black transition-colors"
+            disabled={isPending}
+            className="bg-[#ffd800] hover:bg-amber-400 text-black font-extrabold text-xs sm:text-sm px-5 py-2 rounded border border-black transition-colors disabled:opacity-60"
           >
-            Check
+            {isPending ? "Loading..." : "Check"}
           </button>
         </div>
 
         {/* Monthly Grid Header */}
         <h3 className="ref-gold-bar border border-[#333333] py-3 px-4 text-base sm:text-xl uppercase tracking-wide">
-          SATTA RESULT CHART {monthNameUpper} {selectedYear}
+          SATTA RESULT CHART {monthNameUpper} {activeYear}
         </h3>
 
-        {error && (
-          <div className="border border-red-400 bg-red-50 text-red-700 text-xs font-bold p-3 text-center">
-            {error}
-          </div>
-        )}
-
-        {loading ? (
-          <div className="border border-[#333333] bg-white py-8 text-center text-xs font-bold text-gray-600">
-            Loading {monthNameUpper} {selectedYear} records...
-          </div>
-        ) : (
-          <div className="space-y-4">
-            <MonthlyMatrixGrid
-              games={table1Games}
-              rows={rows}
-              ariaLabel="Primary Games Monthly Result Matrix"
-            />
-            <MonthlyMatrixGrid
-              games={table2Games}
-              rows={rows}
-              ariaLabel="Secondary Games Monthly Result Matrix"
-            />
-          </div>
-        )}
+        <div className={`space-y-4 transition-opacity ${isPending ? "opacity-60" : "opacity-100"}`}>
+          <MonthlyMatrixGrid
+            games={table1Games}
+            rows={rows}
+            ariaLabel="Primary Games Monthly Result Matrix"
+          />
+          <MonthlyMatrixGrid
+            games={table2Games}
+            rows={rows}
+            ariaLabel="Secondary Games Monthly Result Matrix"
+          />
+        </div>
       </div>
     </section>
   )
