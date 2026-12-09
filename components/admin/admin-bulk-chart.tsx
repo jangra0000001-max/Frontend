@@ -102,22 +102,23 @@ export default function AdminBulkChart() {
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-gray-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-wrap items-end justify-between gap-4">
+      <div className="bg-white border border-gray-200 rounded-xl p-3.5 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-3">
         <div>
-          <h2 className="text-lg font-extrabold text-gray-900 flex items-center gap-2">
-            <CalendarDays className="w-5 h-5 text-amber-500" />
-            Historical Chart Bulk Editor
+          <h2 className="text-base sm:text-lg font-extrabold text-gray-900 flex items-center gap-2">
+            <CalendarDays className="w-5 h-5 text-amber-500 shrink-0" />
+            <span>Historical Chart Bulk Editor</span>
           </h2>
           <p className="text-xs text-gray-500 mt-1">
-            Edit any month & year matrix. Leave blank to clear a day&apos;s result.
+            Tap any day box to enter/update a 2-digit number (leave blank to clear).
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
           <select
+            aria-label="Select Game"
             value={selectedGameId}
             onChange={(e) => setSelectedGameId(e.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm font-bold bg-white"
+            className="w-full sm:w-auto border border-gray-300 rounded-lg px-3 min-h-[42px] text-base sm:text-sm font-bold bg-white"
           >
             {games.map((g) => (
               <option key={g.id} value={g.id}>
@@ -126,35 +127,39 @@ export default function AdminBulkChart() {
             ))}
           </select>
 
-          <select
-            value={month}
-            onChange={(e) => setMonth(Number(e.target.value))}
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm font-semibold bg-white"
-          >
-            {MONTHS.map((m, i) => (
-              <option key={m} value={i + 1}>
-                {m}
-              </option>
-            ))}
-          </select>
+          <div className="grid grid-cols-2 sm:flex gap-2">
+            <select
+              aria-label="Select Month"
+              value={month}
+              onChange={(e) => setMonth(Number(e.target.value))}
+              className="w-full sm:w-auto border border-gray-300 rounded-lg px-3 min-h-[42px] text-base sm:text-sm font-semibold bg-white"
+            >
+              {MONTHS.map((m, i) => (
+                <option key={m} value={i + 1}>
+                  {m}
+                </option>
+              ))}
+            </select>
 
-          <input
-            type="number"
-            min={2015}
-            max={2035}
-            value={year}
-            onChange={(e) => setYear(Number(e.target.value) || 2026)}
-            className="w-24 border border-gray-300 rounded-lg px-3 py-2 text-sm font-semibold"
-          />
+            <input
+              aria-label="Select Year"
+              type="number"
+              min={2015}
+              max={2035}
+              value={year}
+              onChange={(e) => setYear(Number(e.target.value) || 2026)}
+              className="w-full sm:w-24 border border-gray-300 rounded-lg px-3 min-h-[42px] text-base sm:text-sm font-semibold"
+            />
+          </div>
 
           <button
             type="button"
             disabled={saving || loading}
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 bg-[#ffd800] hover:bg-amber-400 text-black border border-black font-extrabold text-xs px-4 py-2 rounded-lg"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-[#ffd800] hover:bg-amber-400 text-black border border-black font-extrabold text-xs sm:text-sm px-4 min-h-[42px] rounded-lg"
           >
             <Save className="w-4 h-4" />
-            {saving ? "Saving..." : "Save Entire Month"}
+            <span>{saving ? "Saving..." : "Save Entire Month"}</span>
           </button>
         </div>
       </div>
@@ -164,17 +169,18 @@ export default function AdminBulkChart() {
           Loading {MONTHS[month - 1]} {year} grid...
         </div>
       ) : (
-        <div className="bg-white border border-gray-200 rounded-xl p-4 sm:p-5 shadow-sm">
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+        <div className="bg-white border border-gray-200 rounded-xl p-3 sm:p-5 shadow-sm">
+          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-3">
             {days.map((d, idx) => (
               <div
                 key={d.result_date}
-                className="border border-gray-300 rounded-lg p-2.5 bg-gray-50 flex flex-col items-center gap-1"
+                className="border border-gray-300 rounded-lg p-2 bg-gray-50 flex flex-col items-center gap-1"
               >
                 <span className="text-[11px] font-extrabold text-gray-600">
-                  Day {d.day} ({d.result_date.slice(5)})
+                  Day {d.day}
                 </span>
                 <input
+                  aria-label={`Day ${d.day} number`}
                   type="text"
                   inputMode="numeric"
                   maxLength={2}
@@ -186,7 +192,7 @@ export default function AdminBulkChart() {
                       prev.map((row, rIdx) => (rIdx === idx ? { ...row, result_number: val } : row))
                     )
                   }}
-                  className="w-16 text-center font-extrabold text-base border-2 border-gray-300 focus:border-black rounded py-1 bg-white"
+                  className="w-full h-11 text-center font-black text-lg border-2 border-gray-300 focus:border-black rounded-md bg-white"
                 />
               </div>
             ))}

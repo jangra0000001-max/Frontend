@@ -194,7 +194,7 @@ export default function AdminGamesManager() {
               placeholder="e.g. MOHALI-7, DISAWER"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm font-semibold"
+              className="w-full border border-gray-300 rounded-lg px-3 min-h-[42px] text-base sm:text-sm font-semibold"
             />
           </div>
           <div>
@@ -204,7 +204,7 @@ export default function AdminGamesManager() {
               placeholder="auto-generated"
               value={form.slug}
               onChange={(e) => setForm({ ...form, slug: e.target.value })}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"
+              className="w-full border border-gray-300 rounded-lg px-3 min-h-[42px] text-base sm:text-sm"
             />
           </div>
           <div>
@@ -214,7 +214,7 @@ export default function AdminGamesManager() {
               required
               value={form.result_time.slice(0, 5)}
               onChange={(e) => setForm({ ...form, result_time: e.target.value })}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm font-semibold"
+              className="w-full border border-gray-300 rounded-lg px-3 min-h-[42px] text-base sm:text-sm font-semibold"
             />
           </div>
           <div>
@@ -224,7 +224,7 @@ export default function AdminGamesManager() {
               onChange={(e) =>
                 setForm({ ...form, section_type: e.target.value as GameSectionType })
               }
-              className="w-full border border-gray-300 rounded-lg px-2.5 py-2 text-sm font-semibold bg-white"
+              className="w-full border border-gray-300 rounded-lg px-2.5 min-h-[42px] text-base sm:text-sm font-semibold bg-white"
             >
               <option value="hero_featured">hero_featured</option>
               <option value="special_banner">special_banner</option>
@@ -238,7 +238,7 @@ export default function AdminGamesManager() {
               type="number"
               value={form.display_order}
               onChange={(e) => setForm({ ...form, display_order: Number(e.target.value) || 0 })}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm font-semibold"
+              className="w-full border border-gray-300 rounded-lg px-3 min-h-[42px] text-base sm:text-sm font-semibold"
             />
           </div>
         </div>
@@ -295,11 +295,11 @@ export default function AdminGamesManager() {
                         onDragStart={() => setDragId(g.id)}
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={() => handleDropOnRow(g)}
-                        className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 hover:bg-amber-50/40"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 hover:bg-amber-50/40"
                       >
-                        <div className="flex items-center gap-3">
-                          <GripVertical className="w-4 h-4 text-gray-400 cursor-grab" />
-                          <div>
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <GripVertical className="w-4 h-4 text-gray-400 cursor-grab shrink-0" />
+                          <div className="min-w-0">
                             <span className="font-bold text-sm text-gray-900">{g.name}</span>
                             <span className="ml-2 text-xs text-gray-500">/{g.slug}</span>
                             {!g.is_active && (
@@ -309,54 +309,56 @@ export default function AdminGamesManager() {
                             )}
                           </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-gray-700 bg-gray-100 px-2 py-1 rounded">
+                        <div className="flex items-center justify-between sm:justify-end gap-2 pl-6 sm:pl-0">
+                          <span className="text-xs font-bold text-gray-700 bg-gray-100 px-2.5 py-1.5 rounded">
                             {formatTime12h(g.result_time)}
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => moveSectionItem(section, idx, -1)}
-                            disabled={idx === 0}
-                            className="p-1.5 border border-gray-300 rounded hover:bg-gray-100 disabled:opacity-40"
-                            title="Move Up"
-                          >
-                            <ArrowUp className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => moveSectionItem(section, idx, 1)}
-                            disabled={idx === items.length - 1}
-                            className="p-1.5 border border-gray-300 rounded hover:bg-gray-100 disabled:opacity-40"
-                            title="Move Down"
-                          >
-                            <ArrowDown className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEditingId(g.id)
-                              setForm({
-                                name: g.name,
-                                slug: g.slug,
-                                result_time: g.result_time.slice(0, 5),
-                                section_type: g.section_type,
-                                display_order: g.display_order,
-                                is_active: g.is_active,
-                              })
-                              window.scrollTo({ top: 0, behavior: "smooth" })
-                            }}
-                            className="text-xs font-bold px-2.5 py-1 rounded bg-amber-100 text-amber-900 hover:bg-amber-200"
-                          >
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDelete(g)}
-                            className="p-1.5 text-red-600 hover:bg-red-50 rounded"
-                            title="Delete Game"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => moveSectionItem(section, idx, -1)}
+                              disabled={idx === 0}
+                              className="p-2 border border-gray-300 rounded-lg hover:bg-gray-100 disabled:opacity-40"
+                              title="Move Up"
+                            >
+                              <ArrowUp className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => moveSectionItem(section, idx, 1)}
+                              disabled={idx === items.length - 1}
+                              className="p-2 border border-gray-300 rounded-lg hover:bg-gray-100 disabled:opacity-40"
+                              title="Move Down"
+                            >
+                              <ArrowDown className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingId(g.id)
+                                setForm({
+                                  name: g.name,
+                                  slug: g.slug,
+                                  result_time: g.result_time.slice(0, 5),
+                                  section_type: g.section_type,
+                                  display_order: g.display_order,
+                                  is_active: g.is_active,
+                                })
+                                window.scrollTo({ top: 0, behavior: "smooth" })
+                              }}
+                              className="text-xs font-bold px-3 py-2 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(g)}
+                              className="p-2 text-red-600 hover:bg-red-50 rounded-lg"
+                              title="Delete Game"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
                         </div>
                       </div>
                     ))}

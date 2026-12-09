@@ -209,20 +209,20 @@ export default function AdminKhaiwalsManager() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             {form.timings.map((t, idx) => (
-              <div key={idx} className="flex items-center gap-2">
+              <div key={idx} className="grid grid-cols-[1fr_92px_36px] sm:grid-cols-[1fr_112px_36px] gap-1.5 items-center">
                 <input
                   type="text"
                   placeholder="Game label (e.g. GALI)"
                   value={t.label}
                   onChange={(e) => updateTimingRow(idx, "label", e.target.value)}
-                  className="flex-1 border border-gray-300 rounded px-2.5 py-1.5 text-xs font-semibold"
+                  className="min-w-0 border border-gray-300 rounded px-2.5 min-h-[40px] text-base sm:text-xs font-semibold"
                 />
                 <input
                   type="text"
-                  placeholder="Time (e.g. 11:20 PM)"
+                  placeholder="11:20 PM"
                   value={t.time}
                   onChange={(e) => updateTimingRow(idx, "time", e.target.value)}
-                  className="w-28 border border-gray-300 rounded px-2.5 py-1.5 text-xs font-semibold"
+                  className="min-w-0 border border-gray-300 rounded px-2 min-h-[40px] text-base sm:text-xs font-semibold"
                 />
                 <button
                   type="button"
@@ -232,9 +232,9 @@ export default function AdminKhaiwalsManager() {
                       timings: prev.timings.filter((_, i) => i !== idx),
                     }))
                   }
-                  className="p-1.5 text-red-600 hover:bg-red-50 rounded"
+                  className="h-10 w-9 flex items-center justify-center text-red-600 hover:bg-red-50 rounded"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-4 h-4" />
                 </button>
               </div>
             ))}

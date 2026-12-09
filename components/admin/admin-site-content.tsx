@@ -267,19 +267,21 @@ export default function AdminSiteContent() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2 bg-white border border-gray-200 rounded-xl p-2 shadow-sm">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 bg-white border border-gray-200 rounded-xl p-2 shadow-sm">
         {[
-          { id: "config", label: "Site Config, WhatsApp & ARUN BHAI" },
+          { id: "config", label: "Site Config & ARUN BHAI" },
           { id: "info", label: `Info Blocks (${infoBlocks.length})` },
           { id: "faqs", label: `FAQs (${faqs.length})` },
           { id: "blogs", label: `Blogs (${blogs.length})` },
-          { id: "pages", label: "Legal & Footer Pages" },
-        ].map((item) => (
+          { id: "pages", label: "Legal Pages" },
+        ].map((item, idx) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setSub(item.id as SubSection)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors ${
+            className={`px-3 py-2 rounded-lg text-xs font-extrabold transition-colors text-center ${
+              idx === 0 ? "col-span-2 sm:col-span-1" : ""
+            } ${
               sub === item.id
                 ? "bg-black text-[#ffd800]"
                 : "bg-gray-100 text-gray-700 hover:bg-gray-200"

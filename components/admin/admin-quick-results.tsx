@@ -22,6 +22,30 @@ interface QuickGameRow {
 
 type PublishMode = "immediate" | "scheduled"
 
+function StatusPill({ game }: { game: QuickGameRow }) {
+  const isScheduledFuture =
+    game.status === "published" && new Date(game.publish_at).getTime() > Date.now()
+  if (!game.today_number) {
+    return (
+      <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-gray-100 text-gray-600">
+        Waiting
+      </span>
+    )
+  }
+  if (isScheduledFuture) {
+    return (
+      <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+        Scheduled ({game.time_display})
+      </span>
+    )
+  }
+  return (
+    <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-green-100 text-green-800 border border-green-300">
+      Live ({game.today_number})
+    </span>
+  )
+}
+
 export default function AdminQuickResults() {
   const [selectedDate, setSelectedDate] = useState<string>(() => getISTDateISO(0))
   const [yesterdayDate, setYesterdayDate] = useState<string>("")
@@ -105,52 +129,162 @@ export default function AdminQuickResults() {
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-gray-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      {/* Header & Controls — stacks cleanly on 320px–425px */}
+      <div className="bg-white border border-gray-200 rounded-xl p-3.5 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg sm:text-xl font-extrabold text-gray-900 flex items-center gap-2">
-            <Zap className="w-5 h-5 text-amber-500" />
-            Quick Daily Result Entry (Live Console)
+          <h2 className="text-base sm:text-xl font-extrabold text-gray-900 flex items-center gap-2">
+            <Zap className="w-5 h-5 text-amber-500 shrink-0" />
+            <span>Quick Daily Result Entry</span>
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
-            IST Date: <span className="font-bold text-gray-800">{selectedDate}</span>{" "}
+            IST Date: <span className="font-bold text-gray-800">{selectedDate}</span>
             {yesterdayDate && (
               <span>
-                • Yesterday: <span className="font-semibold">{yesterdayDate}</span>
+                {" "}
+                • Prev: <span className="font-semibold">{yesterdayDate}</span>
               </span>
             )}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-2 bg-gray-50 border border-gray-300 rounded-lg px-3 py-1.5">
-            <Calendar className="w-4 h-4 text-gray-600" />
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 bg-gray-50 border border-gray-300 rounded-lg px-3 min-h-[42px]">
+            <Calendar className="w-4 h-4 text-gray-600 shrink-0" />
             <input
+              aria-label="Result Date"
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="bg-transparent text-sm font-semibold text-gray-800 focus:outline-none"
+              className="bg-transparent text-base sm:text-sm font-semibold text-gray-800 focus:outline-none w-full"
             />
           </div>
-          <input
-            type="text"
-            placeholder="Filter games..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-1.5 text-sm w-40 sm:w-48 focus:outline-none focus:ring-2 focus:ring-amber-400"
-          />
-          <button
-            type="button"
-            onClick={() => loadConsole(selectedDate)}
-            className="inline-flex items-center gap-1.5 bg-black text-[#ffd800] font-bold text-xs px-3 py-2 rounded-lg hover:bg-gray-800"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            Reload
-          </button>
+          <div className="flex items-center gap-2">
+            <input
+              aria-label="Filter Games"
+              type="text"
+              placeholder="Search game..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="border border-gray-300 rounded-lg px-3 min-h-[42px] text-base sm:text-sm flex-1 sm:w-44 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <button
+              type="button"
+              onClick={() => loadConsole(selectedDate)}
+              className="inline-flex items-center justify-center gap-1.5 bg-black text-[#ffd800] font-bold text-xs px-3.5 min-h-[42px] rounded-lg hover:bg-gray-800 shrink-0"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Reload</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-x-auto">
-        <table className="w-full text-left border-collapse min-w-[780px]">
+      {/* Mobile View (Touch Cards — zero horizontal scrolling!) */}
+      <div className="md:hidden space-y-2.5">
+        {loading ? (
+          <div className="bg-white border border-gray-200 rounded-xl p-6 text-center text-sm text-gray-500">
+            Loading games for {selectedDate}...
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="bg-white border border-gray-200 rounded-xl p-6 text-center text-sm text-gray-500">
+            No active games found.
+          </div>
+        ) : (
+          filtered.map((g) => {
+            const mode = modes[g.game_id] || "immediate"
+            return (
+              <div
+                key={g.game_id}
+                className="bg-white border border-gray-200 rounded-xl p-3.5 shadow-sm space-y-3"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-extrabold text-sm text-gray-900 truncate">{g.name}</div>
+                    <div className="flex items-center gap-2 text-[11px] font-semibold text-gray-500 mt-0.5">
+                      <span className="inline-flex items-center gap-1 text-gray-700">
+                        <Clock className="w-3 h-3 text-amber-600" />
+                        {g.time_display}
+                      </span>
+                      <span>• {g.section_type.replaceAll("_", " ")}</span>
+                    </div>
+                  </div>
+                  <div className="shrink-0">
+                    <StatusPill game={g} />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-[74px_1fr] gap-2.5 items-center bg-gray-50 rounded-lg p-2.5 border border-gray-200">
+                  <div className="text-center">
+                    <div className="text-[10px] font-bold uppercase text-gray-500">Yesterday</div>
+                    <div className="mt-1 py-1.5 rounded bg-white border border-gray-300 font-black text-base text-gray-800">
+                      {g.yesterday_number ?? "--"}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <div className="flex-1">
+                      <div className="text-[10px] font-bold uppercase text-gray-600 mb-1">
+                        Today (00–99)
+                      </div>
+                      <input
+                        aria-label={`Result number for ${g.name}`}
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={2}
+                        placeholder="00"
+                        value={inputs[g.game_id] ?? ""}
+                        onChange={(e) => {
+                          const digits = e.target.value.replace(/\D/g, "").slice(0, 2)
+                          setInputs((prev) => ({ ...prev, [g.game_id]: digits }))
+                        }}
+                        className="w-full h-11 text-center font-black text-xl border-2 border-gray-400 focus:border-black rounded-lg bg-yellow-50"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      disabled={savingId === g.game_id}
+                      onClick={() => handleSave(g)}
+                      className="self-end h-11 px-4 inline-flex items-center justify-center gap-1 bg-[#ffd800] hover:bg-amber-400 active:scale-95 text-black font-extrabold text-xs rounded-lg border border-black shadow-sm disabled:opacity-60 shrink-0"
+                    >
+                      <Check className="w-4 h-4" />
+                      <span>{savingId === g.game_id ? "..." : "Save"}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 rounded-lg border border-gray-300 overflow-hidden text-xs font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setModes((prev) => ({ ...prev, [g.game_id]: "immediate" }))}
+                    className={`py-2 text-center ${
+                      mode === "immediate"
+                        ? "bg-green-600 text-white"
+                        : "bg-white text-gray-700"
+                    }`}
+                  >
+                    Publish Immediately
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModes((prev) => ({ ...prev, [g.game_id]: "scheduled" }))}
+                    className={`py-2 text-center ${
+                      mode === "scheduled"
+                        ? "bg-amber-500 text-black"
+                        : "bg-white text-gray-700"
+                    }`}
+                  >
+                    At {g.time_display}
+                  </button>
+                </div>
+              </div>
+            )
+          })
+        )}
+      </div>
+
+      {/* Desktop View (Table for md+ viewports) */}
+      <div className="hidden md:block bg-white border border-gray-200 rounded-xl shadow-sm overflow-x-auto">
+        <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-gray-900 text-[#ffd800] text-xs uppercase tracking-wider">
               <th className="py-3 px-4">Game & Section</th>
@@ -177,8 +311,6 @@ export default function AdminQuickResults() {
               </tr>
             ) : (
               filtered.map((g) => {
-                const isScheduledFuture =
-                  g.status === "published" && new Date(g.publish_at).getTime() > Date.now()
                 const mode = modes[g.game_id] || "immediate"
                 return (
                   <tr key={g.game_id} className="hover:bg-amber-50/40 transition-colors">
@@ -201,6 +333,7 @@ export default function AdminQuickResults() {
                     </td>
                     <td className="py-3 px-3 text-center">
                       <input
+                        aria-label={`Desktop result number for ${g.name}`}
                         type="text"
                         inputMode="numeric"
                         maxLength={2}
@@ -244,21 +377,7 @@ export default function AdminQuickResults() {
                       </div>
                     </td>
                     <td className="py-3 px-3 text-center">
-                      {g.today_number ? (
-                        isScheduledFuture ? (
-                          <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
-                            Scheduled ({g.time_display})
-                          </span>
-                        ) : (
-                          <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-green-100 text-green-800 border border-green-300">
-                            Live ({g.today_number})
-                          </span>
-                        )
-                      ) : (
-                        <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-gray-100 text-gray-600">
-                          Waiting
-                        </span>
-                      )}
+                      <StatusPill game={g} />
                     </td>
                     <td className="py-3 px-4 text-right">
                       <button
