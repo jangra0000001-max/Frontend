@@ -36,11 +36,14 @@ export default function HeroAndBanner({
   )
 
   useEffect(() => {
+    const serverMs = serverTimeISO ? new Date(serverTimeISO).getTime() : NaN
+    const offsetMs = Number.isNaN(serverMs) ? 0 : serverMs - Date.now()
+    setClockText(formatISTDateTimeDisplay(new Date(Date.now() + offsetMs)))
     const timer = setInterval(() => {
-      setClockText(formatISTDateTimeDisplay(new Date()))
+      setClockText(formatISTDateTimeDisplay(new Date(Date.now() + offsetMs)))
     }, 1000)
     return () => clearInterval(timer)
-  }, [])
+  }, [serverTimeISO])
 
   return (
     <div className="w-full space-y-2.5">

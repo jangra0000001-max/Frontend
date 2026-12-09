@@ -22,6 +22,7 @@ interface QuickGameRow {
   today_number: string
   status: string
   publish_at: string
+  version?: number
 }
 
 type PublishMode = "immediate" | "scheduled"
@@ -155,9 +156,15 @@ export default function AdminQuickResults() {
           result_date: selectedDate,
           result_number: val.padStart(2, "0"),
           mode,
+          expected_version: game.version ?? 0,
         }),
       })
       const json = await res.json()
+      if (res.status === 409) {
+        toast.error(json.error || `Conflict: ${game.name} was updated by another admin. Reloading...`)
+        await loadConsole(selectedDate)
+        return
+      }
       if (!res.ok || !json.success) {
         toast.error(json.error || `Failed to save ${game.name}`)
         return

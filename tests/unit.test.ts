@@ -9,6 +9,7 @@ import {
 } from '../lib/timezone'
 import {
   computeISTPublishAtISO,
+  getISTDateISO,
   isResultPubliclyVisible,
   normalizeTwoDigitNumber,
   formatTime12h,
@@ -125,4 +126,22 @@ test('Asia/Kolkata helpers, frontend apiUrl builder, and defaults', () => {
   assert.ok(apiUrl('api/portal').endsWith('/api/portal'))
   assert.equal(DEFAULT_PUBLIC_SETTINGS.timezone, 'Asia/Kolkata')
   assert.ok(DEFAULT_PAGES.length >= 4)
+})
+
+test('IST midnight rollover boundary (11:59 PM -> 12:00 AM -> 1:30 AM) & strict 2-digit guards', () => {
+  // 2026-12-08 23:59:59 IST == 2026-12-08 18:29:59 UTC
+  assert.equal(getISTDateISO(0, new Date('2026-12-08T18:29:59.000Z')), '2026-12-08')
+  // 2026-12-09 00:00:00 IST == 2026-12-08 18:30:00 UTC
+  assert.equal(getISTDateISO(0, new Date('2026-12-08T18:30:00.000Z')), '2026-12-09')
+  assert.equal(getISTDateISO(-1, new Date('2026-12-08T18:30:00.000Z')), '2026-12-08')
+  // 2026-12-09 01:30:00 IST == 2026-12-08 20:00:00 UTC
+  assert.equal(getISTDateISO(0, new Date('2026-12-08T20:00:00.000Z')), '2026-12-09')
+  assert.equal(computeISTPublishAtISO('2026-12-09', '01:30:00'), '2026-12-08T20:00:00.000Z')
+
+  // Reject malformed non-primitive / float / NaN inputs
+  assert.equal(normalizeTwoDigitNumber(NaN), null)
+  assert.equal(normalizeTwoDigitNumber(true), null)
+  assert.equal(normalizeTwoDigitNumber({}), null)
+  assert.equal(normalizeTwoDigitNumber(4.5), null)
+  assert.equal(normalizeTwoDigitNumber('005'), null)
 })

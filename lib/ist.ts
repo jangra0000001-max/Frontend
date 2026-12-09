@@ -49,7 +49,17 @@ export function isResultPubliclyVisible(
  * Returns null if blank or invalid.
  */
 export function normalizeTwoDigitNumber(value: unknown): string | null {
-  if (value === null || value === undefined) return null
+  if (
+    value === null ||
+    value === undefined ||
+    typeof value === 'boolean' ||
+    typeof value === 'object'
+  ) {
+    return null
+  }
+  if (typeof value === 'number' && (!Number.isFinite(value) || !Number.isInteger(value))) {
+    return null
+  }
   const str = String(value).trim()
   if (!str) return null
   if (!/^\d{1,2}$/.test(str)) return null

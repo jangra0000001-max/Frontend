@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import Header from "@/components/header"
 import HeroAndBanner, { PortalGameItem } from "@/components/portal/hero-and-banner"
 import NoticesAndKhaiwals from "@/components/portal/notices-and-khaiwals"
@@ -31,6 +31,8 @@ interface PortalPayload {
     today: string
     yesterday: string
     serverTimeISO: string
+    version?: number
+    configVersion?: number
   }
 }
 
@@ -39,6 +41,8 @@ export default function Home() {
   const [needsSetup, setNeedsSetup] = useState(false)
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
+  const liveEtagRef = useRef<string | null>(null)
+  const configVersionRef = useRef<number | null>(null)
 
   const fetchPortalData = useCallback(async (isManual = false) => {
     if (isManual) setRefreshing(true)
@@ -48,6 +52,8 @@ export default function Home() {
       setNeedsSetup(Boolean(json?.needsSetup))
       if (json.success && json.data) {
         setPortal(json.data)
+        configVersionRef.current = json.data?.istMeta?.configVersion ?? null
+        liveEtagRef.current = null
       }
     } catch (error) {
       console.error("Error loading portal data:", error)
@@ -58,14 +64,69 @@ export default function Home() {
     }
   }, [])
 
+  // Lightweight JSON delta poll (~1-2KB with ETag 304 support) instead of re-fetching full portal
+  const fetchLiveDelta = useCallback(
+    async (isManual = false) => {
+      if (isManual) setRefreshing(true)
+      try {
+        const headers: HeadersInit = {}
+        if (liveEtagRef.current && !isManual) {
+          headers["If-None-Match"] = liveEtagRef.current
+        }
+        const res = await fetch(apiUrl("/api/portal/live"), {
+          cache: "no-store",
+          headers,
+        })
+        if (res.status === 304) {
+          setNeedsSetup(false)
+          return
+        }
+        const nextEtag = res.headers.get("etag")
+        if (nextEtag) liveEtagRef.current = nextEtag
+        const json = await res.json()
+        if (json?.success && json?.data) {
+          setNeedsSetup(false)
+          const nextConfigVersion = json.data?.istMeta?.configVersion ?? null
+          if (
+            configVersionRef.current !== null &&
+            nextConfigVersion !== null &&
+            nextConfigVersion !== configVersionRef.current
+          ) {
+            await fetchPortalData(false)
+            return
+          }
+          setPortal((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  heroFeatured: json.data.heroFeatured,
+                  specialBanner: json.data.specialBanner,
+                  table1: json.data.table1,
+                  table2: json.data.table2,
+                  allGames: json.data.allGames,
+                  istMeta: json.data.istMeta,
+                }
+              : prev
+          )
+        }
+      } catch (error) {
+        console.error("Error polling live results:", error)
+      } finally {
+        setRefreshing(false)
+      }
+    },
+    [fetchPortalData]
+  )
+
   useEffect(() => {
     fetchPortalData(false)
-    // Automatic 30-second background polling for live IST reveals
+    // Automatic 30-second lightweight delta polling for live IST reveals
     const poll = setInterval(() => {
-      fetchPortalData(false)
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return
+      fetchLiveDelta(false)
     }, 30000)
     return () => clearInterval(poll)
-  }, [fetchPortalData])
+  }, [fetchPortalData, fetchLiveDelta])
 
   const cfg = portal?.siteConfig
 
@@ -163,7 +224,7 @@ export default function Home() {
       {/* Floating Refresh Button */}
       <button
         type="button"
-        onClick={() => fetchPortalData(true)}
+        onClick={() => (portal ? fetchLiveDelta(true) : fetchPortalData(true))}
         disabled={refreshing || loading}
         title="Refresh Live Results"
         className="no-print fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-black text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full border border-white/20 shadow-lg hover:scale-105 transition-transform disabled:opacity-60"
