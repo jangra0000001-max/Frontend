@@ -98,6 +98,9 @@ export default function NoticesAndKhaiwals({
             {khaiwalCards.map((card) => {
               const crowns = "👑".repeat(Math.min(3, Math.max(1, card.crown_count || 2)))
               const timings = Array.isArray(card.timings) ? card.timings : []
+              const rates = Array.isArray(card.rates)
+                ? card.rates.filter((r) => (r?.label || "").trim() || (r?.value || "").trim())
+                : []
               return (
                 <div
                   key={card.id}
@@ -119,6 +122,26 @@ export default function NoticesAndKhaiwals({
                         </div>
                       ))}
                     </div>
+                    {rates.length > 0 && (
+                      <div className="pt-2 space-y-0.5 text-xs sm:text-[13px] font-bold text-gray-900">
+                        <div className="font-extrabold">
+                          {(card.rate_list_title || "").trim() || "🤑 Rate list 💸"}
+                        </div>
+                        {rates.map((rate, idx) => {
+                          const label = (rate.label || "").trim()
+                          const value = (rate.value || "").trim()
+                          return (
+                            <div key={idx} className="leading-snug">
+                              {label}
+                              {label && value && (
+                                <span className="text-gray-600 font-normal">-------</span>
+                              )}
+                              {value && <span>{value}</span>}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )}
                   </div>
 
                   <div className="pt-2 space-y-2">

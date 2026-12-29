@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { adminFetch } from "@/lib/admin-fetch"
-import { KhaiwalCardRow, KhaiwalTiming } from "@/lib/types"
+import { KhaiwalCardRow, KhaiwalRate, KhaiwalTiming } from "@/lib/types"
 import { Crown, Plus, Save, Trash2 } from "lucide-react"
 
 const DEFAULT_TIMINGS: KhaiwalTiming[] = [
@@ -28,6 +28,8 @@ export default function AdminKhaiwalsManager() {
     display_order: 1,
     is_active: true,
     timings: DEFAULT_TIMINGS as KhaiwalTiming[],
+    rate_list_title: "",
+    rates: [] as KhaiwalRate[],
   })
 
   const loadCards = useCallback(async () => {
@@ -58,6 +60,8 @@ export default function AdminKhaiwalsManager() {
       display_order: cards.length + 1,
       is_active: true,
       timings: DEFAULT_TIMINGS,
+      rate_list_title: "",
+      rates: [],
     })
   }
 
@@ -98,6 +102,13 @@ export default function AdminKhaiwalsManager() {
     setForm((prev) => ({
       ...prev,
       timings: prev.timings.map((t, i) => (i === idx ? { ...t, [key]: value } : t)),
+    }))
+  }
+
+  const updateRateRow = (idx: number, key: "label" | "value", value: string) => {
+    setForm((prev) => ({
+      ...prev,
+      rates: prev.rates.map((r, i) => (i === idx ? { ...r, [key]: value } : r)),
     }))
   }
 
@@ -256,6 +267,80 @@ export default function AdminKhaiwalsManager() {
           </div>
         </div>
 
+        <div className="space-y-2.5 border-t border-slate-200/70 pt-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+              Rate List — Optional ({form.rates.length} rows)
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                setForm((prev) => ({
+                  ...prev,
+                  rates: [...prev.rates, { label: "", value: "" }],
+                }))
+              }
+              className="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-1.5 rounded-full active:scale-95 transition-all"
+            >
+              <Plus className="w-3.5 h-3.5" /> Add Rate Row
+            </button>
+          </div>
+
+          <input
+            type="text"
+            aria-label="Rate list heading"
+            placeholder="Optional heading (default: 🤑 Rate list 💸)"
+            value={form.rate_list_title}
+            onChange={(e) => setForm({ ...form, rate_list_title: e.target.value })}
+            className="w-full sm:max-w-sm border border-slate-200 bg-white/85 rounded-2xl px-3.5 py-2 text-base sm:text-xs font-semibold focus:border-slate-900 focus:ring-4 focus:ring-amber-300/30 focus:outline-none transition-all"
+          />
+
+          {form.rates.length === 0 ? (
+            <p className="text-[11px] text-slate-500">
+              Leave empty to hide the Rate list on this card.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {form.rates.map((r, idx) => (
+                <div
+                  key={idx}
+                  className="grid grid-cols-[1fr_92px_36px] sm:grid-cols-[1fr_112px_36px] gap-1.5 items-center bg-slate-50/70 border border-slate-200/70 rounded-2xl p-1.5"
+                >
+                  <input
+                    type="text"
+                    aria-label={`Rate label ${idx + 1}`}
+                    placeholder="e.g. जोड़ी रेट 10"
+                    value={r.label}
+                    onChange={(e) => updateRateRow(idx, "label", e.target.value)}
+                    className="min-w-0 border border-slate-200 bg-white rounded-xl px-2.5 min-h-[38px] text-base sm:text-xs font-semibold focus:border-slate-900 focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    aria-label={`Rate value ${idx + 1}`}
+                    placeholder="e.g. 960"
+                    value={r.value}
+                    onChange={(e) => updateRateRow(idx, "value", e.target.value)}
+                    className="min-w-0 border border-slate-200 bg-white rounded-xl px-2 min-h-[38px] text-base sm:text-xs font-semibold focus:border-slate-900 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    aria-label={`Remove rate row ${idx + 1}`}
+                    onClick={() =>
+                      setForm((prev) => ({
+                        ...prev,
+                        rates: prev.rates.filter((_, i) => i !== idx),
+                      }))
+                    }
+                    className="h-9 w-9 flex items-center justify-center text-rose-500 hover:bg-rose-50 rounded-full active:scale-95 transition-all"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <button
             type="button"
@@ -309,6 +394,25 @@ export default function AdminKhaiwalsManager() {
                     </div>
                   ))}
                 </div>
+                {Array.isArray(card.rates) &&
+                  card.rates.some((r) => (r?.label || "").trim() || (r?.value || "").trim()) && (
+                    <div className="mt-2 space-y-1 text-xs bg-white/65 rounded-2xl p-3 border border-amber-200/70">
+                      <div className="font-extrabold text-center text-slate-900">
+                        {(card.rate_list_title || "").trim() || "🤑 Rate list 💸"}
+                      </div>
+                      {card.rates
+                        .filter((r) => (r?.label || "").trim() || (r?.value || "").trim())
+                        .map((r, i) => (
+                          <div
+                            key={i}
+                            className="flex justify-between font-semibold text-slate-800"
+                          >
+                            <span>{r.label}</span>
+                            <span className="tabular-nums">{r.value}</span>
+                          </div>
+                        ))}
+                    </div>
+                  )}
               </div>
               <div className="flex items-center justify-between border-t border-amber-300/50 pt-3">
                 <span
@@ -339,6 +443,8 @@ export default function AdminKhaiwalsManager() {
                         display_order: card.display_order,
                         is_active: card.is_active,
                         timings: Array.isArray(card.timings) ? card.timings : DEFAULT_TIMINGS,
+                        rate_list_title: card.rate_list_title || "",
+                        rates: Array.isArray(card.rates) ? card.rates : [],
                       })
                       window.scrollTo({ top: 0, behavior: "smooth" })
                     }}

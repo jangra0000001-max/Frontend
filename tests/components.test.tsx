@@ -6,6 +6,7 @@ import { http, HttpResponse } from "msw"
 import { setupServer } from "msw/node"
 import LiveTables from "@/components/portal/live-tables"
 import HeroAndBanner, { PortalGameItem } from "@/components/portal/hero-and-banner"
+import NoticesAndKhaiwals from "@/components/portal/notices-and-khaiwals"
 import LoginPage from "@/app/login/page"
 
 const pushMock = vi.fn()
@@ -76,6 +77,52 @@ describe("Portal UI Components (RTL)", () => {
     expect(view.getByText("00")).toBeInTheDocument()
     expect(view.getByText("GALI")).toBeInTheDocument()
     expect(view.getByText("WAIT")).toBeInTheDocument()
+  })
+
+  it("shows Khaiwal Rate list only when non-empty rates are provided", () => {
+    const baseCard = {
+      id: "k1",
+      header_tag: "--Tag--",
+      name: "YES BHAI KHAIWAL",
+      crown_count: 2,
+      timings: [{ label: "GALI", time: "11:25 pm" }],
+      cta_label: "Click below",
+      cta_url: "https://wa.me/919999999999",
+      display_order: 1,
+      is_active: true,
+    }
+
+    const withRates = render(
+      <NoticesAndKhaiwals
+        khaiwalCards={[
+          {
+            ...baseCard,
+            rate_list_title: "🤑 Rate list 💸",
+            rates: [
+              { label: "जोड़ी रेट 10", value: "960" },
+              { label: "हरूफ रेट 100", value: "960" },
+            ],
+          },
+        ]}
+      />
+    )
+    expect(withRates.getByText("🤑 Rate list 💸")).toBeInTheDocument()
+    expect(withRates.getByText("जोड़ी रेट 10")).toBeInTheDocument()
+    expect(withRates.getByText("हरूफ रेट 100")).toBeInTheDocument()
+    withRates.unmount()
+
+    const withoutRates = render(
+      <NoticesAndKhaiwals
+        khaiwalCards={[
+          {
+            ...baseCard,
+            id: "k2",
+            rates: [{ label: "   ", value: "" }],
+          },
+        ]}
+      />
+    )
+    expect(withoutRates.queryByText(/Rate list/i)).not.toBeInTheDocument()
   })
 })
 

@@ -35,12 +35,19 @@ export interface KhaiwalTiming {
   time: string
 }
 
+export interface KhaiwalRate {
+  label: string
+  value: string
+}
+
 export interface KhaiwalCardRow {
   id: string
   header_tag: string
   name: string
   crown_count: number
   timings: KhaiwalTiming[]
+  rate_list_title?: string
+  rates?: KhaiwalRate[]
   cta_label: string
   cta_url: string
   display_order: number
