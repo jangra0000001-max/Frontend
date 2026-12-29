@@ -15,6 +15,8 @@ export interface PortalGameItem {
   display_order: number
   yesterday_result: string | null
   today_result: string | null
+  hero_result?: string | null
+  hero_is_holdover?: boolean
   is_waiting: boolean
 }
 
@@ -70,26 +72,29 @@ function HeroAndBanner({
                     : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
               }`}
             >
-              {heroFeatured.map((g) => (
-                <Link
-                  key={g.id}
-                  href={`/record/${g.slug}`}
-                  className="flex flex-col items-center justify-center gap-1 hover:opacity-90 transition-opacity"
-                >
-                  <div className="text-white font-extrabold text-xl sm:text-2xl uppercase tracking-wider">
-                    {g.name}
-                  </div>
-                  {g.today_result ? (
-                    <div className="text-white font-black text-3xl sm:text-4xl tracking-wider">
-                      {g.today_result}
+              {heroFeatured.map((g) => {
+                const heroValue = g.hero_result !== undefined ? g.hero_result : g.today_result
+                return (
+                  <Link
+                    key={g.id}
+                    href={`/record/${g.slug}`}
+                    className="flex flex-col items-center justify-center gap-1 hover:opacity-90 transition-opacity"
+                  >
+                    <div className="text-white font-extrabold text-xl sm:text-2xl uppercase tracking-wider">
+                      {g.name}
                     </div>
-                  ) : (
-                    <div className="py-1">
-                      <WaitingBadge label="WAIT" size="md" />
-                    </div>
-                  )}
-                </Link>
-              ))}
+                    {heroValue ? (
+                      <div className="text-white font-black text-3xl sm:text-4xl tracking-wider">
+                        {heroValue}
+                      </div>
+                    ) : (
+                      <div className="py-1">
+                        <WaitingBadge label="WAIT" size="md" />
+                      </div>
+                    )}
+                  </Link>
+                )
+              })}
             </div>
           ) : (
             <div className="py-2 text-xs text-gray-400">No featured game configured</div>

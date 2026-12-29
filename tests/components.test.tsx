@@ -79,6 +79,30 @@ describe("Portal UI Components (RTL)", () => {
     expect(view.getByText("WAIT")).toBeInTheDocument()
   })
 
+  it("renders HeroAndBanner holdover hero_result until noon even when today_result is null", () => {
+    const view = render(
+      <HeroAndBanner
+        heroTagline="Live Highlight"
+        heroFeatured={[
+          {
+            ...sampleGames[1],
+            name: "GALI",
+            yesterday_result: "42",
+            today_result: null,
+            hero_result: "42",
+            hero_is_holdover: true,
+            is_waiting: true,
+          },
+        ]}
+        specialBanner={[]}
+        serverTimeISO="2026-12-30T05:00:00.000Z"
+      />
+    )
+    expect(view.getByText("GALI")).toBeInTheDocument()
+    expect(view.getByText("42")).toBeInTheDocument()
+    expect(view.queryByText("WAIT")).not.toBeInTheDocument()
+  })
+
   it("shows Khaiwal Rate list only when non-empty rates are provided", () => {
     const baseCard = {
       id: "k1",
